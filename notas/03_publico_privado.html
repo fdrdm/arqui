@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Campito · patio, hall, patio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f3f4ef; --fg:#1d241c; --mut:#5c665a; --line:#cfd6c9; --card:#fbfcf8;
+  --pub:#f0ddcf; --priv:#d7e6d4; --trans:#e6e8e1; --serv:#dbe6f3; --ext:#e4eed6; --deck:#e8dcc4;
+  --tierra:#b86a3a; --verde:#2f6b3a; --vidrio:#4a7bb5;
+  --display:"Sora",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;padding:32px 20px 64px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:36px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
+h1{font-size:34px}
+h2{font-size:21px;border-top:2px solid var(--fg);padding-top:6px;margin-bottom:12px}
+h3{font-size:17px}
+p{margin:0 0 10px;max-width:70ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut)}
+.leyenda span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;display:inline-block;border:1px solid var(--line)}
+.lin{width:24px;height:0;display:inline-block}
+figure{margin:0;background:var(--card);border:1px solid var(--line);padding:16px;display:grid;gap:10px}
+figure.ref{border:2px solid var(--fg)}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14.5px}
+.grid{display:grid;gap:20px}
+ul{margin:0;padding-left:20px;font-size:14.5px}
+/* plano */
+.pub{fill:var(--pub)} .priv{fill:var(--priv)} .trans{fill:var(--trans)} .serv{fill:var(--serv)}
+.ext{fill:var(--ext)} .deck{fill:var(--deck)} .jard{fill:var(--ext);opacity:.55}
+.muro{stroke:var(--fg);stroke-width:7;stroke-linecap:square}
+.vidrio{stroke:var(--vidrio);stroke-width:2.5}
+.abierto{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:5 4}
+.lb{font-family:var(--body);font-size:13px;font-weight:600;fill:var(--fg);text-anchor:middle}
+.lb.s{font-size:11px;font-weight:400;fill:var(--mut)}
+.acceso{stroke:var(--fg);stroke-width:2.2}
+.visita{stroke:var(--tierra);stroke-width:2.4;stroke-dasharray:4 4;fill:none}
+.privada{stroke:var(--verde);stroke-width:2.4;stroke-dasharray:4 4;fill:none}
+.nfl{stroke:var(--fg);stroke-width:1.5}
+.norte{font-family:var(--display);font-size:14px;font-weight:700;fill:var(--fg)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="m-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d241c"/></marker>
+  <marker id="m-vis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b86a3a"/></marker>
+  <marker id="m-priv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6b3a"/></marker>
+</defs></svg>
+<div class="wrap">
+<header style="display:grid;gap:10px">
+  <div class="eyebrow">Casa Campito · partido · 25 nov 2026</div>
+  <h1>Patio, hall, patio</h1>
+  <p>Esquemas sin medidas, con el norte arriba. Las proporciones son las de la imagen solo para que se reconozca; no son una propuesta de tamaños.</p>
+  <div class="leyenda">
+    <span><i class="sw" style="background:var(--pub)"></i>Público</span>
+    <span><i class="sw" style="background:var(--priv)"></i>Privado</span>
+    <span><i class="sw" style="background:var(--serv)"></i>Baño</span>
+    <span><i class="sw" style="background:var(--trans)"></i>Hall, paso</span>
+    <span><i class="sw" style="background:var(--ext)"></i>Patio</span>
+    <span><i class="sw" style="background:var(--deck)"></i>Deck</span>
+    <span><i class="lin" style="border-top:3px solid var(--vidrio)"></i>Vidrio</span>
+    <span><i class="lin" style="border-top:2px dashed var(--tierra)"></i>Recorrido de la visita</span>
+    <span><i class="lin" style="border-top:2px dashed var(--verde)"></i>Recorrido al dormitorio</span>
+  </div>
+</header>
+
+<section>
+  <h2>La imagen, leída</h2>
+  <figure class="ref">
+    <svg viewBox="-18.0 -42.0 396.0 204.00000000000003" role="img" aria-label="La referencia: estar, hall entre un patio de entrada al sur y un patio al norte, dormitorio y baño con distribuidor"><rect class="pub" x="0" y="0" width="180" height="120"/><rect class="ext" x="180" y="0" width="90" height="48.0"/><rect class="deck" x="180" y="48.0" width="90" height="15.0"/><rect class="trans" x="180" y="63.0" width="90" height="39.0"/><rect class="ext" x="180" y="102.0" width="90" height="18.0"/><rect class="ext" x="180" y="120" width="90" height="21.0"/><rect class="priv" x="270" y="0" width="90" height="72.0"/><rect class="trans" x="270" y="72.0" width="30" height="48.0"/><rect class="serv" x="300" y="78.0" width="60" height="42.0"/><line class="muro" x1="0" y1="0" x2="180" y2="0"/><line class="muro" x1="270" y1="0" x2="360" y2="0"/><line class="abierto" x1="180" y1="0" x2="270" y2="0"/><line class="muro" x1="0" y1="0" x2="0" y2="120"/><line class="muro" x1="360" y1="0" x2="360" y2="120"/><line class="muro" x1="0" y1="120" x2="180" y2="120"/><line class="muro" x1="270" y1="120" x2="360" y2="120"/><line class="muro" x1="180" y1="120" x2="180" y2="141.0"/><line class="muro" x1="270" y1="120" x2="270" y2="141.0"/><line class="muro" x1="180" y1="0" x2="180" y2="3.0"/><line class="muro" x1="180" y1="60.0" x2="180" y2="75.0"/><line class="muro" x1="180" y1="99.0" x2="180" y2="120"/><line class="vidrio" x1="180" y1="3.0" x2="180" y2="60.0"/><line class="muro" x1="270" y1="0" x2="270" y2="3.0"/><line class="muro" x1="270" y1="60.0" x2="270" y2="66.0"/><line class="muro" x1="270" y1="102.0" x2="270" y2="120"/><line class="vidrio" x1="270" y1="3.0" x2="270" y2="60.0"/><line class="vidrio" x1="180" y1="63.0" x2="270" y2="63.0"/><line class="muro" x1="180" y1="102.0" x2="198.0" y2="102.0"/><line class="muro" x1="252.0" y1="102.0" x2="270" y2="102.0"/><line class="muro" x1="270" y1="72.0" x2="273.0" y2="72.0"/><line class="muro" x1="297.0" y1="72.0" x2="360" y2="72.0"/><line class="muro" x1="300" y1="78.0" x2="360" y2="78.0"/><line class="muro" x1="300" y1="78.0" x2="300" y2="84.0"/><line class="muro" x1="300" y1="108.0" x2="300" y2="120"/><line class="acceso" x1="210.0" y1="162.0" x2="210.0" y2="151.5" marker-end="url(#m-acc)"/><path class="visita" d="M210.0 150.0 L210.0 93.0 L126.0 93.0" marker-end="url(#m-vis)"/><path class="privada" d="M228.0 88.5 L292.5 88.5 L292.5 60.0" marker-end="url(#m-priv)"/><text class="lb" x="90.0" y="46.0">Estar · comedor · cocina</text><text class="lb" x="225.0" y="28.0">Patio</text><text class="lb s" x="225.0" y="41.0">abierto al norte</text><text class="lb" x="225.0" y="80.5">Hall</text><text class="lb s" x="241.50000000000003" y="127.5">patio de</text><text class="lb s" x="241.50000000000003" y="138.0">entrada</text><text class="lb" x="315.0" y="40.0">Dormitorio</text><text class="lb" x="330.0" y="103.0">Baño</text><text class="lb s" x="279.0" y="99.0" transform="rotate(-90 279.0 99.0)">distrib.</text><line class="nfl" x1="356.0" y1="-4.0" x2="356.0" y2="-30.0" marker-end="url(#m-acc)"/><text class="norte" x="336.0" y="-10.0">N</text></svg>
+    <figcaption>Se entra por un patio chico, metido en la fachada sur. Se pasa la puerta y se está en el hall, que es vidrio de punta a punta: enseguida aparece el deck y el patio grande, abierto al norte. El módulo del medio es un pasaje de afuera a afuera que corta la casa en dos. A la izquierda queda lo social, a la derecha lo íntimo.<br><br>
+    Lo que queda flojo para lo que buscás: el distribuidor del dormitorio se abre directo al hall, así que desde la puerta de entrada ya se ve el pasillo al dormitorio, y la visita tiene que entrar ahí para ir al baño.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Tres maneras de alejar lo privado</h2>
+  <p>Las tres mantienen la secuencia patio de entrada → hall → patio. Cambia por dónde se llega al dormitorio.</p>
+  <div class="grid">
+    <figure>
+      <h3>1 · Al dormitorio por el deck</h3>
+      <svg viewBox="-18.0 -42.0 396.0 204.00000000000003" role="img" aria-label="Variante 1: el dormitorio se abre al deck del patio norte; el baño da al hall"><rect class="pub" x="0" y="0" width="180" height="120"/><rect class="ext" x="180" y="0" width="90" height="48.0"/><rect class="deck" x="180" y="48.0" width="90" height="15.0"/><rect class="trans" x="180" y="63.0" width="90" height="39.0"/><rect class="ext" x="180" y="102.0" width="90" height="39.0"/><rect class="priv" x="270" y="0" width="90" height="78.0"/><rect class="serv" x="270" y="78.0" width="90" height="42.0"/><line class="muro" x1="0" y1="0" x2="180" y2="0"/><line class="muro" x1="270" y1="0" x2="360" y2="0"/><line class="abierto" x1="180" y1="0" x2="270" y2="0"/><line class="muro" x1="0" y1="0" x2="0" y2="120"/><line class="muro" x1="360" y1="0" x2="360" y2="120"/><line class="muro" x1="0" y1="120" x2="180" y2="120"/><line class="muro" x1="270" y1="120" x2="360" y2="120"/><line class="muro" x1="180" y1="120" x2="180" y2="141.0"/><line class="muro" x1="270" y1="120" x2="270" y2="141.0"/><line class="muro" x1="180" y1="0" x2="180" y2="3.0"/><line class="muro" x1="180" y1="60.0" x2="180" y2="75.0"/><line class="muro" x1="180" y1="99.0" x2="180" y2="120"/><line class="vidrio" x1="180" y1="3.0" x2="180" y2="60.0"/><line class="muro" x1="270" y1="0" x2="270" y2="3.0"/><line class="muro" x1="270" y1="45.0" x2="270" y2="48.0"/><line class="muro" x1="270" y1="63.0" x2="270" y2="87.0"/><line class="muro" x1="270" y1="102.0" x2="270" y2="120"/><line class="vidrio" x1="270" y1="3.0" x2="270" y2="45.0"/><line class="vidrio" x1="180" y1="63.0" x2="270" y2="63.0"/><line class="muro" x1="180" y1="102.0" x2="198.0" y2="102.0"/><line class="muro" x1="252.0" y1="102.0" x2="270" y2="102.0"/><line class="muro" x1="270" y1="78.0" x2="330.0" y2="78.0"/><line class="muro" x1="351.0" y1="78.0" x2="360" y2="78.0"/><line class="acceso" x1="210.0" y1="162.0" x2="210.0" y2="151.5" marker-end="url(#m-acc)"/><path class="visita" d="M210.0 150.0 L210.0 93.0 L126.0 93.0" marker-end="url(#m-vis)"/><path class="privada" d="M255.0 85.5 L255.0 55.5 L288.0 55.5" marker-end="url(#m-priv)"/><text class="lb" x="90.0" y="46.0">Estar · comedor · cocina</text><text class="lb" x="225.0" y="28.0">Patio</text><text class="lb s" x="225.0" y="41.0">abierto al norte</text><text class="lb" x="225.0" y="80.5">Hall</text><text class="lb s" x="241.50000000000003" y="127.5">patio de</text><text class="lb s" x="241.50000000000003" y="138.0">entrada</text><text class="lb" x="315.0" y="43.0">Dormitorio</text><text class="lb" x="315.0" y="103.0">Baño</text><line class="nfl" x1="356.0" y1="-4.0" x2="356.0" y2="-30.0" marker-end="url(#m-acc)"/><text class="norte" x="336.0" y="-10.0">N</text></svg>
+      <figcaption>El hall pierde la abertura hacia el lado privado. Del hall solo se abre la puerta del baño, que queda para todos. Para ir al dormitorio se sale al deck y se entra por el costado del patio. Desde la entrada no se ve ninguna puerta íntima.
+      <ul><li>No suma metros ni volumen.</li><li>El baño tiene dos puertas (hall y dormitorio), o hace falta un toilette aparte.</li><li>En invierno se pasa por el deck: conviene que esté techado y cerrado al oeste.</li></ul></figcaption>
+    </figure>
+    <figure>
+      <h3>2 · Dos patios</h3>
+      <svg viewBox="-18.0 -42.0 441.0 204.00000000000003" role="img" aria-label="Variante 2: un segundo patio chico y un paso vidriado entre el hall y el dormitorio"><rect class="pub" x="0" y="0" width="180" height="120"/><rect class="serv" x="0" y="90" width="36.0" height="30"/><rect class="ext" x="180" y="0" width="90" height="48.0"/><rect class="deck" x="180" y="48.0" width="90" height="15.0"/><rect class="trans" x="180" y="63.0" width="90" height="39.0"/><rect class="ext" x="180" y="102.0" width="90" height="39.0"/><rect class="ext" x="270" y="0" width="45.0" height="72.0"/><rect class="trans" x="270" y="72.0" width="45.0" height="48.0"/><rect class="priv" x="315.0" y="0" width="90" height="72.0"/><rect class="trans" x="315.0" y="72.0" width="30" height="48.0"/><rect class="serv" x="345.0" y="72.0" width="60" height="48.0"/><line class="muro" x1="0" y1="0" x2="180" y2="0"/><line class="muro" x1="315.0" y1="0" x2="405.0" y2="0"/><line class="abierto" x1="180" y1="0" x2="315.0" y2="0"/><line class="muro" x1="0" y1="0" x2="0" y2="120"/><line class="muro" x1="405.0" y1="0" x2="405.0" y2="120"/><line class="muro" x1="0" y1="120" x2="180" y2="120"/><line class="muro" x1="270" y1="120" x2="405.0" y2="120"/><line class="muro" x1="180" y1="120" x2="180" y2="141.0"/><line class="muro" x1="270" y1="120" x2="270" y2="141.0"/><line class="muro" x1="36.0" y1="90" x2="36.0" y2="96.0"/><line class="muro" x1="36.0" y1="114.0" x2="36.0" y2="120"/><line class="muro" x1="0" y1="90" x2="36.0" y2="90"/><line class="muro" x1="180" y1="0" x2="180" y2="3.0"/><line class="muro" x1="180" y1="60.0" x2="180" y2="75.0"/><line class="muro" x1="180" y1="99.0" x2="180" y2="120"/><line class="vidrio" x1="180" y1="3.0" x2="180" y2="60.0"/><line class="muro" x1="270" y1="0" x2="270" y2="3.0"/><line class="muro" x1="270" y1="60.0" x2="270" y2="78.0"/><line class="muro" x1="270" y1="99.0" x2="270" y2="120"/><line class="vidrio" x1="270" y1="3.0" x2="270" y2="60.0"/><line class="vidrio" x1="180" y1="63.0" x2="270" y2="63.0"/><line class="muro" x1="180" y1="102.0" x2="198.0" y2="102.0"/><line class="muro" x1="252.0" y1="102.0" x2="270" y2="102.0"/><line class="vidrio" x1="270" y1="72.0" x2="315.0" y2="72.0"/><line class="muro" x1="315.0" y1="0" x2="315.0" y2="6.0"/><line class="muro" x1="315.0" y1="66.0" x2="315.0" y2="78.0"/><line class="muro" x1="315.0" y1="102.0" x2="315.0" y2="120"/><line class="vidrio" x1="315.0" y1="6.0" x2="315.0" y2="66.0"/><line class="muro" x1="315.0" y1="72.0" x2="318.0" y2="72.0"/><line class="muro" x1="342.0" y1="72.0" x2="405.0" y2="72.0"/><line class="muro" x1="345.0" y1="72.0" x2="345.0" y2="84.0"/><line class="muro" x1="345.0" y1="108.0" x2="345.0" y2="120"/><line class="acceso" x1="210.0" y1="162.0" x2="210.0" y2="151.5" marker-end="url(#m-acc)"/><path class="visita" d="M210.0 150.0 L210.0 93.0 L126.0 93.0" marker-end="url(#m-vis)"/><path class="privada" d="M228.0 88.5 L330.0 88.5 L330.0 63.0" marker-end="url(#m-priv)"/><text class="lb" x="90.0" y="46.0">Estar · comedor · cocina</text><text class="lb s" x="18.0" y="106.5">toil.</text><text class="lb" x="225.0" y="28.0">Patio</text><text class="lb s" x="225.0" y="41.0">abierto al norte</text><text class="lb" x="225.0" y="80.5">Hall</text><text class="lb s" x="241.50000000000003" y="127.5">patio de</text><text class="lb s" x="241.50000000000003" y="138.0">entrada</text><text class="lb s" x="292.5" y="36.0" transform="rotate(-90 292.5 36.0)">patio chico</text><text class="lb s" x="292.5" y="112.5">paso</text><text class="lb" x="360.0" y="40.0">Dormitorio</text><text class="lb" x="375.0" y="100.0">Baño</text><line class="nfl" x1="401.0" y1="-4.0" x2="401.0" y2="-30.0" marker-end="url(#m-acc)"/><text class="norte" x="381.0" y="-10.0">N</text></svg>
+      <figcaption>Entre el hall y el dormitorio aparece un segundo patio, chico, solo del lado íntimo, con un paso vidriado al sur. Lo privado queda detrás de dos vacíos. La visita usa un toilette junto a la cocina.
+      <ul><li>Es la separación más clara dentro de un solo volumen.</li><li>El dormitorio tiene un patio propio que nadie más mira.</li><li>Alarga la casa un módulo chico, y suma un toilette.</li></ul></figcaption>
+    </figure>
+    <figure>
+      <h3>3 · Dormitorio al fondo del patio</h3>
+      <svg viewBox="-18.0 -132.0 396.0 294.0" role="img" aria-label="Variante 3: el dormitorio se corre al norte, al fondo de una galería que bordea el patio"><rect class="pub" x="0" y="0" width="180" height="120"/><rect class="ext" x="180" y="-96.0" width="66.0" height="144.0"/><rect class="trans" x="245.99999999999997" y="-96.0" width="24.0" height="144.0"/><rect class="deck" x="180" y="48.0" width="90" height="15.0"/><rect class="trans" x="180" y="63.0" width="90" height="39.0"/><rect class="ext" x="180" y="102.0" width="90" height="39.0"/><rect class="priv" x="270" y="-96.0" width="90" height="84.0"/><rect class="serv" x="270" y="-12.0" width="90" height="42.0"/><rect class="jard" x="270" y="30.0" width="90" height="90.0"/><line class="muro" x1="0" y1="0" x2="180" y2="0"/><line class="muro" x1="270" y1="-96.0" x2="360" y2="-96.0"/><line class="abierto" x1="180" y1="-96.0" x2="270" y2="-96.0"/><line class="muro" x1="0" y1="0" x2="0" y2="120"/><line class="muro" x1="360" y1="-96.0" x2="360" y2="30.0"/><line class="muro" x1="0" y1="120" x2="180" y2="120"/><line class="muro" x1="180" y1="120" x2="180" y2="141.0"/><line class="muro" x1="270" y1="120" x2="270" y2="141.0"/><line class="muro" x1="180" y1="0" x2="180" y2="3.0"/><line class="muro" x1="180" y1="60.0" x2="180" y2="75.0"/><line class="muro" x1="180" y1="99.0" x2="180" y2="120"/><line class="vidrio" x1="180" y1="3.0" x2="180" y2="60.0"/><line class="muro" x1="270" y1="-96.0" x2="270" y2="-90.0"/><line class="muro" x1="270" y1="-42.0" x2="270" y2="-36.0"/><line class="muro" x1="270" y1="-18.0" x2="270" y2="-6.0"/><line class="muro" x1="270" y1="15.0" x2="270" y2="66.0"/><line class="muro" x1="270" y1="99.0" x2="270" y2="120"/><line class="vidrio" x1="270" y1="-90.0" x2="270" y2="-42.0"/><line class="vidrio" x1="270" y1="66.0" x2="270" y2="99.0"/><line class="muro" x1="270" y1="30.0" x2="360" y2="30.0"/><line class="muro" x1="270" y1="-12.0" x2="360" y2="-12.0"/><line class="vidrio" x1="180" y1="63.0" x2="270" y2="63.0"/><line class="muro" x1="180" y1="102.0" x2="198.0" y2="102.0"/><line class="muro" x1="252.0" y1="102.0" x2="270" y2="102.0"/><line class="acceso" x1="210.0" y1="162.0" x2="210.0" y2="151.5" marker-end="url(#m-acc)"/><path class="visita" d="M210.0 150.0 L210.0 93.0 L126.0 93.0" marker-end="url(#m-vis)"/><path class="privada" d="M255.0 85.5 L255.0 55.5 L262.5 55.5 L262.5 -27.0 L288.0 -27.0" marker-end="url(#m-priv)"/><text class="lb" x="90.0" y="46.0">Estar · comedor · cocina</text><text class="lb" x="213.0" y="-32.0">Patio</text><text class="lb s" x="213.0" y="-19.0">al norte</text><text class="lb s" x="253.49999999999997" y="-60.0" transform="rotate(-90 253.49999999999997 -60.0)">galería</text><text class="lb" x="225.0" y="80.5">Hall</text><text class="lb s" x="241.50000000000003" y="127.5">patio de</text><text class="lb s" x="241.50000000000003" y="138.0">entrada</text><text class="lb" x="315.0" y="-50.00000000000001">Dormitorio</text><text class="lb" x="315.0" y="12.999999999999998">Baño</text><text class="lb s" x="315.0" y="78.0">jardín</text><line class="nfl" x1="356.0" y1="-94.0" x2="356.0" y2="-120.0" marker-end="url(#m-acc)"/><text class="norte" x="336.0" y="-100.0">N</text></svg>
+      <figcaption>El bloque privado se corre al norte y queda al fondo del patio grande, del otro lado de una galería que lo bordea. Desde el hall se ve el patio, pero el dormitorio está lejos y de costado. Al sur del hall queda un jardín en vez del bloque privado.
+      <ul><li>El patio queda abrazado: estar de un lado, galería y dormitorio del otro.</li><li>El dormitorio mira al norte sin compartir vista con el estar.</li><li>Más fachada y más techo. El baño queda sobre la galería, a mitad de camino.</li></ul></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Para seguir</h2>
+  <p>¿Alguna de las tres va para donde querías, o la separación tiene que pasar por otro lado (más distancia, otro nivel, un cerco)? Y para cualquiera de ellas: ¿un toilette para la visita está bien, o un solo baño?</p>
+</section>
+</div>
+</body>
+</html>
