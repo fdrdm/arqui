@@ -4,3 +4,5 @@ Ideas y Referencias/libros/
 _subir_drive/
 # Backups del CAD
 *.bak
+# Backups de Blender
+*.blend1
