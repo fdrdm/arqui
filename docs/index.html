@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Campito</title>
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="#inicio" id="marca">Casa Campito</a>
+  <nav>
+    <a href="#renders">Renders</a>
+    <a href="#visor">Visor 3D</a>
+    <a href="#dibujos">Dibujos</a>
+    <a href="#avance">Avance</a>
+  </nav>
+</header>
+
+<section id="inicio" class="portada">
+  <div class="portada-img" id="portada-img"></div>
+  <div class="portada-texto">
+    <h1 id="titulo"></h1>
+    <p id="bajada"></p>
+    <p class="actualizado" id="actualizado"></p>
+  </div>
+</section>
+
+<main>
+  <section class="bloque ficha-estado">
+    <div>
+      <h2>Ficha</h2>
+      <dl id="ficha"></dl>
+    </div>
+    <div>
+      <h2>Estado</h2>
+      <ul id="estado" class="estado"></ul>
+    </div>
+  </section>
+
+  <section id="renders" class="bloque">
+    <h2>Renders</h2>
+    <p class="nota" id="renders-nota"></p>
+    <div class="grilla" id="grilla-renders"></div>
+    <div id="bloque-ia" hidden>
+      <h3>Pasada por IA</h3>
+      <p class="nota">Los mismos renders, retocados con IA para acercarlos a una foto. Las proporciones pueden no ser exactas.</p>
+      <div class="grilla" id="grilla-ia"></div>
+    </div>
+  </section>
+
+  <section id="visor" class="bloque">
+    <h2>Visor 3D</h2>
+    <p class="nota" id="visor-nota"></p>
+    <div class="visor" id="visor-caja">
+      <canvas id="lienzo"></canvas>
+      <div class="visor-aviso" id="visor-aviso">Cargando el modelo…</div>
+      <aside class="visor-panel" id="visor-panel" hidden>
+        <button class="plegar" id="plegar" aria-expanded="true">Opciones</button>
+        <div id="panel-cuerpo">
+          <h4>Vistas</h4>
+          <div class="botones" id="vistas"></div>
+          <h4>Corte horizontal</h4>
+          <label class="corte"><input type="range" id="corte" min="0.4" max="4" step="0.05" value="4"><span id="corte-valor">sin corte</span></label>
+          <h4>Capas</h4>
+          <div class="capas" id="capas"></div>
+        </div>
+      </aside>
+      <button class="pantalla" id="pantalla" title="Pantalla completa">⤢</button>
+    </div>
+    <p class="ayuda">Arrastrar para girar · rueda o pellizco para acercar · botón derecho o dos dedos para desplazar</p>
+  </section>
+
+  <section id="dibujos" class="bloque">
+    <h2>Dibujos</h2>
+    <div class="dibujos" id="lista-dibujos"></div>
+  </section>
+
+  <section id="avance" class="bloque">
+    <h2>Avance</h2>
+    <div class="avance">
+      <div>
+        <h3>Últimos cambios</h3>
+        <ol class="cambios" id="cambios"></ol>
+      </div>
+      <div>
+        <h3>Quién aportó</h3>
+        <ul class="autores" id="autores"></ul>
+        <h3>Temas abiertos</h3>
+        <ul class="temas" id="temas"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="pie"></span>
+</footer>
+
+<div class="luz" id="luz" hidden>
+  <button class="luz-cerrar" id="luz-cerrar" aria-label="Cerrar">×</button>
+  <button class="luz-nav ant" id="luz-ant" aria-label="Anterior">‹</button>
+  <figure><img id="luz-img" alt=""><figcaption id="luz-pie"></figcaption></figure>
+  <button class="luz-nav sig" id="luz-sig" aria-label="Siguiente">›</button>
+</div>
+
+<script src="datos.js"></script>
+<script src="app.js"></script>
+<script type="module" src="visor.js"></script>
+</body>
+</html>

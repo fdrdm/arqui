@@ -6,3 +6,5 @@ _subir_drive/
 *.bak
 # Backups de Blender
 *.blend1
+__pycache__/
+*.blend1

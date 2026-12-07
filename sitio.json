@@ -1,0 +1,35 @@
+{
+  "titulo": "Casa Campito",
+  "bajada": "Casa de campo en Arana, La Plata. Dos volúmenes unidos por un pasillo vidriado, bajo un solo techo de chapa.",
+  "portada": "renders/02_noroeste.jpg",
+  "ficha": [
+    ["Ubicación", "Arana, La Plata"],
+    ["Planta", "12,75 × 5,40 m, modulada a 30 cm"],
+    ["Superficie cubierta", "≈ 59 m²"],
+    ["Techo", "Chapa a un agua, tirantes y machimbre a la vista"],
+    ["Fundación", "Pilotines Ø25 y vigas de 15 × 30"],
+    ["Muros", "Ladrillo hueco de 12, 15 terminado"]
+  ],
+  "estado": [
+    ["Planta", "Definida, con la barra de cocina", "hecho"],
+    ["Modelo 3D y renders", "Modelo completo con materiales y 14 vistas", "hecho"],
+    ["Fundaciones", "Plano de pilotines dibujado; falta ajustarlo sin la columna del estar", "en curso"],
+    ["Materiales", "Comprado lo necesario para los pilotines; falta para vigas, columnas y encadenado", "en curso"]
+  ],
+  "temas_abiertos": [
+    "Viga del estar: sin la columna del medio queda con 7 m de luz y hay que dimensionarla.",
+    "Tirantes del techo cruzando 5,40 m sin apoyo intermedio.",
+    "Orientación de la casa en el lote y cuál es la cara noroeste.",
+    "El patio interior quedó bajo el techo: definir si va cubierto o abierto."
+  ],
+  "dibujos": [
+    {"archivo": "planta_barra.dwg", "titulo": "Planta con la barra de cocina", "ventana": [30.4, 51.2, 49.0, 62.7]},
+    {"archivo": "pilotines.dwg", "titulo": "Plano de pilotines y vigas de fundación"}
+  ],
+  "renders": {
+    "01_frente": "Frente", "02_noroeste": "Cara noroeste y expansión", "03_contrafrente": "Contrafrente", "04_este": "Cara este",
+    "05_patio": "Patio interior", "06_cocina_barra": "Cocina y barra", "07_estar_desde_comedor": "Estar desde el comedor",
+    "08_living": "Living", "09_comedor": "Comedor", "10_pasillo": "Pasillo vidriado", "11_dormitorio": "Dormitorio",
+    "12_dormitorio_al_patio": "Dormitorio hacia el patio", "13_bano": "Baño", "14_bano_toallero": "Baño, ducha y toallero"
+  }
+}
