@@ -8,4 +8,39 @@
 - **Para qué**: sostiene los tirantes del techo en el sector público, sobre la línea de la puerta de entrada (a 1,80 m del eje del muro del frente), del muro oeste al muro de la entrada.
 - **Largo que se usa**: 7,35 m. Sobran 4,65 m de la barra.
 - **Peso**: 31,1 kg/m, unos 230 kg el tramo.
-- **Pendiente antes de comprar**: que quien firme la estructura confirme la sección (el 220 quedó en el límite de flecha con 100 kg/m² de sobrecarga) y cómo apoya en cada punta (1,6 t por apoyo: columna o dado de hormigón).
+- **Pendiente antes de comprar**: que quien firme la estructura confirme la sección y el apoyo de cada punta (placa y 2 bulones sobre la columna; 1,3 t por apoyo). Según el análisis del 7/12/2026 verifica (flecha 20 mm contra 24 admitidos), pero **solo si cada tirante va fijado al ala de arriba**: suelto no alcanza.
+
+## Estructura de hormigón (cómputo de las láminas E1 a E5, 7/12/2026)
+
+Lo que falta comprar descontando lo que ya hay (55 bolsas de cemento, 6 t de arena, 6 t de piedra, 12 barras de Ø10, 70 de Ø8, 15 de Ø6 y 30 de Ø4,2). Sale de `python3 herramientas/estructura.py`; si cambia la estructura, cambia esta lista.
+
+| Material | Falta |
+|---|---|
+| Cemento, bolsas de 25 kg | 85 |
+| Hierro Ø10, barras de 12 m | 56 |
+| Hierro Ø6, barras de 12 m | 105 |
+| Piedra | 3,9 t |
+| Arena | 0,9 t |
+| Telgopor de 5 cm (bajo las vigas de fundación) | 11 planchas de 1 × 1 m (9,2 m²) |
+| Polietileno de 200 micrones (doble manga de los 26 pilotines, de 0,00 a −2,00) | unos 100 m² |
+| Planchuela de 3 × 25 mm (una por atadura del techo, 47) | unos 8 m |
+
+- El hormigón está computado hecho en obra (14 bolsas por m³, 9,9 m³ en total). El reglamento pide **H-20 como mínimo**; si se compra elaborado, la cuenta de cemento, arena y piedra cambia.
+- El Ø8 alcanza con lo que hay (quedan unas 49 barras después de vigas y columnas).
+
+## Madera del techo (lámina E7)
+
+Eucalipto grandis clase 2 o mejor, **seca**. Pino común de segunda no sirve.
+
+| Pieza | Sección | Cantidad | Largo |
+|---|---|---|---|
+| Tirantes | 2×6" | 20 | 7,81 m, de una pieza |
+| Colas de alero | 2×6" | 8 | 0,84 m (4) y 1,20 m (4) |
+| Canes | 2×6" | 12 | 0,64 m |
+| Vigas de entrada y patio | 2×6" | 4 | 2,75 m |
+| Testeros | 2×6" | 2 | 13,85 m (en tramos) |
+| Clavaderas, de canto | 2×3" | 11 | 14,00 m (en tramos) |
+
+## Pendiente de decidir antes de comprar
+
+- **Ladrillo de los muros**: el reglamento de mampostería no admite el ladrillo hueco común como muro resistente. Si quien firme pide **bloque cerámico portante de 12**, cambia la compra de ladrillos (ver `estructura/analisis_estructural.pdf`, sección 6).

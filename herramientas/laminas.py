@@ -19,21 +19,24 @@ D = {"planta": ("PLANTA", (-6.4, -4.6, 13.6, 8.3), 20, []),
      "CC": ("CORTE C-C", (-8.4, -22.9, 15.6, -17.8), 40/3, []), "sol": ("SOL POR LAS PUERTAS DEL ESTAR", (30.2, -22.9, 42.5, -16.3), 20, []),
      "e1": ("PILOTINES", (-2.0, -42.2, 14.6, -31.3), 20, []), "e2": ("VIGAS DE FUNDACION", (-2.0, -55.2, 14.6, -44.3), 20, []),
      "e3": ("COLUMNAS", (-2.0, -68.2, 14.6, -57.3), 20, []), "e4": ("ENCADENADO SUPERIOR", (-2.0, -81.2, 14.6, -70.3), 20, []),
-     "sec": ("SECCIONES TIPO", (19.75, -40.35, 23.3, -38.45), 100, []), "comp": ("COMPUTO", (19.9, -44.0, 34.6, -41.7), 20, []),
-     "det": ("DETALLE DEL PILOTIN AL TECHO", (36.3, -46.15, 43.3, -40.6), 40, [])}
+     "sec": ("SECCIONES TIPO", (19.75, -40.35, 23.3, -38.45), 100, []), "comp": ("COMPUTO", (19.9, -44.5, 34.6, -41.7), 20, []),
+     "det": ("DETALLE DEL PILOTIN AL TECHO", (36.3, -48.25, 43.6, -40.6), 100/3, []),
+     "e7": ("TECHO: TIRANTES Y APOYOS", (-2.0, -94.2, 14.6, -82.3), 20, []), "notas": ("NOTAS DE OBRA", (19.8, -60.15, 33.6, -51.2), 20, [])}
 A3 = [("A1", "PLANTA", ["planta"]), ("A2", "VISTAS SUR Y NORTE", ["norte", "sur"]), ("A3", "VISTAS ESTE Y OESTE", ["este", "oeste"]), ("A4", "CORTES A-A Y B-B", ["AA", "BB"]),
       ("A5", "CORTE C-C Y SOL POR LAS PUERTAS", ["CC", "sol"]), ("E1", "PILOTINES", ["e1"]), ("E2", "VIGAS DE FUNDACION", ["e2"]), ("E3", "COLUMNAS", ["e3"]),
-      ("E4", "ENCADENADO SUPERIOR", ["e4"]), ("E5", "SECCIONES TIPO Y COMPUTO", ["sec", "comp"]), ("E6", "DETALLE DEL PILOTIN AL TECHO", ["det"])]
-A4 = [(f"{i+1:02d}", D[k][0], [k]) for i, k in enumerate(["planta", "sur", "norte", "este", "oeste", "AA", "BB", "CC", "sol", "e1", "e2", "e3", "e4", "sec", "comp", "det"])]
+      ("E4", "ENCADENADO SUPERIOR", ["e4"]), ("E5", "SECCIONES TIPO Y COMPUTO", ["sec", "comp"]), ("E6", "DETALLE DEL PILOTIN AL TECHO", ["det"]),
+      ("E7", "TECHO: TIRANTES Y APOYOS", ["e7"]), ("E8", "NOTAS DE OBRA", ["notas"])]         # E7 y E8 se agregaron al final para no cambiarles el número a las anteriores
+A4 = [(f"{i+1:02d}", D[k][0], [k]) for i, k in enumerate(["planta", "sur", "norte", "este", "oeste", "AA", "BB", "CC", "sol", "e1", "e2", "e3", "e4", "sec", "comp", "det", "e7", "notas"])]
 ESC = [(100, "1:10"), (200/3, "1:15"), (50, "1:20"), (40, "1:25"), (100/3, "1:30"), (25, "1:40"), (20, "1:50"), (40/3, "1:75"), (10, "1:100"), (8, "1:125"), (20/3, "1:150"), (5, "1:200")]
 nombre_esc = lambda k: next(n for v, n in ESC if abs(v-k) < 1e-6)
 COLOR = {"C-SOL": "225,130,0", "S-PILOTINES": "200,0,0", "S-ACERO": "200,0,0", "S-COLUMNAS": "0,90,200", "S-ENCADENADO": "0,130,60", "S-DINTELES": "180,0,150",
-         "S-IPN": "0,140,160", "S-MUROS": "150,150,150", "S-REFERENCIA": "165,165,165", "S-VIGAS-FUND": "200,90,0", "X-PERGOLA": "140,140,140", "V-ARBOL": "95,130,95",
+         "S-IPN": "0,140,160", "S-MADERA": "160,95,20", "S-MUROS": "150,150,150", "S-REFERENCIA": "165,165,165", "S-VIGAS-FUND": "200,90,0", "X-PERGOLA": "140,140,140", "V-ARBOL": "95,130,95",
          "X-ARBOL": "95,130,95", "E-TIRANTES": "150,150,150", "E-CANES": "150,150,150", "V-TERRENO": "90,90,90", "C-TERRENO": "90,90,90"}
 dib = json.loads(llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "inspect_drawing", "arguments": {}}}])[1]['result']['content'][0]['text'])
 capas = [l['name'] for l in dib['layers']]
 col = {c: COLOR.get(c, "125,125,125" if c.startswith("M-") else "0,0,0") for c in capas}
 GRILLAS = [c for c in capas if c.startswith("00-GRILLA")]
+for _k in ("e1", "e2", "e3", "e4", "sec", "comp", "det", "e7", "notas"): D[_k][3].append("fede")      # las marcas del usuario sobre los planos de estructura no se imprimen
 for n_, c_ in (("L-VENTANAS", "9"), ("L-ROTULO", "7")):
     if n_ not in capas: ex("layer.new", {"name": n_, "color": c_})
 hoy = datetime.date.today().isoformat(); SEP = 8

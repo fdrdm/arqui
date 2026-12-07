@@ -7,18 +7,18 @@
     ["Planta", "12,75 × 5,40 m, modulada a 30 cm"],
     ["Superficie cubierta", "≈ 59 m²"],
     ["Techo", "Chapa a un agua, tirantes y machimbre a la vista"],
-    ["Fundación", "Pilotines Ø25 y vigas de 15 × 30"],
+    ["Fundación", "26 pilotines Ø25 a −3,50 m y vigas de 15 × 30"],
     ["Muros", "Ladrillo hueco de 12, 15 terminado"]
   ],
   "estado": [
     ["Planta", "Definida, con la barra de cocina", "hecho"],
     ["Modelo 3D y renders", "Modelo completo con materiales y 14 vistas", "hecho"],
-    ["Fundaciones", "Plano de pilotines dibujado; falta ajustarlo sin la columna del estar", "en curso"],
-    ["Materiales", "Comprado lo necesario para los pilotines; falta para vigas, columnas y encadenado", "en curso"]
+    ["Estructura", "Láminas E1 a E8 y análisis estructural verificado; falta el suelo del lote, el tipo de ladrillo y la firma", "en curso"],
+    ["Materiales", "Comprado parte de lo de pilotines; lo que falta está en compras/por_comprar.md", "en curso"]
   ],
   "temas_abiertos": [
-    "Viga del estar: sin la columna del medio queda con 7 m de luz y hay que dimensionarla.",
-    "Tirantes del techo cruzando 5,40 m sin apoyo intermedio.",
+    "Viento: con columnas de 15 × 15 la estructura no se sostiene sola; decidir si los muros van de bloque cerámico portante o si se agrandan columnas.",
+    "Suelo: tres pozos de prueba hasta −4,00 m antes de perforar los pilotines.",
     "Orientación de la casa en el lote y cuál es la cara noroeste.",
     "El patio interior quedó bajo el techo: definir si va cubierto o abierto."
   ],

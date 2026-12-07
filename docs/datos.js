@@ -21,7 +21,7 @@ window.DATOS = {
   ],
   [
    "Fundación",
-   "Pilotines Ø25 y vigas de 15 × 30"
+   "26 pilotines Ø25 a −3,50 m y vigas de 15 × 30"
   ],
   [
    "Muros",
@@ -40,19 +40,19 @@ window.DATOS = {
    "hecho"
   ],
   [
-   "Fundaciones",
-   "Plano de pilotines dibujado; falta ajustarlo sin la columna del estar",
+   "Estructura",
+   "Láminas E1 a E8 y análisis estructural verificado; falta el suelo del lote, el tipo de ladrillo y la firma",
    "en curso"
   ],
   [
    "Materiales",
-   "Comprado lo necesario para los pilotines; falta para vigas, columnas y encadenado",
+   "Comprado parte de lo de pilotines; lo que falta está en compras/por_comprar.md",
    "en curso"
   ]
  ],
  "temas_abiertos": [
-  "Viga del estar: sin la columna del medio queda con 7 m de luz y hay que dimensionarla.",
-  "Tirantes del techo cruzando 5,40 m sin apoyo intermedio.",
+  "Viento: con columnas de 15 × 15 la estructura no se sostiene sola; decidir si los muros van de bloque cerámico portante o si se agrandan columnas.",
+  "Suelo: tres pozos de prueba hasta −4,00 m antes de perforar los pilotines.",
   "Orientación de la casa en el lote y cuál es la cara noroeste.",
   "El patio interior quedó bajo el techo: definir si va cubierto o abierto."
  ],
@@ -274,6 +274,36 @@ window.DATOS = {
  },
  "commits": [
   {
+   "id": "09dc5b2",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-07T10:26:31-03:00",
+   "asunto": "Estructura: vuelve a 16 columnas y 23 pilotines",
+   "detalle": "Columnas solo en esquinas, encuentros de muros y medio del frente y del fondo (sobre la viga central).\nPlanos E1 a E6, láminas A3 y A4, cómputo y modelo 3D regenerados.",
+   "archivos": 23,
+   "areas": [
+    [
+     "documentos",
+     13
+    ],
+    [
+     "renders",
+     4
+    ],
+    [
+     "sitio",
+     3
+    ],
+    [
+     "modelo 3D",
+     2
+    ],
+    [
+     "dibujos",
+     1
+    ]
+   ]
+  },
+  {
    "id": "8bc5e5a",
    "autor": "Federico Domenici",
    "fecha": "2026-12-07T10:02:16-03:00",
@@ -427,10 +457,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   5
+   6
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-07T10:25:04-03:00"
+ "generado": "2026-12-07T15:31:37-03:00"
 };
