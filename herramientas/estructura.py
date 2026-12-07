@@ -63,8 +63,8 @@ def cotas_gen(d):
 # E1 pilotines
 F = base(-39.0); banda(F, VC); capa("S-PILOTINES")
 for n, (x, y) in enumerate(ORD, 1): SOLIDO.append(F.circ(x, y, 0.125)); F.T(x+0.16, y+0.16, f"P{n}", 0.11)
-F.cota_x(list(XF), -0.9); cotas_gen(F); F.cota_y([0, 1.8, 3.0, 5.7], -0.9); F.cota_y([0, 1.8, 3.0, 5.7], 8.4); F.cota_y([0, 2.4, 5.7], 13.5); F.cota_x([9.6, 10.5, 12.6], 2.75, 0.07)
-F.titulo(6.3, -2.6, "E1 - PILOTINES", f"{len(PIL)} pilotines de 25 cm, uno bajo cada columna o a menos de 10 cm. De -1,50 (supuesto) a 0,00. En gris, las vigas de fundacion.")
+F.cota_x(list(XF), -0.9); cotas_gen(F); F.cota_y([0, 1.8, 3.0, 5.7], -0.9); F.cota_y([0, 1.8, 3.0, 5.7], 8.4); F.cota_y([0, 2.4, 5.7], 13.5); F.cota_x([9.6, 12.6], 2.75, 0.07)
+F.titulo(6.3, -2.6, "E1 - PILOTINES", f"{len(PIL)} pilotines de 25 cm, bajo las columnas y cada 1,80 m en frente y fondo. De -1,50 (supuesto) a 0,00. En gris, las vigas de fundacion.")
 # E2 vigas de fundación
 V = base(-52.0, False); capa("S-VIGAS-FUND")
 for v in VF+[VC]: banda(V, v)
@@ -79,9 +79,9 @@ V.titulo(6.3, -2.6, "E2 - VIGAS DE FUNDACION", "Seccion 15 x 30, de 0,00 a +0,30
 # E3 columnas
 K = base(-65.0); capa("S-COLUMNAS")
 for n, (x, y) in enumerate(CORD, 1): SOLIDO.append(K.R(x-E, y-E, x+E, y+E)); K.T(x+0.14, y+0.14, f"C{n}", 0.11)
-K.cota_x([0, 1.875, 3.525, 5.475, 7.2, 9.6, 11.1, 12.6], -0.9); cotas_gen(K); K.cota_y([0, 1.8, 3.075, 5.7], -0.9); K.cota_y([0, 1.8, 3.0, 5.7], 8.4); K.cota_y([0, 2.4, 5.7], 13.5)
-K.cota_x([0, 1.875, 3.675, 6.675, 7.2], 6.08, 0.07); K.cota_x([9.6, 10.5, 12.6], 2.75, 0.07)
-capa("S-TEXTO"); K.T(3.6, 3.9, "la estructura se sostiene sola: el techo baja por el encadenado a las columnas", 0.10, "C"); K.T(3.6, 3.7, "el ladrillo hueco de 12 solo cierra y arriostra", 0.10, "C")
+K.cota_x([0, 3.525, 7.2, 9.6, 12.6], -0.9); cotas_gen(K); K.cota_y([0, 1.8, 5.7], -0.9); K.cota_y([0, 1.8, 3.0, 5.7], 8.4); K.cota_y([0, 2.4, 5.7], 13.5)
+K.cota_x([0, 3.675, 7.2], 6.08, 0.07)
+capa("S-TEXTO"); K.T(3.6, 3.9, "columnas en esquinas, encuentros de muros y medio del frente y del fondo", 0.10, "C"); K.T(3.6, 3.7, "el encadenado reparte el techo; entre columnas colabora el muro", 0.10, "C")
 K.titulo(6.3, -2.6, "E3 - COLUMNAS", f"{len(COL)} columnas de 15 x 15, de +0,30 (arriba de la viga de fundacion) a +2,55 (fondo del encadenado): 2,25 m. Las dos del IPN siguen hasta +2,98.")
 # E4 encadenado superior
 G = base(-78.0, False); capa("S-ENCADENADO")
@@ -115,7 +115,7 @@ capa("S-PILOTINES"); s1.L((-0.05, 0), (-0.05, -0.55)); s1.L((0.20, 0), (0.20, -0
 capa("S-ACERO"); s1.L((-0.01, 0.22), (-0.01, -0.50)); s1.L((0.16, 0.22), (0.16, -0.50))
 capa("S-TEXTO"); s1.T(0.25, -0.20, "pilotin de 25 cm de diametro", 0.022); s1.T(0.25, -0.245, "4 hierros de 8 + estribos de 6 cada 20 cm", 0.022); s1.T(0.25, -0.29, "de -1,50 (supuesto) a 0,00", 0.022)
 seccion(21.8, 0.15, 0.15, (8, 8), (8, 8), "COLUMNA", ["15 x 15, dentro del muro", "4 hierros de 8 (supuesto)", "estribos de 6 cada 15 cm", "de +0,30 a +2,55 (2,25 m)"])
-seccion(20.0, 0.15, 0.20, (10, 10), (8, 8), "ENCADENADO SUPERIOR", y0=-40.2, notas=["15 cm de ancho x 20 de alto", "abajo: 2 hierros de 10 (hace de dintel)", "arriba: 2 hierros de 8", "estribos de 6 cada 15 cm", "de +2,55 a +2,75, horizontal"])
+seccion(20.0, 0.15, 0.20, (10, 10), (8, 8), "ENCADENADO SUPERIOR", y0=-40.2, notas=["15 cm de ancho x 20 de alto", "abajo: 2 de 10 (3 en frente y fondo)", "arriba: 2 hierros de 8", "estribos de 6 cada 15 cm", "de +2,55 a +2,75, horizontal"])
 
 # ══ detalle: del pilotín al techo (se muestra 1:20) ══
 D = Dib(38.0, -44.0); h = 0.05

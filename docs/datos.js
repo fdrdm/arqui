@@ -251,8 +251,8 @@ window.DATOS = {
    "h": 989,
    "titulo": "Planta con la barra de cocina",
    "archivo": "planta_barra.dwg",
-   "fecha": "2026-12-07T02:30:27-03:00",
-   "sin_subir": true,
+   "fecha": "2026-12-07T10:02:16-03:00",
+   "sin_subir": false,
    "v": 1796621427
   },
   {
@@ -273,6 +273,48 @@ window.DATOS = {
   "fecha": "2026-12-03T22:40:44-03:00"
  },
  "commits": [
+  {
+   "id": "8bc5e5a",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-07T10:02:16-03:00",
+   "asunto": "Estructura independiente, láminas A3 y A4, modelo 3D para despiece",
+   "detalle": "- casa_campito.dwg: dibujo en limpio con planta, decks, pérgola, vistas, cortes y estudio de sol\n- Estructura (herramientas/geometria.py, estructura.py): 25 pilotines, vigas de fundación 15x30\n  con viga central, 24 columnas 15x15 y encadenado 15x20 a la altura de las aberturas (hace de dintel);\n  detalle del pilotín al techo con niveles desde el terreno; materiales por etapa contra lo comprado\n- Láminas: juego A3 (laminas/) y juego A4 de un dibujo por hoja (laminas/a4/), sin grilla\n- Corte B-B pasa por baño y dormitorio\n- estructura_3d.blend y estructura_3d_despiece.blend: cada pieza es un objeto, por etapa de obra\n- Renders de estudio, pruebas de FLUX 3 Klein, sitio en docs/ y herramientas",
+   "archivos": 189,
+   "areas": [
+    [
+     "sitio",
+     77
+    ],
+    [
+     "renders",
+     71
+    ],
+    [
+     "documentos",
+     29
+    ],
+    [
+     "otros",
+     4
+    ],
+    [
+     "dibujos",
+     3
+    ],
+    [
+     "modelo 3D",
+     3
+    ],
+    [
+     "referencias",
+     1
+    ],
+    [
+     "compras",
+     1
+    ]
+   ]
+  },
   {
    "id": "9bf6c85",
    "autor": "Federico Domenici",
@@ -385,10 +427,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   4
+   5
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-07T10:01:50-03:00"
+ "generado": "2026-12-07T10:25:04-03:00"
 };
