@@ -20,17 +20,47 @@ YP = (1.8, 3.75)                                     # filas intermedias de pilo
 # Pedido del usuario (2026-12-08): pilotines parejos, alineados en filas, y nunca a menos de 1,50 m uno de otro.
 # (11,10; 2,40): agregado el 2026-12-07 por el análisis estructural (la viga entre baño y dormitorio recorría 3 m sin apoyo); queda a 1,62 m del más cercano.
 PIL = [(x, 0) for x in XF]+[(x, 5.7) for x in XF]+[(x, y) for x in (0, 7.2, 9.6, 12.6) for y in YP]+[(3.6, 2.85), (11.1, 2.4)]
-# 16 columnas: esquinas y encuentros de muros, como en el plano original, más una al medio del frente y del fondo sobre la viga central.
+# Columnas (eran 16, ahora 18, ver abajo): esquinas y encuentros de muros, como en el plano original, más una al medio del frente y del fondo sobre la viga central.
 # El 2026-12-08 propuse 24 para que el pórtico trabajara sin muros y el usuario lo rechazó ("¿cómo vas a poner tantas columnas?"): no volver a multiplicarlas.
 COL = [(0, 0), (7.2, 0), (9.6, 0), (12.6, 0), (0, 5.7), (7.2, 5.7), (9.6, 5.7), (12.6, 5.7),         # esquinas
-       (3.525, 0), (3.675, 5.7),                                                                     # medio del frente y del fondo (en el paño lleno junto al eje 3,60)
-       (0, 1.8), (7.2, 1.8), (7.2, 3.0), (9.6, 1.8), (9.6, 3.0), (12.6, 2.4)]                        # encuentros de muros y apoyos del IPN
+       (3.6, 0), (3.6, 5.7),                                                                         # medio del frente y del fondo, sobre el cruce con la viga central y su pilotín
+       # (2026-12-28: estaban corridas 7,5 cm a 3,525 y 3,675 para no tocar V2 y P4; el usuario: "los hierros salen desde los pilotines", así que se corrieron los vanos)
+       (0, 1.8), (7.2, 1.8), (9.6, 1.8),                                                             # encuentros de muros y apoyos del IPN
+       (0, 3.75), (7.2, 3.75), (9.6, 3.75), (12.6, 1.8), (12.6, 3.75)]                               # como se hizo en obra (usuario, 2026-12-28, a verificar en obra):
+# los hierros salen de los pilotines, así que hay columna en cada pilotín de muro. Antes C6 (7,20; 3,00), C7 (9,60; 3,00) y C8 (12,60; 2,40) estaban en los
+# encuentros de muros, lejos de todo pilotín; en obra se corrieron a P10, P11 y P18 y se agregaron columnas en P9 y P12 (18 en total).
 COL_IPN = [(0, 1.8), (7.2, 1.8)]                     # siguen hasta el asiento del IPN
-VANOS = [("y", 0, 1.2, 3.0), ("y", 0, 3.6, 5.4),      # cocina: dos ventanas horizontales (antes 4 rajas)
-         ("y", 5.7, 0.6, 1.8), ("y", 5.7, 2.4, 3.6), ("y", 5.7, 4.2, 6.6),
-         ("y", 1.8, 7.275, 9.525), ("y", 3.0, 7.275, 9.525), ("x", 0, 1.8, 3.0), ("x", 7.2, 1.875, 2.925), ("x", 7.2, 3.75, 4.95),
-         ("x", 9.6, 1.875, 2.925), ("x", 9.6, 3.15, 3.75), ("x", 9.6, 4.95, 5.55), ("x", 12.6, 0.3, 2.1), ("x", 12.6, 3.45, 5.25),
-         ("y", 1.8, 9.675, 10.425), ("y", 3.0, 9.675, 10.425)]      # puertas del baño y del dormitorio
+# ABERTURAS: una por vano, en un solo lugar (2026-12-28). La usan el cálculo (VANOS), la planta (huecos de los muros) y el replanteo para los albañiles.
+# (código, eje, coordenada, desde, hasta, antepecho sobre el piso terminado, qué es, carpintería)   eje "y": muro paralelo al frente en y = coordenada; "x": muro hacia el fondo
+# Todas terminan arriba a 2,285 sobre el piso (+2,785): el fondo del encadenado hace de dintel. Las ventanas compradas suben con el dintel (antepecho = 2,285 - alto).
+DINTEL = 2.285                                       # 2026-12-29: encadenado subido en toda la casa (antes 2,05): la puerta de entrada mide 2,20
+ABERTURAS = [
+    ("V1", "y", 0, 1.2, 3.0, 1.00, "cocina, frente", "ventana 2 hojas (a definir)"),
+    ("V2", "y", 0, 3.675, 5.475, 1.00, "cocina, frente", "ventana 2 hojas (a definir)"),
+    ("P1", "y", 1.8, 7.275, 9.525, 0.0, "entrada", "puerta 2 hojas 1,20 x 2,20 COMPRADA + 2 panos fijos de 0,525 x 2,20"),
+    ("F1", "y", 3.0, 7.5, 9.3, 0.0, "hall al patio", "pano fijo vidriado (a fabricar)"),     # 1,80 entre mochetas de 22,5: no va contra las columnas (pedido del 2026-12-28)
+    ("P2", "x", 7.2, 3.825, 4.875, 0.0, "estar al patio", "puerta 2 hojas (a definir)"),     # 1,05 centrada en el eje 4,35: la columna de P10 ocupa hasta 3,825
+    ("P3", "y", 5.7, 0.6, 1.8, 0.0, "estar al deck norte", "puerta 2 hojas (a definir)"),
+    ("P4", "y", 5.7, 2.325, 3.525, 0.0, "estar al deck norte", "puerta 2 hojas (a definir)"),
+    ("F2", "y", 5.7, 4.2, 6.6, 0.90, "comedor, fondo", "pano fijo 4 vidrios (a definir)"),
+    ("P5", "x", 0, 1.875, 3.075, 0.0, "estar al deck oeste", "puerta 2 hojas (a definir)"),   # corrida 7,5 cm: la columna de (0; 1,80) se metía en el vano (2026-12-28)
+    ("P6", "x", 9.6, 3.075, 3.675, 0.0, "dormitorio al patio", "puerta 1 hoja (a definir)"),  # corrida 7,5 cm: la columna de P11 arranca en 3,675
+    ("P7", "x", 9.6, 4.95, 5.55, 0.0, "dormitorio al patio", "puerta 1 hoja (a definir)"),
+    ("V3", "x", 12.6, 0.15, 0.6, 1.285, "bano, costado este", "ventana 1 hoja 0,45 x 1,00 COMPRADA"),
+    ("V4", "x", 12.6, 0.9, 1.35, 1.285, "bano, costado este", "ventana 1 hoja 0,45 x 1,00 COMPRADA"),
+    ("V5", "y", 5.7, 10.175, 12.025, 0.935, "dormitorio, fondo", "ventana 3 hojas 1,85 x 1,35 COMPRADA"),
+    ("P8", "y", 1.8, 9.675, 10.425, 0.0, "pasillo al bano", "puerta placa 1 hoja (a comprar)"),
+    ("P9", "y", 3.0, 9.675, 10.425, 0.0, "pasillo al dormitorio", "puerta placa 1 hoja (a comprar)"),
+    ("--", "x", 7.2, 1.875, 2.925, 0.0, "estar-comedor al hall", "paso sin carpinteria"),   # el usuario (2026-12-29): se entra directo al living-comedor, sin puerta
+    ("--", "x", 9.6, 1.875, 2.925, 0.0, "paso hall - pasillo", "sin carpinteria")]
+VANOS = [(e, c, a, b) for _, e, c, a, b, *_ in ABERTURAS]
+# Muros por tramo, a eje (medio muro E a cada lado); los huecos salen de ABERTURAS. Antes estaban en planta_interior.py.
+MUROS_Y = {0: [(-E, 5.775)], 12.6: [(-E, 5.775)], 7.2: [(-E, 1.875), (2.925, 5.775)], 9.6: [(-E, 1.875), (2.925, 5.775)],
+           10.5: [(1.725, 3.075)], 11.4: [(1.425, 2.325)], 6.3: [(0.825, 1.725)]}      # 6,30: cubículo de heladera y calefón (2026-12-13)
+MUROS_X = {0: [(E, 7.125), (9.675, 12.525)], 5.7: [(E, 7.125), (9.675, 12.525)], 1.8: [(6.225, 7.125)], 2.4: [(10.575, 12.525)],
+           3.0: [(7.275, 9.525)]}       # hall al patio: dos mochetas a los lados de F1 (2026-12-28)
+def huecos(eje, c, a, b):
+    return sorted((v0, v1) for _, e, cc, v0, v1, *_ in ABERTURAS if e == eje and abs(cc-c) < 1e-6 and v0 >= a-1e-6 and v1 <= b+1e-6)
 TAB = [(6.225, 1.725, 7.125, 1.875), (6.225, 0.825, 6.375, 1.725),     # cubículo de heladera y calefón (2026-12-13)
        (10.425, 1.725, 10.575, 2.325), (11.325, 1.425, 11.475, 2.325)]   # tabiques
 PROF = 3.50                                          # profundidad de los pilotines: 1,50 m dentro del suelo firme, que según el estudio de suelos vecino empieza a -2,00.
@@ -39,7 +69,8 @@ PROF = 3.50                                          # profundidad de los piloti
 FIRME = 2.00                                         # profundidad a la que el estudio vecino encuentra el suelo firme (a verificar en cada pozo)
 Z_VF = (0.00, 0.30)                                  # viga de fundación: apoyada a nivel de terreno
 NPT = 0.50                                           # piso interior
-Z_ENC = (2.55, 2.75)                                 # encadenado: su fondo es la cabeza de puertas y ventanas (2,05 sobre el piso)
+Z_ENC = (2.785, 2.985)                               # encadenado: su fondo es la cabeza de puertas y ventanas (2,285 sobre el piso = 12 hiladas de hueco sobre el comun);
+                                                     # arriba, a +2,985, apoya el IPN (2026-12-29: subido 23,5 cm, antes 2,55-2,75)
 Z_IPN = (2.985, 3.205)                               # IPN 220 bajo los tirantes en y = 1,80
 Z_TIR = 3.10                                         # bajo tirante sobre el muro del frente; sube 5,6 % hacia el fondo
 IPN = (1.8, -0.075, 7.275)                           # y, x0, x1
@@ -70,4 +101,4 @@ ARM = {"pilotin": {"barras": (4, 8), "estribo": (6, 20), "espera": 0.40},      #
 TORSION = []      # antes ("x", 7.2, 0, 1.8) y ("y", 2.4, 10.5, 12.6): tramos de viga de fundación que sostienen un tabique en voladizo: estribos cerrados cada 8 cm
 ANCHO_TORSION = 0.25                                 # esos tramos van de 25 x 30 (centrados en el eje), con 2 Ø8 más a media altura: la revisión independiente del 2026-12-07
                                                      # mostró que en 15 x 30 la sección no resiste la torsión (bielas) aunque se agreguen estribos
-REF_ENC = [(3.525, 0, 2.0, 10)]                       # refuerzo arriba del encadenado sobre la columna del medio del frente: (x, y, largo, diámetro)
+REF_ENC = [(3.6, 0, 2.0, 10)]                       # refuerzo arriba del encadenado sobre la columna del medio del frente: (x, y, largo, diámetro)

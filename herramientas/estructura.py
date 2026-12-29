@@ -113,10 +113,11 @@ notas(V, XN, 7.52, ["PARA EL ARMADO", f"Seccion 15 x 30. Abajo {fe(vb['abajo'])}
 # E3 columnas
 K = base("e3"); poner(K, "EST-COLUMNAS", "S-COLUMNAS")
 for n, (x, y) in enumerate(CORD, 1): K.T(x+0.14, y+0.14, f"C{n}", 0.11)
-K.cota_x([0, 3.525, 7.2, 9.6, 12.6], -0.9); poner(K, "EST-COTAS", "S-COTAS"); K.cota_y([0, 1.8, 5.7], -0.9); K.cota_y([0, 1.8, 3.0, 5.7], 8.4); K.cota_y([0, 2.4, 5.7], 13.5)
-K.cota_x([0, 3.675, 7.2], 6.08, 0.07)
-capa("S-TEXTO"); K.T(3.6, 3.9, "columnas en esquinas, encuentros de muros y medio del frente y del fondo", 0.10, "C"); K.T(3.6, 3.7, "el encadenado reparte el techo; entre columnas colabora el muro", 0.10, "C")
-K.titulo(6.3, -2.6, "E3 - COLUMNAS", f"{len(COL)} columnas de 15 x 15, de +0,30 (arriba de la viga de fundacion) a +2,55 (fondo del encadenado): 2,25 m. Las dos del IPN siguen hasta +2,98.")
+K.cota_x([0, 3.6, 7.2, 9.6, 12.6], -0.9); poner(K, "EST-COTAS", "S-COTAS"); K.cota_y([0, 1.8, 3.75, 5.7], -0.9); K.cota_y([0, 1.8, 3.75, 5.7], 8.4); K.cota_y([0, 1.8, 3.75, 5.7], 13.5)
+K.cota_x([0, 3.6, 7.2], 6.08, 0.07)
+capa("S-TEXTO")
+for i_, t_ in enumerate(("una columna sobre cada pilotin de muro", "(hierros desde el pilotin, como en obra)", "el encadenado reparte el techo;", "entre columnas colabora el muro")): K.T(1.8, 1.25-0.18*i_, t_, 0.08, "C")
+K.titulo(6.3, -2.6, "E3 - COLUMNAS", f"{len(COL)} columnas de 15 x 15, de +0,30 (arriba de la viga de fundacion) a +2,785 (fondo del encadenado): 2,485 m. Las dos del IPN siguen hasta +2,985, arriba del encadenado, donde apoya el IPN.")
 notas(K, XN, 7.52, ["PARA LEVANTAR", "Primero el muro, dejando el hueco de la columna; despues se llena.", f"{fe(cb['barras'])} y estribos de {cb['estribo'][0]} cada {cb['estribo'][1]} cm.", "Cada 3 hiladas, 2 hierros de 4,2 de 1 m: cruzan la columna",
                      "y entran 50 cm en la junta del muro de cada lado.", "Arriba, los 4 hierros doblan 20 cm dentro del encadenado."])
 # E4 encadenado superior: sigue los muros (ENC), no las vigas de fundación
@@ -131,13 +132,13 @@ for k, c, a, b in VANOS:
     if (k, c, a, b) in PASOS: continue
     if k == "y": G.R(a, c-0.03, b, c+0.03)
     else: G.R(c-0.03, a, c+0.03, b)
-capa("S-IPN"); G.R(-E, 1.8-0.049, 7.275, 1.8+0.049); G.T(3.6, 1.95, "IPN 220 de 7,35 m: apoya en las dos columnas que siguen hasta +2,98", 0.09, "C")
+capa("S-IPN"); G.R(-E, 1.8-0.049, 7.275, 1.8+0.049); G.T(3.6, 1.95, "IPN 220 de 7,35 m: apoya arriba del encadenado (+2,985) sobre las dos columnas", 0.09, "C")
 G.cota_x([0, 7.2, 9.6, 10.5, 12.6], -0.9); poner(G, "EST-COTAS", "S-COTAS"); G.cota_y([0, 1.8, 3.0, 5.7], -0.9); G.cota_y([0, 2.4, 5.7], 13.5)
-capa("S-TEXTO"); G.T(3.6, 3.9, "encadenado 15 x 20 horizontal, de +2,55 a +2,75, sobre todos los muros", 0.10, "C"); G.T(3.6, 3.7, "hace de dintel: todas las puertas y ventanas (en magenta) llegan hasta el", 0.10, "C")
-G.T(3.6, 3.5, "arriba, ladrillos hasta el techo: 35 cm al frente, 68 cm al fondo", 0.10, "C")
-for (k, c, a, b), alto in ENC_ALTO.items(): G.T((a+b)/2, c+0.20, f"15 x {round(alto*100)} (de +2,55 a +{coma(Z_ENC[0]+alto)}): {fe(e3['abajo'])} abajo y {fe(e3['arriba'])} arriba, estribos cada {e3['estribo'][1]}", 0.09, "C")
+capa("S-TEXTO"); G.T(3.6, 3.9, "encadenado 15 x 20 horizontal, de +2,785 a +2,985, sobre todos los muros", 0.10, "C"); G.T(3.6, 3.7, "hace de dintel: todas las puertas y ventanas (en magenta) llegan hasta el", 0.10, "C")
+G.T(3.6, 3.5, "arriba, ladrillos hasta el techo: 12 cm al frente, 44 cm al fondo", 0.10, "C")
+for (k, c, a, b), alto in ENC_ALTO.items(): G.T((a+b)/2, c+0.20, f"15 x {round(alto*100)} (de +2,785 a +{coma(Z_ENC[0]+alto, 3)}): {fe(e3['abajo'])} abajo y {fe(e3['arriba'])} arriba, estribos cada {e3['estribo'][1]}", 0.09, "C")
 G.T(7.75, 2.35, "paso abierto", 0.07, "C"); G.T(9.05, 2.35, "paso abierto", 0.07, "C")
-G.titulo(6.3, -2.6, "E4 - ENCADENADO SUPERIOR", "Un solo hormigonado a la altura de la cabeza de las aberturas (2,05 sobre el piso). No hay dinteles aparte. En gris, las columnas; en rojo, el tramo de 15 x 30.")
+G.titulo(6.3, -2.6, "E4 - ENCADENADO SUPERIOR", "Un solo hormigonado a la altura de la cabeza de las aberturas (2,285 sobre el piso, +2,785). No hay dinteles aparte. En gris, las columnas; en rojo, el tramo de 15 x 30.")
 notas(G, XN, 7.52, ["PARA EL ARMADO", f"15 x 20: abajo {fe(eb['abajo'])} ({eb['abajo_frente_fondo'][0]} en el frente y el fondo), arriba {fe(eb['arriba'])}.", f"Fondo del estar (en rojo): 15 x 30, {fe(e3['abajo'])} abajo y {fe(e3['arriba'])} arriba.",
                      f"Estribos de {eb['estribo'][0]} cada {eb['estribo'][1]}; cada {eb['estribo_apoyo'][1]} en los 50 cm junto a cada columna.", "En esquinas y encuentros los hierros doblan 40 cm en el otro tramo.",
                      "Antes de hormigonar: dejar un hierro de 6 por cada tirante (ver E7)."])
@@ -190,11 +191,11 @@ s1 = seccion(20.0, 0.15, 0.30, hierros(vb["abajo"]), hierros(vb["arriba"]), "VIG
 capa("S-PILOTINES"); s1.L((-0.05, 0), (-0.05, -0.55)); s1.L((0.20, 0), (0.20, -0.55)); s1.L((-0.05, -0.55), (0.02, -0.52), (0.08, -0.58), (0.20, -0.55))
 capa("S-ACERO"); s1.L((-0.01, 0.22), (-0.01, -0.50)); s1.L((0.16, 0.22), (0.16, -0.50))
 capa("S-TEXTO"); s1.T(0.25, -0.20, "pilotin de 25 cm de diametro", 0.022); s1.T(0.25, -0.245, f"{pb['barras'][0]} hierros de {pb['barras'][1]} + estribos de {pb['estribo'][0]} cada {pb['estribo'][1]} cm", 0.022); s1.T(0.25, -0.29, f"de -{coma(PROF)} a 0,00", 0.022)
-seccion(21.8, 0.15, 0.15, hierros((2, cb["barras"][1])), hierros((2, cb["barras"][1])), "COLUMNA", ["15 x 15, dentro del muro", f"{cb['barras'][0]} hierros de {cb['barras'][1]}", f"estribos de {cb['estribo'][0]} cada {cb['estribo'][1]} cm", "de +0,30 a +2,55 (2,25 m)"])
+seccion(21.8, 0.15, 0.15, hierros((2, cb["barras"][1])), hierros((2, cb["barras"][1])), "COLUMNA", ["15 x 15, dentro del muro", f"{cb['barras'][0]} hierros de {cb['barras'][1]}", f"estribos de {cb['estribo'][0]} cada {cb['estribo'][1]} cm", "de +0,30 a +2,785 (2,485 m)"])
 seccion(20.0, 0.15, 0.20, hierros(eb["abajo"]), hierros(eb["arriba"]), "ENCADENADO SUPERIOR", y0=-40.2, notas=["15 cm de ancho x 20 de alto", f"abajo: {fe(eb['abajo'])} ({eb['abajo_frente_fondo'][0]} en frente y fondo)", f"arriba: {eb['arriba'][0]} hierros de {eb['arriba'][1]}",
-     f"estribos de {eb['estribo'][0]} cada {eb['estribo'][1]} cm", f"(cada {eb['estribo_apoyo'][1]} junto a las columnas)", "de +2,55 a +2,75, horizontal"])
+     f"estribos de {eb['estribo'][0]} cada {eb['estribo'][1]} cm", f"(cada {eb['estribo_apoyo'][1]} junto a las columnas)", "de +2,785 a +2,985, horizontal"])
 seccion(21.8, 0.15, 0.30, hierros(e3["abajo"]), hierros(e3["arriba"]), "ENCADENADO DEL FONDO DEL ESTAR", y0=-40.2, notas=["15 cm de ancho x 30 de alto", f"abajo: {e3['abajo'][0]} hierros de {e3['abajo'][1]}", f"arriba: {e3['arriba'][0]} hierros de {e3['arriba'][1]}",
-     f"estribos de {e3['estribo'][0]} cada {e3['estribo'][1]} cm", "de +2,55 a +2,85"])
+     f"estribos de {e3['estribo'][0]} cada {e3['estribo'][1]} cm", "de +2,785 a +3,085"])
 
 # ══ detalle: del pilotín al techo (se muestra 1:30) ══
 D = Dib(*ORIGEN["det"]); h = 0.06
@@ -218,14 +219,14 @@ D.L((-1.0, Z_ENC[0]+0.04), (1.0, Z_ENC[0]+0.04)); D.L((-1.0, Z_ENC[1]-0.04), (1.
 capa("S-COTAS"); D.cota_y([-PROF, -FIRME, 0, 0.30, Z_ENC[0], Z_ENC[1], Z_TIR], -1.45, h)
 for z, t in ((-PROF, f"-{coma(PROF)}  fondo del pilotin: {coma(PROF-FIRME)} m dentro del suelo firme"), (-FIRME, f"-{coma(FIRME)}  suelo firme en el lote vecino (verificar en cada pozo)"),
              (0, "0,00  TERRENO = fondo de la viga de fundacion = cabeza del pilotin"), (0.30, "+0,30  arriba de la viga de fundacion = ARRANQUE DE LA COLUMNA"),
-             (NPT, "+0,50  piso interior terminado"), (Z_ENC[0], "+2,55  fondo del encadenado = cabeza de las aberturas = FIN DE LA COLUMNA"), (Z_ENC[1], "+2,75  arriba del encadenado"), (Z_TIR, "+3,10  bajo tirante al frente (al fondo, +3,43)")):
+             (NPT, "+0,50  piso interior terminado"), (Z_ENC[0], "+2,785  fondo del encadenado = cabeza de las aberturas = FIN DE LA COLUMNA"), (Z_ENC[1], "+2,985  arriba del encadenado (asiento del IPN)"), (Z_TIR, "+3,10  bajo tirante al frente (al fondo, +3,43)")):
     D.L((1.05, z), (1.35, z)); D.T(1.40, z-0.02, t, h)
 capa("S-TEXTO")
 D.T(0.20, -0.75, "PILOTIN: 25 cm de diametro", h); D.T(0.20, -0.85, f"{pb['barras'][0]} hierros de {pb['barras'][1]} + estribos de {pb['estribo'][0]} cada {pb['estribo'][1]}", h); D.T(0.20, -0.95, "los hierros entran 25 cm en la viga y doblan 15", h)
 D.T(-1.2, -1.0, "arcilla que se hincha", h); D.T(-1.2, -1.1, f"(de 0,00 a -{coma(FIRME)})", h); D.T(-1.2, -1.3, "doble manga de", h); D.T(-1.2, -1.4, "polietileno contra", h); D.T(-1.2, -1.5, "la tierra", h); D.T(-1.2, -FIRME-0.5, "suelo firme (tosca)", h); D.T(0.20, -0.16, "telgopor de 5 cm bajo la viga", h)
-D.T(-1.0, -0.16, "VIGA DE FUNDACION", h); D.T(0.20, 1.45, "COLUMNA 15 x 15: mide 2,25 m", h); D.T(0.20, 1.35, f"{fe(cb['barras'])} + estribos de {cb['estribo'][0]} cada {cb['estribo'][1]}", h); D.T(0.20, 1.25, "arranca con pata de 25 cm dentro de la viga", h)
+D.T(-1.0, -0.16, "VIGA DE FUNDACION", h); D.T(0.20, 1.45, "COLUMNA 15 x 15: mide 2,485 m", h); D.T(0.20, 1.35, f"{fe(cb['barras'])} + estribos de {cb['estribo'][0]} cada {cb['estribo'][1]}", h); D.T(0.20, 1.25, "arranca con pata de 25 cm dentro de la viga", h)
 D.T(0.20, 1.15, "y termina con gancho de 20 dentro del encadenado", h); D.T(-0.95, 1.45, "ladrillo hueco", h); D.T(-0.95, 1.35, "de 12 (cierra)", h); D.T(-0.95, 0.36, "3 hiladas de comun", h*0.8)
-D.T(-0.95, Z_ENC[1]+0.14, "ladrillos hasta el techo", h); D.T(-0.95, Z_TIR+0.05, "tirante 2x6", h); D.T(-1.0, Z_ENC[0]-0.10, "ENCADENADO 15 x 20", h)
+D.T(-0.95, Z_ENC[1]+0.03, "2 hiladas de comun hasta el tirante", h*0.8); D.T(-0.95, Z_TIR+0.05, "tirante 2x6", h); D.T(-1.0, Z_ENC[0]-0.10, "ENCADENADO 15 x 20", h)
 D.T(0.2, -PROF-0.35, "DETALLE: DEL PILOTIN AL TECHO", 0.11, "C"); D.T(0.2, -PROF-0.52, "todas las alturas se miden desde el terreno natural (0,00)", h, "C")
 
 # ══ cómputo ══
@@ -287,7 +288,7 @@ for d, nombre, nec in ETAPAS:
 NOTAS = [("ANTES DE EMPEZAR", ["Secciones y armaduras salen del calculo de estructura/analisis_estructural.pdf.", "El dato de suelo es de un lote vecino: falta el estudio de suelos de este lote.",
                                "Estos planos los tiene que revisar y firmar un profesional matriculado."]),
          ("PENDIENTE DE DECIDIR CON QUIEN FIRME", ["Ladrillo de los muros: el reglamento de mamposteria (CIRSOC 501-E) no admite el ladrillo hueco comun como muro resistente. Definir si los muros van de bloque ceramico portante de 12.",
-                                                   "Encadenado: el reglamento lo pide pegado al techo y este va a la altura de los dinteles, con 35 a 68 cm de ladrillo encima. Definir si se agrega un encadenado de coronamiento.",
+                                                   "Encadenado: el reglamento lo pide pegado al techo. Desde el 29/12 va lo mas alto posible (+2,985, donde apoya el IPN): quedan 12 cm de ladrillo al frente y 44 al fondo. Confirmar que alcanza.",
                                                    "Vanos de mas de 1,80 m (ventanal del fondo del estar y pasos del pasillo) y tramos de muro de menos de 60 cm entre una ventana y una columna: ajustarlos o justificarlos por calculo.",
                                                    "Suelo: la fundacion esta calculada con el dato del lote vecino. Los 3 pozos de prueba dicen si vale.",
                                                    "Viento: el techo tiene que trabajar como diafragma para llevar el empuje a los muros transversales. Clavado del cielorraso y bulones del IPN: los define quien firme.",
@@ -302,9 +303,9 @@ NOTAS = [("ANTES DE EMPEZAR", ["Secciones y armaduras salen del calculo de estru
          ("VIGAS DE FUNDACION (E2)", [f"15 x 30. Abajo {fe(vb['abajo'])}, arriba {fe(vb['arriba'])}. Estribos de {vb['estribo'][0]} cada {vb['estribo'][1]} cm, cerrados con gancho.", "Las vigas del frente y del fondo van de corrido, tambien bajo la entrada y el patio.",
                                       "Debajo de todas las vigas, 5 cm de telgopor: la arcilla se hincha y no tiene que empujar la viga.", "Tabiques interiores de ladrillo del 8 (heladera, fondo del pasillo, ducha): sobre el contrapiso, sin viga. Bajo cada uno, franja de 60 cm de contrapiso de 10 cm con malla de 6 cada 15. Junta (buna o sellador) donde tocan un muro; el del pasillo no toca el encadenado: 2 cm de telgopor arriba.",
                                       "Empalmes: 55 cm el hierro de 8 y 70 cm el de 10. Abajo se empalma sobre un pilotin; arriba, al medio del tramo.", f"Antes de hormigonar, dejar los arranques de las {len(COL)} columnas: {fe(cb['barras'])} con pata de 25 cm."]),
-         ("COLUMNAS (E3)", [f"15 x 15, {fe(cb['barras'])}, estribos de {cb['estribo'][0]} cada {cb['estribo'][1]} cm. De +0,30 a +2,55; las 2 del IPN, hasta +2,98.", "Primero se levanta el muro, dejando el hueco de la columna; despues se llena.",
+         ("COLUMNAS (E3)", [f"15 x 15, {fe(cb['barras'])}, estribos de {cb['estribo'][0]} cada {cb['estribo'][1]} cm. De +0,30 a +2,785; las 2 del IPN, hasta +2,985 (arriba del encadenado).", "Primero se levanta el muro, dejando el hueco de la columna; despues se llena.",
                             "Cada 3 hiladas, 2 hierros de 4,2 de 1 m que cruzan la columna y entran 50 cm en la junta de cada lado.", "Arriba, los 4 hierros doblan 20 cm dentro del encadenado."]),
-         ("ENCADENADO (E4)", [f"15 x 20, de +2,55 a +2,75, sobre todos los muros. Abajo {fe(eb['abajo'])} ({eb['abajo_frente_fondo'][0]} en el frente y el fondo), arriba {fe(eb['arriba'])}.", f"Fondo del estar: 15 x 30 (de +2,55 a +2,85), {fe(e3['abajo'])} abajo y {fe(e3['arriba'])} arriba, estribos cada {e3['estribo'][1]}.",
+         ("ENCADENADO (E4)", [f"15 x 20, de +2,785 a +2,985, sobre todos los muros. Abajo {fe(eb['abajo'])} ({eb['abajo_frente_fondo'][0]} en el frente y el fondo), arriba {fe(eb['arriba'])}.", f"Fondo del estar: 15 x 30 (de +2,785 a +3,085), {fe(e3['abajo'])} abajo y {fe(e3['arriba'])} arriba, estribos cada {e3['estribo'][1]}.",
                               f"Estribos de {eb['estribo'][0]} cada {eb['estribo'][1]} cm; cada {eb['estribo_apoyo'][1]} cm en los 50 cm de cada lado de cada columna.", "Refuerzo arriba: 1 hierro de 10 de 2 m centrado sobre la columna del medio del frente.",
                               "En esquinas y encuentros, los hierros doblan 40 cm dentro del otro tramo.", "Antes de hormigonar, dejar un hierro de 6 por cada tirante y por cada apoyo (E7): ata el techo contra el viento."]),
          ("TECHO (E7)", ["Madera: eucalipto grandis clase 2, seca. Tirantes de 2x6 de una sola pieza, cada 60 cm.", "Cada tirante se ata al hierro que sale del encadenado, en cada muro donde apoya.",

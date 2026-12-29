@@ -192,7 +192,7 @@ Los dos metros de arriba se mueven con la humedad. El pilotín los atraviesa y l
     for p, (a, b, m) in sorted(N['pil'].items(), key=lambda kv: -kv[1][2]):
         A(f"| {pos(p)}{' nuevo' if p == (11.1, 2.4) else ''} | {c(t(a))} t | {c(t(b))} t | **{c(t(m))} t** | {pct(t(m)/cref)} |")
     A(f"""
-"Con muros": el techo baja repartido por las paredes. "Sin contar muros": baja todo por las 16 columnas. La casa real va a estar entre las dos; se toma la mayor.
+"Con muros": el techo baja repartido por las paredes. "Sin contar muros": baja todo por las 18 columnas. La casa real va a estar entre las dos; se toma la mayor.
 
 **Asientos.** El modelo supone que todos los pilotines bajan lo mismo. La revisión independiente calculó que una diferencia de 3,5 a 7 mm entre dos pilotines vecinos agotaría la viga de fundación. Con pilotines apoyados en el firme y cargados a la mitad de lo que admiten, los asientos son de milímetros; pero eso es exactamente lo que garantizan los pozos de prueba y lo que no se puede garantizar desde acá.
 
@@ -271,7 +271,7 @@ Viento de 46 m/s (Figura 1B del CIRSOC 102-2005, confirmado), campo abierto, cas
 1. **El ladrillo hueco común no portante no se admite como muro resistente.** Hace falta bloque cerámico portante de 12 (5 MPa o más) o ladrillo macizo, al menos en los cuatro muros perimetrales, en x = 7,20 o x = 9,60 y en y = 2,40. Con portante, la casa tiene 15,3 m de muro en un sentido y 13,6 en el otro contra 7,6 exigidos.
 2. **Tres vanos pasan de 1,80 m**: el ventanal del fondo del estar (2,40) y los dos pasos del pasillo (2,25).
 3. **Siete tramos de muro de menos de 60 cm** entre una abertura y una columna.
-4. **El encadenado tendría que ir pegado al techo**, y va a la altura de los dinteles, con 35 a 68 cm de ladrillo encima. Una salida es un encadenado de coronamiento de 12 cm con 3 Ø6.
+4. **El encadenado tendría que ir pegado al techo**, y desde el 29 de diciembre va lo más alto posible: arriba en +2,985, donde apoya el IPN, con 12 cm de ladrillo encima en el frente y 44 cm en el fondo. Si quien firma pide más, la salida es un encadenado de coronamiento de 12 cm con 3 Ø6 en el fondo.
 
 **Las dos salidas para el viento**, a decidir: (a) contar con los muros, haciéndolos de bloque portante y cumpliendo los puntos de arriba; o (b) que el hormigón lo lleve solo, con columnas más grandes en los pórticos norte-sur (por ejemplo 20 × 20 con 4 Ø12 en el frente y el fondo; habría que calcularlo). La (a) es la habitual en una casa así; la (b) cambia la estructura y no la toqué.
 
@@ -369,7 +369,7 @@ Peso total que baja a los pilotines: {c(N['total'], 0)} kN ({c(T)} t), {c(N['D_t
 ## 13. Cómo se hizo
 
 - El techo y la fundación son dos **emparrillados** de barras (`herramientas/emparrillado.py`): cada tirante, tramo de encadenado, IPN y viga de fundación es una barra; donde se cruzan, una apoya en la otra. El programa se prueba contra cuatro casos de solución conocida antes de cada corrida.
-- Se calcula todo dos veces: con el encadenado apoyado en los muros (un muro solo empuja hacia arriba) y apoyado solo en las 16 columnas. Lo que baja de cada apoyo del techo se le carga a la fundación.
+- Se calcula todo dos veces: con el encadenado apoyado en los muros (un muro solo empuja hacia arriba) y apoyado solo en las 18 columnas. Lo que baja de cada apoyo del techo se le carga a la fundación.
 - Además de este cálculo, hoy se hicieron cuatro revisiones aparte: una del suelo, una de mampostería y madera, una de normativa (leyendo los PDF oficiales) y una revisión independiente de las cuentas.
 - Para rehacerlo todo después de cambiar algo en `herramientas/geometria.py`: `python3 herramientas/analisis_estructural.py` (este informe), `python3 herramientas/estructura.py` (planos en el DWG), `python3 herramientas/laminas.py` (PDF) y `blender -b --python herramientas/estructura_3d.py` (3D).
 """)

@@ -16,14 +16,22 @@ _ANTES = {"planta": ((0, 0), (-6.4, -4.6, 13.6, 8.3)),
           "sec": ((20.0, -39.0), (19.75, -40.35, 23.3, -38.45)), "comp": ((20.0, -43.5), (19.9, -44.5, 34.6, -41.7)),
           "det": ((38.0, -44.0), (36.3, -48.25, 43.6, -40.6)), "notas": ((20.0, -52.0), (19.8, -60.15, 33.6, -51.2))}
 VREL = {k: (w[0]-o[0], w[1]-o[1], w[2]-o[0], w[3]-o[1]) for k, (o, w) in _ANTES.items()}
+# dibujos nuevos, ya en coordenadas relativas a su origen: plano para los albañiles (replanteo.py, 2026-12-28)
+VREL.update({"replanteo": (-1.9, -3.05, 14.3, 7.95), "vanos": (-0.2, -8.3, 17.2, 0.4), "niveles": (-0.7, -0.5, 5.8, 3.45)})
+# alzados de mampostería (mamposteria.py, 2026-12-29): u desde la punta izquierda del muro, z = nivel real
+VREL.update({"m_sur": (-2.8, -1.2, 13.4, 4.2), "m_norte": (-2.8, -1.2, 13.4, 4.5), "m_ns1": (-2.8, -1.2, 16.0, 4.5), "m_ns2": (-2.8, -1.2, 16.0, 4.5),
+             "m_int": (-1.0, -1.2, 16.0, 4.4), "m_notas": (-0.2, -3.3, 17.0, 0.3)})
 
 # láminas A3, en el orden en que se imprimen: (nombre, título, dibujos de arriba abajo)
 LAMINAS = [("A1", "PLANTA", ["planta"]), ("A2", "VISTAS SUR Y NORTE", ["norte", "sur"]), ("A3", "VISTAS ESTE Y OESTE", ["este", "oeste"]),
            ("A4", "CORTES A-A Y B-B", ["AA", "BB"]), ("A5", "CORTE C-C Y ESTUDIO DE SOL", ["CC", "sol"]),
            ("E1", "PILOTINES", ["e1"]), ("E2", "VIGAS DE FUNDACION", ["e2"]), ("E3", "COLUMNAS", ["e3"]), ("E4", "ENCADENADO SUPERIOR", ["e4"]),
            ("E5", "SECCIONES TIPO Y COMPUTO", ["sec", "comp"]), ("E6", "DETALLE DEL PILOTIN AL TECHO", ["det"]),
-           ("E7", "TECHO: TIRANTES Y APOYOS", ["e7"]), ("E8", "NOTAS DE OBRA", ["notas"])]
-FILAS = [["A1", "A2", "A3", "A4", "A5"], ["E1", "E2", "E3", "E4"], ["E5", "E6", "E7", "E8"]]
+           ("E7", "TECHO: TIRANTES Y APOYOS", ["e7"]), ("E8", "NOTAS DE OBRA", ["notas"]),
+           ("A6", "REPLANTEO DE MUROS Y VANOS", ["replanteo"]), ("A7", "PLANILLA DE VANOS Y NIVELES", ["vanos", "niveles"]),
+           ("A8", "MAMPOSTERIA: MUROS SUR Y NORTE", ["m_sur", "m_norte"]), ("A9", "MAMPOSTERIA: MUROS HACIA EL FONDO", ["m_ns1", "m_ns2"]),
+           ("A10", "MAMPOSTERIA: MUROS INTERIORES Y NOTAS", ["m_int", "m_notas"])]   # al final: no cambia el número de las otras
+FILAS = [["A1", "A2", "A3", "A4", "A5", "A6", "A7"], ["E1", "E2", "E3", "E4"], ["E5", "E6", "E7", "E8"], ["A8", "A9", "A10"]]
 MARGEN, ENTRE_DIB, ENTRE_REC, ENTRE_FILAS = 0.6, 1.0, 3.0, 4.0     # metros de modelo
 
 def _armar():

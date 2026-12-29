@@ -38,7 +38,6 @@ capa("X-DECKS")                                           # según el croquis de
 PL([(-0.075, F), (-5.1, F), (-5.1, N), (-0.075, N)])        # deck oeste: termina en la línea del muro norte, no llega al voladizo (pedido del 2026-12-13)
 PL([(-0.075, N), (-0.075, 6.9), (9.525, 6.9), (9.525, 3.075), (7.275, 3.075), (7.275, N)])  # deck norte + patio, bajo el alero
 R(-3.15, 0.15, -1.95, 1.2); T(-2.55, 0.62, "parrilla", 0.1, "C")
-R(9.15, 3.75, 9.525, 4.95); T(9.34, 4.35, "banco", 0.1, "C", 1.5708)
 R(7.275, F, 9.525, 1.725); R(6.0, -1.5, 10.8, F); L((5.7, F), (5.7, -2.7), (11.1, -2.7), (11.1, F)); T(8.4, -2.45, "ENTRADA: escalones grandes", 0.14, "C")   # medidas que dejó el usuario el 2026-12-07                                              # entrada: descanso y dos escalones
 T(-2.55, 3.6, "DECK OESTE", 0.14, "C"); T(3.6, 6.3, "DECK NORTE", 0.14, "C"); T(8.4, 5.3, "PATIO", 0.14, "C")
 capa("X-PERGOLA")                                       # pérgola baja al oeste: tirantes 2x6" cada 60 hacia afuera + listones 2x1" uno sí, uno no

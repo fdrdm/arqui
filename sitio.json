@@ -1,20 +1,59 @@
 {
   "titulo": "Casa Campito",
-  "bajada": "Casa de campo en Arana, La Plata. Dos volúmenes unidos por un pasillo vidriado, bajo un solo techo de chapa.",
-  "portada": "renders/02_noroeste.jpg",
+  "bajada": "Casa de campo de una planta en Arana, La Plata: estar, comedor y cocina, un hall con patio y el dormitorio con baño, bajo un solo techo de chapa.",
+  "portada": "renders/ia/2026-12-28/02_noroeste.jpg",
   "ficha": [
-    ["Ubicación", "Arana, La Plata"],
-    ["Planta", "12,75 × 5,40 m, modulada a 30 cm"],
-    ["Superficie cubierta", "≈ 59 m²"],
-    ["Techo", "Chapa a un agua, tirantes y machimbre a la vista"],
-    ["Fundación", "26 pilotines Ø25 a −3,50 m y vigas de 15 × 30"],
-    ["Muros", "Ladrillo hueco de 12, 15 terminado"]
+    [
+      "Ubicación",
+      "Arana, La Plata"
+    ],
+    [
+      "Planta",
+      "12,75 × 5,85 m, modulada a 30 cm"
+    ],
+    [
+      "Superficie cubierta",
+      "≈ 64 m² cerrados (sin el patio ni la entrada)"
+    ],
+    [
+      "Techo",
+      "Chapa a un agua, tirantes y machimbre a la vista"
+    ],
+    [
+      "Fundación",
+      "26 pilotines Ø25 a −3,50 m, vigas de 15 × 30 y 18 columnas"
+    ],
+    [
+      "Muros",
+      "Ladrillo hueco de 12 revocado, sobre 3 hiladas de común"
+    ]
   ],
   "estado": [
-    ["Planta", "Definida, con la barra de cocina", "hecho"],
-    ["Modelo 3D y renders", "Modelo completo con materiales y 14 vistas", "hecho"],
-    ["Estructura", "Láminas E1 a E8 y análisis estructural verificado; falta el suelo del lote, el tipo de ladrillo y la firma", "en curso"],
-    ["Materiales", "Comprado parte de lo de pilotines; lo que falta está en compras/por_comprar.md", "en curso"]
+    [
+      "Planta",
+      "Definida, con la barra de cocina",
+      "hecho"
+    ],
+    [
+      "Modelo 3D y renders",
+      "Maqueta con las aberturas compradas y renders pasados por IA (29/12); falta corregir baño, barra, teles y biblioteca",
+      "en curso"
+    ],
+    [
+      "Estructura",
+      "En obra: pilotines y vigas hechos; columnas como quedaron en obra (18, a confirmar). Láminas E1 a E8",
+      "en curso"
+    ],
+    [
+      "Mampostería",
+      "Replanteo (A6), planilla de vanos (A7) y alzados de cada muro con encadenado y pendiente",
+      "en curso"
+    ],
+    [
+      "Materiales",
+      "Comprado parte de lo de pilotines; lo que falta está en compras/por_comprar.md",
+      "en curso"
+    ]
   ],
   "temas_abiertos": [
     "Viento: con columnas de 15 × 15 la estructura no se sostiene sola; decidir si los muros van de bloque cerámico portante o si se agrandan columnas.",
@@ -23,13 +62,86 @@
     "El patio interior quedó bajo el techo: definir si va cubierto o abierto."
   ],
   "dibujos": [
-    {"archivo": "planta_barra.dwg", "titulo": "Planta con la barra de cocina", "ventana": [30.4, 51.2, 49.0, 62.7]},
-    {"archivo": "pilotines.dwg", "titulo": "Plano de pilotines y vigas de fundación"}
+    {
+      "archivo": "planta_barra.dwg",
+      "titulo": "Planta con la barra de cocina",
+      "ventana": [
+        30.4,
+        51.2,
+        49.0,
+        62.7
+      ]
+    },
+    {
+      "archivo": "pilotines.dwg",
+      "titulo": "Plano de pilotines y vigas de fundación"
+    }
   ],
   "renders": {
-    "01_frente": "Frente", "02_noroeste": "Cara noroeste y expansión", "03_contrafrente": "Contrafrente", "04_este": "Cara este",
-    "05_patio": "Patio interior", "06_cocina_barra": "Cocina y barra", "07_estar_desde_comedor": "Estar desde el comedor",
-    "08_living": "Living", "09_comedor": "Comedor", "10_pasillo": "Pasillo vidriado", "11_dormitorio": "Dormitorio",
-    "12_dormitorio_al_patio": "Dormitorio hacia el patio", "13_bano": "Baño", "14_bano_toallero": "Baño, ducha y toallero"
-  }
+    "01_frente": "Frente",
+    "02_noroeste": "Cara noroeste y expansión",
+    "03_contrafrente": "Contrafrente",
+    "04_este": "Cara este",
+    "05_patio": "Patio interior",
+    "06_cocina_barra": "Cocina y barra",
+    "07_estar_desde_comedor": "Estar desde el comedor",
+    "08_living": "Living",
+    "09_comedor": "Comedor",
+    "10_pasillo": "Pasillo vidriado",
+    "11_dormitorio": "Dormitorio",
+    "12_dormitorio_al_patio": "Dormitorio hacia el patio",
+    "13_bano": "Baño",
+    "14_bano_toallero": "Baño, ducha y toallero"
+  },
+  "linea_renders": [
+    {
+      "carpeta": "renders",
+      "titulo": "Primer modelo 3D con materiales",
+      "texto": "14 vistas del modelo de Blender, con la planta anterior (5,40 m de fondo)."
+    },
+    {
+      "carpeta": "renders/ia",
+      "titulo": "Renders pasados por IA",
+      "texto": "Los renders del modelo retocados con Gemini para acercarlos a una foto."
+    },
+    {
+      "carpeta": "renders/estructura",
+      "titulo": "Estructura en 3D",
+      "texto": "Pilotines, vigas, columnas, encadenado y techo, armado y en despiece."
+    },
+    {
+      "carpeta": "renders/estudio",
+      "titulo": "Maqueta de estudio del alero",
+      "texto": "Maqueta rápida de la planta nueva para estudiar el alero, el techo y los vanos."
+    },
+    {
+      "carpeta": "renders/2026-12-28",
+      "fecha": "2026-12-28T23:30:00-03:00",
+      "titulo": "Maqueta con las aberturas nuevas",
+      "texto": "Las mismas 14 vistas que el primer modelo, con la planta nueva: ventanas de madera como las compradas (la de 3 hojas en el dormitorio, las dos de arco en el baño), puerta de entrada de 2 hojas con paños fijos, paño fijo frente a la entrada entre mochetas, puerta de la cocina al hall, placard corredizo, cocina en isla, muebles, decks y pérgola."
+    },
+    {
+      "carpeta": "renders/ia/2026-12-28",
+      "titulo": "Renders con IA de la planta nueva",
+      "texto": "Los renders de la maqueta del 28/12 pasados por Gemini. Quedan las 10 que respetan el diseño; el pasillo y el baño no (en el baño puso todo mampara, y falta el muro de la instalación). Ojo: Gemini puso ladrillo a la vista y los muros van revocados.",
+      "fecha": "2026-12-29T12:00:00-03:00"
+    },
+    {
+      "carpeta": "renders/2026-12-29",
+      "fecha": "2026-12-29T13:45:00-03:00",
+      "titulo": "Encadenado subido",
+      "texto": "El encadenado sube 23,5 cm en toda la casa (+2,785 a +2,985) para que entre la puerta de entrada de 2,20: las puertas llegan a 2,285 del piso y las ventanas compradas suben con el dintel. Los muros, dibujados ladrillo por ladrillo en las láminas A8 a A10. Con dos personas de 1,85 m (en la puerta de entrada y junto a la ventana del dormitorio) para ver la escala."
+    }
+  ],
+  "obra": {
+    "carpeta": "avances",
+    "titulos": {
+      "replanteo": "Replanteo marcado en el terreno",
+      "WhatsApp Image 2026-12-22 at 11.07.08": "Ventanita comprada para el baño (0,45 x 1,00)",
+      "WhatsApp Image 2026-12-22 at 11.07.32": "Ventana de 3 hojas comprada para el dormitorio (1,85 x 1,35)",
+      "WhatsApp Image 2026-12-15 at 13.55.38": "Terreno"
+    }
+  },
+  "renders_principal": "renders/2026-12-29",
+  "ia_principal": "renders/ia/2026-12-28"
 }

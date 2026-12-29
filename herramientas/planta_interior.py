@@ -30,13 +30,10 @@ def tramos(a, b, huecos):
         cur = h1
     if b > cur+1e-6: out.append((cur, b))
     return out
-rajas = [(1.2, 3.0), (3.6, 5.4)]            # cocina: dos ventanas horizontales sobre la mesada (pedido del 2026-12-13; antes 4 rajas verticales)
-MY = {0: [(-E_, 5.775, [(1.8, 3.0)])], 12.6: [(-E_, 5.775, [(0.3, 2.1), (3.45, 5.25)])],
-      7.2: [(-E_, 1.875, []), (2.925, 5.775, [(3.75, 4.95)])], 9.6: [(-E_, 1.875, []), (2.925, 5.775, [(3.15, 3.75), (4.95, 5.55)])],
-      10.5: [(1.725, 3.075, [])], 11.4: [(1.425, 2.325, [])],
-      6.3: [(0.825, 1.725, [])]}      # cubículo de heladera y calefón: pared perpendicular a la barra, del ancho de la barra (pedido del 2026-12-13)
-MX = {0: [(E_, 7.125, rajas), (9.675, 12.525, [])], 5.70: [(E_, 7.125, [(0.6, 1.8), (2.4, 3.6), (4.2, 6.6)]), (9.675, 12.525, [])],
-      1.80: [(6.225, 7.125, [])], 2.40: [(10.575, 12.525, [])]}
+from geometria import MUROS_Y, MUROS_X, huecos, ABERTURAS          # muros y vanos salen de geometria.py
+rajas = [(a, b) for k, _, _, a, b, *_ in ABERTURAS if k in ("V1", "V2")]     # cocina: dos ventanas horizontales
+MY = {x: [(a, b, huecos("x", x, a, b)) for a, b in l] for x, l in MUROS_Y.items()}
+MX = {y: [(a, b, huecos("y", y, a, b)) for a, b in l] for y, l in MUROS_X.items()}
 rects = []
 for x, l in MY.items():
     for a, b, h in l: rects += [(x-E_, y0, x+E_, y1) for y0, y1 in tramos(a, b, h)]
@@ -65,15 +62,17 @@ def vx(y, x0, x1, parte=()):
 def vy(x, y0, y1, parte=()):
     R(x-E_, y0, x+E_, y1); L((x, y0), (x, y1))
     for m in parte: L((x-E_, m), (x+E_, m))
+VA = {k: (a, b) for k, _, _, a, b, *_ in ABERTURAS}
 for a, b in rajas: vx(0, a, b, ((a+b)/2,))
 vx(1.80, 7.275, 9.525, (7.8, 8.4, 9.0)); hoja(7.8, 1.80, 360, 270); hoja(9.0, 1.80, 180, 270)        # entrada
-vx(3.00, 7.275, 9.525, (7.8, 8.4, 9.0))                                                          # paño fijo al patio
-vy(7.2, 3.75, 4.95, (4.35,)); hoja(7.2, 3.75, 90, 0); hoja(7.2, 4.95, 270, 360)   # centrada en el patio (eje 4,35), igual que las del dormitorio             # salida del estar al patio
-for a in (0.6, 2.4): vx(5.70, a, a+1.2, (a+0.6,)); hoja(a, 5.70, 0, 90); hoja(a+1.2, 5.70, 180, 90)          # salidas pequeñas al norte, dobles, una por sillón
+vx(3.00, *VA['F1'], (7.95, 8.4, 8.85))                                                            # paño fijo al patio, entre mochetas
+a_, b_ = VA['P2']; r_ = (b_-a_)/2; vy(7.2, a_, b_, ((a_+b_)/2,)); hoja(7.2, a_, 90, 0, r_); hoja(7.2, b_, 270, 360, r_)   # centrada en el patio (eje 4,35), igual que las del dormitorio             # salida del estar al patio
+for a, b in (VA['P3'], VA['P4']): vx(5.70, a, b, ((a+b)/2,)); hoja(a, 5.70, 0, 90); hoja(b, 5.70, 180, 90)          # salidas pequeñas al norte, dobles, una por sillón
 vx(5.70, 4.2, 6.6, (4.8, 5.4, 6.0))                                                              # paño fijo al norte
-vy(0, 1.8, 3.0, (2.4,)); hoja(0, 1.8, 90, 180); hoja(0, 3.0, 270, 180)                           # salida al oeste
-vy(9.6, 3.15, 3.75); hoja(9.6, 3.15, 90, 180); vy(9.6, 4.95, 5.55); hoja(9.6, 5.55, 270, 180)          # salidas pequeñas del dormitorio
-vy(12.6, 0.3, 2.1, (0.9, 1.5)); vy(12.6, 3.45, 5.25, (4.05, 4.65))                                       # ventanas alargadas al este
+vy(0, *VA['P5'], (sum(VA['P5'])/2,)); hoja(0, VA['P5'][0], 90, 180); hoja(0, VA['P5'][1], 270, 180)                           # salida al oeste
+vy(9.6, *VA['P6']); hoja(9.6, VA['P6'][0], 90, 180); vy(9.6, *VA['P7']); hoja(9.6, VA['P7'][1], 270, 180)          # salidas pequeñas del dormitorio
+vy(12.6, 0.15, 0.6); vy(12.6, 0.9, 1.35)                       # baño: dos ventanitas de 0,45 x 1,00 de 1 hoja (compradas), fuera de la ducha
+vx(5.70, 10.175, 12.025, (10.7917, 11.4083))          # dormitorio: la ventana de 3 hojas comprada, 1,85 x 1,35, al norte (al este quedaba detrás de la cabecera)                                       # ventanas alargadas al este
 capa("M-COCINA")                                   # todo al módulo de 60: cada cosa ocupa un vano entre tirantes
 R(1.2, 0.825, 5.4, 1.725)                             # de oeste a este: barra (2 vanos) - cocina - mesada - bacha - mesada (2 vanos) | paso 0,90 | heladera
 for xm in (2.4, 3.0, 3.6, 4.2): L((xm, 0.825), (xm, 0.87)); L((xm, 1.68), (xm, 1.725))

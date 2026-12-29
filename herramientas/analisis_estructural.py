@@ -122,6 +122,10 @@ def fundacion(RA):
         for (x, y), r in rr.items():
             px, py = min(pilotines, key=lambda p: math.hypot(p[0]-x, p[1]-y))
             if math.hypot(px-x, py-y) <= 0.20: x, y = px, py               # la columna o el muro que cae sobre la cabeza del pilotín le descarga directo
+            if not any((k == 'y' and abs(y-c) < 1e-6 and a-1e-6 <= x <= b+1e-6) or (k == 'x' and abs(x-c) < 1e-6 and a-1e-6 <= y <= b+1e-6)
+                       for k, c, a, b in G.VF+[G.VC]):                             # punta de muro dentro del espesor de otro (mochetas de F1, 2026-12-28): a la viga más cercana
+                cand = [((min(max(x, a), b), c) if k == 'y' else (c, min(max(y, a), b))) for k, c, a, b in G.VF+[G.VC]]
+                x, y = min(cand, key=lambda p: math.hypot(p[0]-x, p[1]-y))
             g.carga(x, y, caso, r)
     for x, y in pilotines: g.apoyo(x, y)
     return g.resolver(['D', 'L'])
@@ -293,7 +297,7 @@ def numeros(R):
         g = R[n]; rs = g.reaccion(SERV); ru = {k: max(1.4*g.R['D'][k], 1.2*g.R['D'][k]+1.6*g.R['L'][k]) for k in rs}
         cols[n] = {c: (rs.get(g.clave(*c), 0.0), ru.get(g.clave(*c), 0.0)) for c in G.COL}
     N['col'] = cols; pmax = max(v[1] for v in cols['S2'].values())+1.2*0.15*0.15*2.7*P_HA; bc = [A['columna']['barras']]
-    N['col_ver'] = dict(Pu=pmax, **columna(150, bc, 2.25, pmax), **{'ipn_'+k: v for k, v in columna(150, bc, 2.685, pmax).items()}, fMn=fMn(150, D_COL, [(2, bc[0][1])]))
+    N['col_ver'] = dict(Pu=pmax, **columna(150, bc, G.Z_ENC[0]-G.Z_VF[1], pmax), **{'ipn_'+k: v for k, v in columna(150, bc, G.Z_IPN[0]-G.Z_VF[1], pmax).items()}, fMn=fMn(150, D_COL, [(2, bc[0][1])]))
     # ── fundación ──
     N['fund'] = {}
     for n in ('F1', 'F2'):

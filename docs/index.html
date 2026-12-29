@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa Campito</title>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=20261229">
 <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body>
@@ -13,8 +13,9 @@
   <nav>
     <a href="#renders">Renders</a>
     <a href="#visor">Visor 3D</a>
+    <a href="#laminas">Láminas</a>
     <a href="#dibujos">Dibujos</a>
-    <a href="#avance">Avance</a>
+    <a href="#avance">Línea de tiempo</a>
   </nav>
 </header>
 
@@ -61,6 +62,9 @@
         <div id="panel-cuerpo">
           <h4>Vistas</h4>
           <div class="botones" id="vistas"></div>
+          <h4>Sol</h4>
+          <div class="botones" id="sol-estacion"></div>
+          <input class="sol-hora" type="range" id="sol-hora" min="6" max="20.5" step="0.25" value="12"><p class="sol-texto" id="sol-valor"></p>
           <h4>Corte horizontal</h4>
           <label class="corte"><input type="range" id="corte" min="0.4" max="4" step="0.05" value="4"><span id="corte-valor">sin corte</span></label>
           <h4>Capas</h4>
@@ -72,17 +76,26 @@
     <p class="ayuda">Arrastrar para girar · rueda o pellizco para acercar · botón derecho o dos dedos para desplazar</p>
   </section>
 
+  <section id="laminas" class="bloque">
+    <h2>Láminas</h2>
+    <p class="nota" id="laminas-nota"></p>
+    <div class="botones filtros" id="laminas-filtro"></div>
+    <div class="grilla laminas" id="grilla-laminas"></div>
+    <p class="juegos" id="juegos"></p>
+  </section>
+
   <section id="dibujos" class="bloque">
     <h2>Dibujos</h2>
     <div class="dibujos" id="lista-dibujos"></div>
   </section>
 
   <section id="avance" class="bloque">
-    <h2>Avance</h2>
+    <h2>Línea de tiempo</h2>
+    <p class="nota">Todo lo que pasó en el proyecto, de lo más nuevo a lo más viejo: la obra, cada versión de los renders y los cambios en los planos.</p>
+    <div class="botones filtros" id="linea-filtro"></div>
     <div class="avance">
       <div>
-        <h3>Últimos cambios</h3>
-        <ol class="cambios" id="cambios"></ol>
+        <ol class="cambios linea" id="cambios"></ol>
       </div>
       <div>
         <h3>Quién aportó</h3>
@@ -101,12 +114,12 @@
 <div class="luz" id="luz" hidden>
   <button class="luz-cerrar" id="luz-cerrar" aria-label="Cerrar">×</button>
   <button class="luz-nav ant" id="luz-ant" aria-label="Anterior">‹</button>
-  <figure><img id="luz-img" alt=""><figcaption id="luz-pie"></figcaption></figure>
+  <figure><img id="luz-img" alt=""><figcaption><span id="luz-pie"></span> <a id="luz-pdf" target="_blank" rel="noopener" hidden>Bajar PDF</a></figcaption></figure>
   <button class="luz-nav sig" id="luz-sig" aria-label="Siguiente">›</button>
 </div>
 
 <script src="datos.js"></script>
 <script src="app.js"></script>
-<script type="module" src="visor.js"></script>
+<script type="module" src="visor.js?v=20261229"></script>
 </body>
 </html>

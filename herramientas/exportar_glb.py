@@ -23,6 +23,9 @@ for m in D.materials:
         rgb, rug, met, alfa, emi = ESPECIALES[m.name]
     else:
         rgb, rug, met, alfa, emi = tuple(m.diffuse_color[:3]), 0.7, 0.0, 1.0, 0
+        pb = m.node_tree.nodes.get('Principled BSDF') if m.use_nodes and m.node_tree else None
+        if pb and not pb.inputs['Base Color'].is_linked:                       # la maqueta pone el color en el nodo, no en diffuse_color
+            rgb = tuple(pb.inputs['Base Color'].default_value[:3]); rug = pb.inputs['Roughness'].default_value; met = pb.inputs['Metallic'].default_value
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.clear()
@@ -56,6 +59,18 @@ for c in list(D.collections):
     esc.collection.objects.link(e)
     for o in objs:
         mw = o.matrix_world.copy(); o.parent = e; o.matrix_world = mw
+# La maqueta de estudio_alero.py deja todo suelto en la escena: se agrupa por el nombre de cada pieza.
+GRUPOS = (('Entorno', ('Terreno',)), ('Aberturas', ('Vidrio', 'Marco', 'Parteluz', 'Travesaño')),
+          ('Techo', ('Tirante', 'Cola', 'Can', 'Testero', 'Machimbre', 'Fenolico', 'Junta', 'Clavadera', 'Chapa', 'Cenefa', 'IPN')),
+          ('Piso', ('Platea',)), ('Personas de 1,85 m', ('Persona',)))
+sueltos = [o for o in esc.collection.objects if o.parent is None and o.type == 'MESH']
+for o in [o for o in esc.collection.objects if o.type == 'LIGHT']: D.objects.remove(o, do_unlink=True)
+if sueltos:
+    nodos = {}
+    for o in sueltos:
+        g = next((n for n, pref in GRUPOS if o.name.startswith(pref)), 'Muros')
+        if g not in nodos: nodos[g] = D.objects.new('capa:' + g, None); esc.collection.objects.link(nodos[g])
+        mw = o.matrix_world.copy(); o.parent = nodos[g]; o.matrix_world = mw
 bpy.context.view_layer.update()
 bpy.ops.object.select_all(action='DESELECT')
 bpy.ops.export_scene.gltf(filepath=salida, export_format='GLB', export_cameras=True, export_lights=False,

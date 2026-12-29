@@ -22,9 +22,10 @@
 
   // ----- galerías con ampliación
   let serie = [], idx = 0, z = 1, tx = 0, ty = 0, arr = null;
-  const mostrar = i => { if (i !== idx || $('luz').hidden) { z = 1; tx = ty = 0; $('luz-img').style.transform = ''; } idx = (i + serie.length) % serie.length; const r = serie[idx]; $('luz-img').src = r.img + (r.v ? '?v=' + r.v : ''); if (serie === D.dibujos && !$('luz').hidden) history.replaceState(null, '', '#dibujo-' + (idx + 1)); $('luz-img').alt = r.titulo; $('luz-pie').textContent = `${r.titulo} · ${fecha(r.fecha)}`; };
-  const abrir = (s, i) => { serie = s; mostrar(i); $('luz').hidden = false; document.body.style.overflow = 'hidden'; if (s === D.dibujos) history.replaceState(null, '', '#dibujo-' + (idx + 1)); };
-  const cerrar = () => { $('luz').hidden = true; document.body.style.overflow = ''; if (location.hash.startsWith('#dibujo-')) history.replaceState(null, '', location.pathname + location.search); };
+  const mostrar = i => { if (i !== idx || $('luz').hidden) { z = 1; tx = ty = 0; $('luz-img').style.transform = ''; } idx = (i + serie.length) % serie.length; const r = serie[idx]; $('luz-img').src = r.img + (r.v ? '?v=' + r.v : ''); if (!$('luz').hidden) marcar(); $('luz-img').alt = r.titulo; $('luz-pie').textContent = `${r.titulo} · ${r.sin_subir ? 'sin subir a GitHub' : fecha(r.fecha)}`; $('luz-pdf').hidden = !r.pdf; if (r.pdf) $('luz-pdf').href = r.pdf; };
+  const marcar = () => { const r = serie[idx]; if (serie === D.dibujos) history.replaceState(null, '', '#dibujo-' + (idx + 1)); else if (r.n) history.replaceState(null, '', '#lamina-' + r.n); };
+  const abrir = (s, i) => { serie = s; mostrar(i); $('luz').hidden = false; document.body.style.overflow = 'hidden'; marcar(); };
+  const cerrar = () => { $('luz').hidden = true; document.body.style.overflow = ''; if (/^#(dibujo|lamina)-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); };
   // agrandar con la rueda (o pellizco), arrastrar para mover, doble clic para volver
   const im = $('luz-img');
   const aplicar = () => { im.style.transform = `translate(${tx}px,${ty}px) scale(${z})`; im.style.cursor = z > 1 ? 'grab' : 'zoom-in'; };
@@ -47,6 +48,28 @@
   grilla($('grilla-renders'), D.renders);
   $('renders-nota').textContent = D.renders.length ? `${D.renders.length} vistas sacadas del modelo de Blender. Tocá una para ampliarla.` : 'Todavía no hay renders.';
   if (D.ia.length) { $('bloque-ia').hidden = false; grilla($('grilla-ia'), D.ia); }
+
+  // ----- láminas: miniatura en la grilla, la lámina en SVG se carga al abrirla (se puede agrandar sin perder nitidez)
+  const LAM = D.laminas || [];
+  let filtro = 'Todas';
+  const pintarLaminas = () => {
+    const cont = $('grilla-laminas'); cont.textContent = '';
+    const lista = filtro === 'Todas' ? LAM : LAM.filter(l => l.grupo === filtro);
+    lista.forEach((l, i) => {
+      const f = el('figure', {}, el('img', { src: l.mini + '?v=' + l.v, alt: l.titulo, loading: 'lazy' }),
+        el('figcaption', {}, l.titulo, el('span', { text: l.sin_subir ? 'sin subir' : fechaCorta(l.fecha) })));
+      f.onclick = () => abrir(lista, i); cont.append(f);
+    });
+    for (const b of $('laminas-filtro').children) b.classList.toggle('activo', b.textContent === filtro);
+  };
+  if (LAM.length) {
+    for (const g of ['Todas', 'Arquitectura', 'Estructura']) { const b = el('button', { text: g }); b.onclick = () => { filtro = g; pintarLaminas(); }; $('laminas-filtro').append(b); }
+    pintarLaminas();
+    $('laminas-nota').textContent = `${LAM.length} láminas, las mismas que se imprimen. Tocá una para verla grande: rueda o pellizco para acercar, flechas para pasar de lámina.`;
+    for (const j of D.juegos || []) $('juegos').append(el('a', { href: j.pdf, target: '_blank', rel: 'noopener', text: j.titulo + ' (PDF)' }), ' ');
+    const pl = /^#lamina-(\w+)$/.exec(location.hash), k = pl ? LAM.findIndex(l => l.n === pl[1]) : -1;
+    if (k >= 0) abrir(LAM, k);
+  } else $('laminas-nota').textContent = 'Todavía no hay láminas.';
 
   // ----- dibujos
   D.dibujos.forEach((d, i) => {
@@ -73,13 +96,33 @@
   }
 
   // ----- avance
-  for (const c of D.commits) {
-    const li = el('li', {}, el('span', { class: 'meta', text: `${fecha(c.fecha)} · ${c.autor}` }));
-    li.append(D.repo ? el('a', { class: 'asunto', href: `${D.repo}/commit/${c.id}`, target: '_blank', rel: 'noopener', text: c.asunto }) : el('span', { class: 'asunto', text: c.asunto }));
-    if (c.detalle) li.append(el('pre', { text: c.detalle }));
-    const et = el('div', { class: 'etiquetas' }); for (const [a, n] of c.areas) et.append(el('span', { text: `${a} · ${n}` })); li.append(et);
-    $('cambios').append(li);
+  // ----- línea de tiempo: obra, renders, IA y cambios del repositorio
+  const TIPOS = { obra: 'Obra', renders: 'Renders', ia: 'Con IA', cambio: 'Cambio en el proyecto' };
+  const LINEA = D.linea || D.commits.map(c => ({ tipo: 'cambio', fecha: c.fecha, titulo: c.asunto, texto: c.detalle, autor: c.autor, id: c.id, areas: c.areas }));
+  let filtroLinea = 'todo';
+  const pintarLinea = () => {
+    $('cambios').textContent = '';
+    for (const e of LINEA) {
+      if (filtroLinea !== 'todo' && e.tipo !== filtroLinea && !(filtroLinea === 'renders' && e.tipo === 'ia')) continue;
+      const li = el('li', { class: 'tipo-' + e.tipo }, el('span', { class: 'meta' }, el('span', { class: 'insignia', text: TIPOS[e.tipo] || e.tipo }), ` ${fecha(e.fecha)}` + (e.autor ? ` · ${e.autor}` : '')));
+      li.append(e.id && D.repo ? el('a', { class: 'asunto', href: `${D.repo}/commit/${e.id}`, target: '_blank', rel: 'noopener', text: e.titulo }) : el('span', { class: 'asunto', text: e.titulo }));
+      if (e.texto) li.append(el('pre', { text: e.texto }));
+      const fotos = (e.medios || []).filter(m => m.img), videos = (e.medios || []).filter(m => m.video);
+      if (fotos.length) {
+        const g = el('div', { class: 'linea-fotos' });
+        fotos.forEach((m, i) => { const f = el('img', { src: m.mini, alt: m.titulo, loading: 'lazy', title: m.titulo }); f.onclick = () => abrir(fotos, i); g.append(f); });
+        li.append(g);
+      }
+      if (videos.length) { const g = el('div', { class: 'linea-videos' }); for (const v of videos) g.append(el('video', { src: v.video, poster: v.mini, controls: '', preload: 'none', playsinline: '' })); li.append(g); }
+      if (e.areas) { const et = el('div', { class: 'etiquetas' }); for (const [a, n] of e.areas) et.append(el('span', { text: `${a} · ${n}` })); li.append(et); }
+      $('cambios').append(li);
+    }
+    for (const b of $('linea-filtro').children) b.classList.toggle('activo', b.dataset.t === filtroLinea);
+  };
+  for (const [t, txt] of [['todo', 'Todo'], ['obra', 'Obra'], ['renders', 'Renders'], ['cambio', 'Cambios en el proyecto']]) {
+    const b = el('button', { text: txt }); b.dataset.t = t; b.onclick = () => { filtroLinea = t; pintarLinea(); }; $('linea-filtro').append(b);
   }
+  pintarLinea();
   for (const [a, n] of D.autores) $('autores').append(el('li', {}, a, ' ', el('span', { text: `· ${n} ${n === 1 ? 'cambio' : 'cambios'}` })));
   for (const t of D.temas_abiertos) $('temas').append(el('li', { text: t }));
   if (D.modelo) $('visor-nota').textContent = `Modelo exportado de ${D.modelo.origen} (${fecha(D.modelo.fecha)}). Se pueden apagar capas, por ejemplo el techo, o cortar la casa a cualquier altura para verla en planta.`;

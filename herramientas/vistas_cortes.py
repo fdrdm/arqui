@@ -12,13 +12,18 @@ E, T = 0.075, 5.775                       # medio muro; cara de afuera del fondo
 NPT, DECK = 0.50, 0.33                    # piso interior y decks
 P = 0.056                                 # pendiente del techo (sube hacia el fondo, norte)
 zb = lambda y: NPT+2.60+P*(y+E)           # cara de abajo de los tirantes: 2,60 sobre el piso en la cara del frente
-DIN = NPT+2.05                            # dintel de puertas y ventanas
-RAJ = (NPT+1.00, NPT+2.05)                # ventanas de la cocina: sobre la mesada (0,90 + 10) hasta el dintel; el 2026-12-13 se bajaron de 1,10 a 1,00
+from geometria import DINTEL as _DINTEL
+DIN = NPT+_DINTEL                         # dintel de puertas y ventanas (fondo del encadenado: +2,785 desde el 2026-12-29)
+RAJ = (NPT+1.00, DIN)                # ventanas de la cocina: sobre la mesada (0,90 + 10) hasta el dintel; el 2026-12-13 se bajaron de 1,10 a 1,00
 COM = NPT+0.90                            # antepecho de la ventana del comedor al norte
-ANT = NPT+0.20                            # antepecho de las dos ventanas del este
+ANT = NPT+0.935                           # antepecho de la ventana del dormitorio al norte: la de 3 hojas comprada, 1,85 x 1,35, arriba en el dintel
+BAN = NPT+1.285                           # antepecho de las ventanitas del baño (0,45 x 1,00, compradas): arriba en el dintel
+BANO = [(0.15, 0.6), (0.9, 1.35)]         # ventanitas del baño en el muro este, fuera de la ducha (2026-12-28)
 Y0, Y1 = -0.869, 6.925                    # largo de los tirantes: alero del fondo de 1,20 desde el muro (decidido con el estudio de sol; antes 7,403)
 CUMB = zb(Y1+0.10)+0.277                  # punto más alto de la chapa
-rajas = [(1.2, 3.0), (3.6, 5.4)]          # cocina: dos ventanas horizontales (pedido del 2026-12-13; antes 4 rajas verticales)
+from geometria import ABERTURAS as _AB
+VA = {k: (a, b) for k, _, _, a, b, *_ in _AB}            # vanos por código, de geometria.py
+rajas = [VA["V1"], VA["V2"]]          # cocina: dos ventanas horizontales (pedido del 2026-12-13; antes 4 rajas verticales)
 PZ = NPT+2.05                             # pérgola del oeste: cara de abajo de sus tirantes, a la altura de los dinteles
 PX0, PX1 = -5.05, -0.125                  # del poste al muro: cubre todo el deck oeste
 XA, XB, YC = 5.1, 11.0, 4.35               # cortes: A-A y B-B transversales (miran al este), C-C longitudinal (mira al norte)
@@ -57,7 +62,7 @@ class Dib:
         capa(c); s.R(u0, z0, u1, z1); m = 0.04; s.R(u0+m, z0+m, u1-m, z1-m); w = (u1-u0)/pan
         for i in range(1, pan):
             for d in (-0.02, 0.02): s.L((u0+i*w+d, z0+m), (u0+i*w+d, z1-m))
-        if rep and w > 0.45:
+        if rep and w >= 0.45:
             for i in range(pan): s.L((u0+(i+.5)*w, z0+m), (u0+(i+.5)*w, z1-m))
         for k in range(1, fil): zk = z0+(z1-z0)*k/fil; s.L((u0+m, zk), (u1-m, zk))
     def nivel(s, u, z, c, nota="", lado=1):            # marca de nivel: triángulo apoyado en la altura + texto
@@ -110,7 +115,7 @@ zt = zb(Y0-0.05)
 capa("V-TERRENO"); S.L((-11.5, 0), (15.5, 0)); S.L((-E, 0.30), (5.7, 0.30)); S.L((11.1, 0.30), (12.675, 0.30))
 capa("V-MUROS"); S.R(-E, 0, 7.275, zt); S.R(9.525, 0, 12.675, zt); S.L((7.275, DIN), (9.525, DIN))
 for a, b in rajas: S.ab(a, b, RAJ[0], RAJ[1], 2, 1, "V-CARPINTERIAS", False)
-S.ab(7.275, 9.525, NPT, DIN, 4, 5, "V-CARPINTERIAS")
+S.ab(7.275, 7.8, NPT, DIN, 1, 3, "V-CARPINTERIAS", False); S.ab(7.8, 9.0, NPT, DIN, 2, 3, "V-CARPINTERIAS"); S.ab(9.0, 9.525, NPT, DIN, 1, 3, "V-CARPINTERIAS", False)   # P1: 2 hojas compradas + 2 paños fijos
 capa("V-TECHO"); S.R(-0.625, zt, 13.225, zt+0.15); S.R(-0.74, zt+0.15, 13.34, zt+0.26); S.R(-0.74, zt+0.26, 13.34, CUMB)
 capa("V-DECKS"); S.R(-5.1, 0.03, -E, DECK); S.L((-5.1, DECK-0.025), (-E, DECK-0.025)); S.R(-3.15, DECK, -1.95, DECK+0.90); S.T(-2.55, DECK+0.4, "parrilla", 0.08, "C")
 S.R(5.7, 0, 11.1, 0.17); S.R(6.0, 0.03, 10.8, DECK); S.L((6.0, DECK-0.025), (10.8, DECK-0.025)); S.R(7.275, DECK, 9.525, NPT)
@@ -124,10 +129,10 @@ N = Dib(*ORIGEN['norte'], -1); N.grilla(-11.1, 14.1, -0.9, 10.2)
 zn = zb(Y1+0.05)
 capa("V-TERRENO"); N.L((-11.5, 0), (15.5, 0))
 capa("V-MUROS"); N.R(-E, 0, 7.275, zn); N.R(9.525, 0, 12.675, zn); N.L((7.275, zb(3.075)+0.15), (9.525, zb(3.075)+0.15)); N.L((7.275, DIN), (9.525, DIN))
-for a in (0.6, 2.4): N.ab(a, a+1.2, NPT, DIN, 2, 5, "V-CARPINTERIAS")
-N.ab(4.2, 6.6, COM, DIN, 4, 1, "V-CARPINTERIAS", False); N.ab(7.275, 9.525, NPT, DIN, 4, 5, "V-CARPINTERIAS")
+for k in ("P3", "P4"): N.ab(*VA[k], NPT, DIN, 2, 3, "V-CARPINTERIAS")
+N.ab(4.2, 6.6, COM, DIN, 4, 1, "V-CARPINTERIAS", False); N.ab(*VA["F1"], NPT, DIN, 4, 3, "V-CARPINTERIAS", False); N.ab(10.175, 12.025, ANT, DIN, 3, 2, "V-CARPINTERIAS")   # dormitorio
 capa("V-TECHO"); N.R(-0.625, zn, 13.225, zn+0.15); N.R(-0.74, zn+0.15, 13.34, zn+0.26)
-capa("V-DECKS"); N.R(-5.1, 0.03, 9.525, DECK); N.L((-5.1, DECK-0.025), (9.525, DECK-0.025)); N.R(-3.15, DECK, -1.95, DECK+0.90); N.R(9.15, DECK, 9.525, DECK+0.45)
+capa("V-DECKS"); N.R(-5.1, 0.03, 9.525, DECK); N.L((-5.1, DECK-0.025), (9.525, DECK-0.025)); N.R(-3.15, DECK, -1.95, DECK+0.90)
 capa("V-TERRENO"); N.L((9.525, 0.30), (12.675, 0.30))
 pergola_x(N, "V-PERGOLA")
 N.nivel(13.6, 0, "V-NIVELES", "terreno", 1); N.nivel(13.6, NPT, "V-NIVELES", "piso interior", 1); N.nivel(13.6, zn+0.26, "V-NIVELES", "borde de chapa", 1); N.nivel(-5.4, DECK, "V-NIVELES", "deck", -1)
@@ -140,7 +145,7 @@ def lado(d, oeste):
     capa("V-TECHO"); d.incl(Y0, Y1, 0, 0.15); d.incl(Y0-0.05, Y0, 0, 0.15); d.incl(Y1, Y1+0.05, 0, 0.15)
     d.incl(Y0-0.095, Y1+0.095, 0.15, 0.11); d.incl(Y0-0.12, Y1+0.10, 0.257, 0.02)
     if oeste:
-        d.ab(1.8, 3.0, NPT, DIN, 2, 5, "V-CARPINTERIAS")
+        d.ab(*VA["P5"], NPT, DIN, 2, 3, "V-CARPINTERIAS")
         capa("V-DECKS"); d.R(-E, 0.03, 5.775, DECK); d.L((-E, DECK-0.025), (5.775, DECK-0.025)); d.R(5.775, 0.03, 6.9, DECK);   # el deck oeste termina en la línea del muro norte; detrás asoma el deck norte
         d.R(0.15, DECK, 1.2, DECK+0.90); d.T(0.675, DECK+0.4, "parrilla", 0.08, "C"); d.R(-2.7, 0, -E, 0.17); d.R(-1.5, 0.03, -E, DECK)
         capa("V-PERGOLA"); d.R(-E, PZ, 5.775, PZ+0.15); d.R(-E, PZ+0.15, 5.775, PZ+0.175)
@@ -148,7 +153,7 @@ def lado(d, oeste):
         d.nivel(7.3, DECK, "V-NIVELES", "deck", 1); d.nivel(7.3, PZ, "V-NIVELES", "pergola", 1)
     else:
         capa("V-TERRENO"); d.L((-E, 0.30), (T, 0.30))
-        d.ab(0.3, 2.1, ANT, DIN, 3, 1, "V-CARPINTERIAS", False); d.ab(3.45, 5.25, ANT, DIN, 3, 1, "V-CARPINTERIAS", False)
+        [d.ab(a, b, BAN, DIN, 1, 3, "V-CARPINTERIAS", False) for a, b in BANO]
         capa("V-DECKS"); d.R(T, 0.03, 6.9, DECK); d.L((T, DECK-0.025), (6.9, DECK-0.025)); d.R(-2.7, 0, -E, 0.17); d.R(-1.5, 0.03, -E, DECK)
         d.nivel(7.3, DECK, "V-NIVELES", "deck", 1)
     d.nivel(-3.1, 0, "V-NIVELES", "", -1); d.nivel(-1.3, zb(Y0)+0.277, "V-NIVELES", "", -1); d.nivel(7.9, CUMB, "V-NIVELES", "", 1)
@@ -185,7 +190,7 @@ capa("C-CORTE"); A.rayar(A.R(-E, 0.51, E, RAJ[0])); muro_t(A, 0, RAJ[1]); A.raya
 capa("C-CARPINTERIAS"); A.R(-0.03, RAJ[0], 0.03, RAJ[1]); A.R(5.67, COM, 5.73, DIN)
 capa("C-VISTO")                                        # al fondo: muro oeste con la salida al deck, los sillones y la salamandra
 A.R(3.0, NPT, 5.25, NPT+0.75); A.L((3.0, NPT+0.45), (5.25, NPT+0.45)); A.R(5.025, NPT, 5.525, NPT+0.75); A.L((5.215, NPT+0.75), (5.215, zb(5.215))); A.L((5.335, NPT+0.75), (5.335, zb(5.335)))
-A.ab(1.8, 3.0, NPT, DIN, 2, 5, "C-CARPINTERIAS")
+A.ab(*VA["P5"], NPT, DIN, 2, 3, "C-CARPINTERIAS")
 capa("C-MUEBLES"); A.R(0.825, NPT, 1.725, NPT+0.87); A.R(0.80, NPT+0.87, 1.75, NPT+0.90); A.T(1.275, NPT+0.4, "isla", 0.08, "C")
 A.R(3.15, NPT+0.72, 4.80, NPT+0.75); A.L((3.25, NPT), (3.25, NPT+0.72)); A.L((4.70, NPT), (4.70, NPT+0.72)); A.T(3.975, NPT+0.85, "mesa", 0.08, "C")
 capa("C-CORTE"); A.rayar(A.R(1.751, zb(1.80)-0.22, 1.849, zb(1.80)))
@@ -223,7 +228,7 @@ TS = Dib(*ORIGEN['sol'])
 capa("C-TEXTO"); TS.T(0, 1.9, "ESTUDIO DE SOL - cara norte al mediodia, mes por mes", 0.20)
 TS.T(0, 1.55, f"Arana, 35 grados sur. Supone el fondo mirando al norte exacto. Alero del fondo: {DA:.2f} m desde el muro.".replace(".", ",", 1), 0.09)
 COLS = (0, 1.7, 3.1, 8.3)
-for cx_, tx in zip(COLS, ("dia 21 de", "altura del sol", "puertas del estar (0,00 a 2,05)", "ventana del comedor (0,90 a 2,05)")): TS.T(cx_, 1.2, tx, 0.10)
+for cx_, tx in zip(COLS, ("dia 21 de", "altura del sol", "puertas del estar (0,00 a 2,285)", "ventana del comedor (0,90 a 2,285)")): TS.T(cx_, 1.2, tx, 0.10)
 def celda(f):
     if f[2] is None: return "sombra total"
     if f[3][1] < 0.03: return f"sol hasta {f[2]:.2f} m de alto; no pasa del umbral".replace(".", ",")
@@ -234,11 +239,13 @@ for k, (fp, fv) in enumerate(zip(FP, FV)):
 # ══ CORTE B-B: por el baño y el dormitorio (x = 11,00), mirando al este (el sur queda a la derecha) ══
 B = Dib(*ORIGEN['BB'], -1); B.grilla(-3.6, 8.1, -0.9, 4.2)      # corte por el baño y el dormitorio (antes pasaba por la entrada y el patio y no cortaba ninguna pared: pedido del 2026-12-07)
 capa("C-TERRENO"); B.L((-3.6, 0), (8.6, 0))
-for u in (0, 2.4, 5.7): fundacion(B, u); muro_t(B, u, 0.51)
+for u in (0, 2.4, 5.7): fundacion(B, u)
+muro_t(B, 0, 0.51); muro_t(B, 2.4, 0.51)
+capa("C-CORTE"); B.rayar(B.R(5.7-E, 0.51, 5.7+E, ANT)); muro_t(B, 5.7, DIN); capa("C-CARPINTERIAS"); B.R(5.67, ANT, 5.73, DIN)   # ventana del dormitorio al norte
 piso(B, E, 2.4-E); piso(B, 2.4+E, 5.7-E)
 capa("C-DECKS"); B.R(-2.7, 0, -E, 0.17); B.L((-2.7, 0.145), (-E, 0.145))
 capa("C-VISTO"); B.R(1.425, NPT, 2.325, zb(1.425))             # al fondo: tabique de la ducha y muro este con sus ventanas
-B.ab(0.3, 2.1, RAJ[0], RAJ[1], 3, 1, "C-CARPINTERIAS", False); B.ab(3.45, 5.25, RAJ[0], RAJ[1], 3, 1, "C-CARPINTERIAS", False)
+[B.ab(a, b, BAN, DIN, 1, 3, "C-CARPINTERIAS", False) for a, b in BANO]
 capa("C-MUEBLES"); B.R(0.075, NPT, 0.525, NPT+0.85); B.R(2.475, NPT, 3.075, NPT+2.05); B.R(3.675, NPT, 5.025, NPT+0.50)
 capa("C-TEXTO"); B.T(0.3, NPT+0.95, "mueble", 0.08, "C"); B.T(2.775, NPT+1.0, "placard", 0.07, "C"); B.T(4.35, NPT+0.25, "cama", 0.08, "C")
 techo_t(B); cotas_t(B, -3.3)
@@ -253,8 +260,8 @@ capa("C-TERRENO"); K.L((-7.0, 0), (15.0, 0))
 for x in (0, 7.2, 9.6, 12.6): fundacion(K, x)
 piso(K, E, 7.125); piso(K, 9.675, 12.525)
 capa("C-CORTE"); K.rayar(K.R(-E, 0.51, E, top)); K.rayar(K.R(9.525, 0.51, 9.675, top))
-K.rayar(K.R(7.125, DIN, 7.275, top)); K.rayar(K.R(12.525, 0.51, 12.675, ANT)); K.rayar(K.R(12.525, DIN, 12.675, top))
-capa("C-CARPINTERIAS"); K.R(7.17, NPT, 7.23, DIN); K.R(12.57, ANT, 12.63, DIN)
+K.rayar(K.R(7.125, DIN, 7.275, top)); K.rayar(K.R(12.525, 0.51, 12.675, top))
+capa("C-CARPINTERIAS"); K.R(7.17, NPT, 7.23, DIN)
 capa("C-TECHO")
 for k in range(-1, 23):
     x = 0.6*k
@@ -265,8 +272,8 @@ K.R(-0.575, zb(4.8), -E, zb(4.8)+0.15); K.R(12.675, zb(4.8), 13.175, zb(4.8)+0.1
 capa("C-VISTO"); K.L((-0.74, zc+0.277), (-0.74, CUMB), (13.34, CUMB), (13.34, zc+0.277))  # el techo sigue subiendo hacia el fondo
 K.L((E, zb(5.625)), (7.125, zb(5.625))); K.L((9.675, zb(5.625)), (12.525, zb(5.625)))
 K.R(1.85, NPT, 2.35, NPT+0.75); K.L((2.04, NPT+0.75), (2.04, zc)); K.L((2.16, NPT+0.75), (2.16, zc))               # salamandra y caño
-for a in (0.6, 2.4): K.ab(a, a+1.2, NPT, DIN, 2, 5, "C-CARPINTERIAS")
-K.ab(4.2, 6.6, COM, DIN, 4, 1, "C-CARPINTERIAS", False)
+for k in ("P3", "P4"): K.ab(*VA[k], NPT, DIN, 2, 3, "C-CARPINTERIAS")
+K.ab(4.2, 6.6, COM, DIN, 4, 1, "C-CARPINTERIAS", False); K.ab(10.175, 12.025, ANT, DIN, 3, 2, "C-CARPINTERIAS")   # dormitorio, al fondo
 capa("C-MUEBLES")
 K.R(0.45, NPT, 1.35, NPT+0.45); K.R(0.45, NPT+0.45, 0.60, NPT+0.75); K.R(2.85, NPT, 3.75, NPT+0.45); K.R(3.60, NPT+0.45, 3.75, NPT+0.75)   # sillones enfrentados
 K.R(4.65, NPT+0.72, 6.15, NPT+0.75); K.L((4.75, NPT), (4.75, NPT+0.72)); K.L((6.05, NPT), (6.05, NPT+0.72))                              # mesa
@@ -277,7 +284,7 @@ for u0, u1 in ((-5.1, -E), (7.275, 9.525)):
     n = int(round((u1-u0)/0.6))
     for i in range(n+1):
         u = min(max(u0+0.025, round((u0+i*(u1-u0)/n)/0.6)*0.6), u1-0.025); K.R(u-0.025, DECK-0.15, u+0.025, DECK-0.025)
-K.R(9.15, DECK, 9.525, DECK+0.45)
+pass   # (el banco del patio se sacó el 2026-12-28)
 for u in (-4.85, -2.5, -0.35, 7.5, 9.3): K.R(u-0.05, -0.60, u+0.05, DECK-0.30)                    # postes del deck, enterrados con brea
 pergola_x(K, "C-PERGOLA", True); K.nivel(-5.5, PZ, "C-NIVELES", "pergola", -1)
 K.nivel(-6.0, 0, "C-NIVELES", "terreno", -1); K.nivel(-2.6, DECK, "C-NIVELES", "deck"); K.nivel(3.9, NPT, "C-NIVELES", "piso interior"); K.nivel(8.2, DECK, "C-NIVELES", "patio"); K.nivel(10.0, NPT, "C-NIVELES", "")

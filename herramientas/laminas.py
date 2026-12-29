@@ -23,15 +23,18 @@ D = {"planta": ("PLANTA", (-6.4, -4.6, 13.6, 8.3), 20, []),
      "e3": ("COLUMNAS", (-2.0, -68.2, 14.6, -57.3), 20, []), "e4": ("ENCADENADO SUPERIOR", (-2.0, -81.2, 14.6, -70.3), 20, []),
      "sec": ("SECCIONES TIPO", (19.75, -40.35, 23.3, -38.45), 100, []), "comp": ("COMPUTO", (19.9, -44.5, 34.6, -41.7), 20, []),
      "det": ("DETALLE DEL PILOTIN AL TECHO", (36.3, -48.25, 43.6, -40.6), 100/3, []),
-     "e7": ("TECHO: TIRANTES Y APOYOS", (-2.0, -94.2, 14.6, -82.3), 20, []), "notas": ("NOTAS DE OBRA", (19.8, -60.15, 33.6, -51.2), 20, [])}
+     "e7": ("TECHO: TIRANTES Y APOYOS", (-2.0, -94.2, 14.6, -82.3), 20, []), "notas": ("NOTAS DE OBRA", (19.8, -60.15, 33.6, -51.2), 20, []),
+     "replanteo": ("REPLANTEO DE MUROS Y VANOS", None, 20, []), "vanos": ("PLANILLA DE VANOS", None, 20, []), "niveles": ("NIVELES DE LA MAMPOSTERIA", None, 20, []),
+     "m_sur": ("ALZADO MURO SUR", None, 20, []), "m_norte": ("ALZADO MURO NORTE", None, 20, []), "m_ns1": ("ALZADOS MUROS OESTE Y ESTE", None, 20, []),
+     "m_ns2": ("ALZADOS MUROS 7,20 Y 9,60", None, 20, []), "m_int": ("ALZADOS MUROS INTERIORES", None, 20, []), "m_notas": ("NOTAS DE MAMPOSTERIA", None, 20, [])}
 D = {k: (t, VENTANA[k], e, fr) for k, (t, _, e, fr) in D.items()}        # las ventanas salen de hojas.py
 A3 = LAMINAS                                          # E7 y E8 se agregaron al final para no cambiarles el número a las anteriores
-A4 = [(f"{i+1:02d}", D[k][0], [k]) for i, k in enumerate(["planta", "sur", "norte", "este", "oeste", "AA", "BB", "CC", "sol", "e1", "e2", "e3", "e4", "sec", "comp", "det", "e7", "notas"])]
+A4 = [(f"{i+1:02d}", D[k][0], [k]) for i, k in enumerate(["planta", "sur", "norte", "este", "oeste", "AA", "BB", "CC", "sol", "e1", "e2", "e3", "e4", "sec", "comp", "det", "e7", "notas", "replanteo", "vanos", "niveles", "m_sur", "m_norte", "m_ns1", "m_ns2", "m_int", "m_notas"])]
 ESC = [(100, "1:10"), (200/3, "1:15"), (50, "1:20"), (40, "1:25"), (100/3, "1:30"), (25, "1:40"), (20, "1:50"), (40/3, "1:75"), (10, "1:100"), (8, "1:125"), (20/3, "1:150"), (5, "1:200")]
 nombre_esc = lambda k: next(n for v, n in ESC if abs(v-k) < 1e-6)
 COLOR = {"C-SOL": "225,130,0", "S-PILOTINES": "200,0,0", "S-ACERO": "200,0,0", "S-COLUMNAS": "0,90,200", "S-ENCADENADO": "0,130,60", "S-DINTELES": "180,0,150",
          "S-IPN": "0,140,160", "S-MADERA": "160,95,20", "S-MUROS": "150,150,150", "S-REFERENCIA": "165,165,165", "S-VIGAS-FUND": "200,90,0", "X-PERGOLA": "140,140,140", "V-ARBOL": "95,130,95",
-         "X-ARBOL": "95,130,95", "E-TIRANTES": "150,150,150", "E-CANES": "150,150,150", "V-TERRENO": "90,90,90", "C-TERRENO": "90,90,90"}
+         "X-ARBOL": "95,130,95", "R-MUROS": "120,120,120", "R-TABIQUES": "190,190,190", "R-COLUMNAS": "0,90,200", "R-VANOS": "200,0,0", "M-LADRILLO": "205,150,120", "M-COMUN": "170,90,60", "M-HORMIGON": "0,90,200", "M-RELLENO": "230,190,160", "M-VANOS": "200,0,0", "M-MADERA": "140,80,30", "E-TIRANTES": "150,150,150", "E-CANES": "150,150,150", "V-TERRENO": "90,90,90", "C-TERRENO": "90,90,90"}
 dib = json.loads(llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "inspect_drawing", "arguments": {}}}])[1]['result']['content'][0]['text'])
 capas = [l['name'] for l in dib['layers']]
 col = {c: COLOR.get(c, "125,125,125" if c.startswith("M-") else "0,0,0") for c in capas}
