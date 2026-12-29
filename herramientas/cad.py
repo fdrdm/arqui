@@ -24,6 +24,27 @@ def llamar(pedidos, puerto=7979):
     p.stdin.close(); p.terminate()
     return out
 
+def _ex(c, params):
+    r = llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "execute", "arguments": {"command": c, "params": params}}}])[1]
+    return json.loads(r['result']['content'][0]['text'])
+
+def asegurar_grilla(modulo=0.30):
+    """Bloque GRILLA-30 (o GRILLA-15): un cuadrado del módulo en la capa 0. Toda grilla del dibujo (plantas, vistas, cortes) es un arreglo
+    (MINSERT) de este mismo bloque, en la capa que le da el color (pedido del usuario del 2026-12-13). Si ya existe no se toca."""
+    nombre = f"GRILLA-{round(modulo*100)}"
+    r = llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "inspect_drawing", "arguments": {}}}])[1]
+    if nombre not in json.loads(r['result']['content'][0]['text'])['blocks']:
+        actual = json.loads(llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "inspect_drawing", "arguments": {}}}])[1]['result']['content'][0]['text'])['currentLayer']
+        _ex("layer.current", {"name": "0"}); h = _ex("rectang", {"p1": [2000, 2000], "p2": [2000+modulo, 2000+modulo]})['handle']
+        _ex("block", {"name": nombre, "base": [2000, 2000], "handles": [h], "keep": "delete"}); _ex("layer.current", {"name": actual})
+    return nombre
+
+def grilla(p0, p1, modulo=0.30):
+    """Comando MINSERT de la grilla entre dos esquinas (coordenadas del modelo, múltiplos del módulo)."""
+    x0, x1 = sorted((p0[0], p1[0])); y0, y1 = sorted((p0[1], p1[1]))
+    return ("minsert", {"name": f"GRILLA-{round(modulo*100)}", "at": [x0, y0], "columns": max(1, round((x1-x0)/modulo)), "rows": max(1, round((y1-y0)/modulo)),
+                        "columnSpacing": modulo, "rowSpacing": modulo})
+
 if __name__ == '__main__':
     if sys.argv[1] == '--lista':
         r = llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}])[1]

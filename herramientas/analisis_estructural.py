@@ -39,6 +39,20 @@ VANOS = [ej(v) for v in G.VANOS]
 FRANJA = {0: 1.04, 12.6: 1.04, 7.2: 0.6, 9.6: 0.6, 10.5: 0.0}                 # ancho de techo que descarga directo sobre cada muro paralelo a los tirantes
 
 
+# Muro del fondo del pasillo (x = 10,50): desde el 2026-12-13 es un tabique de ladrillo hueco del 8 sobre el contrapiso. No apoya el encadenado
+# (se deja una junta blanda entre los dos); el encadenado de ese tramo ya verificaba sin muros (caso S2).
+NO_PORTANTE = (10.4, 10.6, 1.7, 3.1)                 # x0, x1, y0, y1: zona del tabique (incluye las dos mochetas junto a las puertas)
+
+
+def portante(eje, c, a, b):
+    """Tramos de muro que apoyan el encadenado: los de muro_bajo menos el tabique del fondo del pasillo."""
+    x0, x1, y0, y1 = NO_PORTANTE
+    def fuera(u, v):
+        m = (u+v)/2; x, y = (m, c) if eje == 'x' else (c, m)
+        return not (x0 < x < x1 and y0 < y < y1)
+    return [(u, v) for u, v in muro_bajo(eje, c, a, b) if fuera(u, v)]
+
+
 def muro_bajo(eje, c, a, b):
     """Tramos de un eje que tienen muro debajo del encadenado (lo que no es abertura)."""
     cortes = sorted((max(a, v0), min(b, v1)) for e, cc, v0, v1 in VANOS if e == eje and abs(cc-c) < 1e-6 and v1 > a and v0 < b)
@@ -75,7 +89,7 @@ def techo(con_muros, E_tir=10800, cortado=False):
                 q.append((u, v, {'D': pp+PM_HUECO*(zt((u+v)/2)+0.15-G.Z_ENC[1])+D_TECHO*w, 'L': L_TECHO*w}))
             if w:
                 g.carga(c, 0, 'D', D_TECHO*w*-Y0); g.carga(c, 0, 'L', L_TECHO*w*-Y0); g.carga(c, 5.7, 'D', D_TECHO*w*(Y1-5.7)); g.carga(c, 5.7, 'L', L_TECHO*w*(Y1-5.7))
-        g.miembro(nombre_eje(eje, c, a, b), 'encadenado', eje, c, a, b, EI, q=q, apoyado=muro_bajo(eje, c, a, b) if con_muros else ())
+        g.miembro(nombre_eje(eje, c, a, b), 'encadenado', eje, c, a, b, EI, q=q, apoyado=portante(eje, c, a, b) if con_muros else ())
     g.miembro('IPN 220', 'ipn', 'x', 1.8, 0, 7.2, ES*IPN['I'], q=[(0, 7.2, {'D': IPN['peso']})])
     for _, y, a, b in G.VIGAS_MADERA: g.miembro(f'VIGA HALL y={y}', 'viga hall', 'x', y, a, b, 2*EIt, q=[(a, b, {'D': 0.09})])      # dos tirantes de 2x6" juntos
     for x, y in G.COL: g.apoyo(x, y, unilateral=con_muros)      # dentro de un muro la columna y el muro apoyan juntos: no se cuenta el tirón entre los dos
@@ -96,15 +110,13 @@ def fundacion(RA):
     for k, c, a, b in G.VF:
         eje = 'x' if k == 'y' else 'y'
         if (eje, c) in (('x', 1.8), ('x', 3.0), ('x', 2.4)): continue
-        g.miembro(nombre_eje(eje, c, a, b), 'viga E-O' if eje == 'x' else 'viga N-S', eje, c, a, b, EI, q=q_muro(eje, c, a, b))
-    g.miembro(nombre_eje('x', 1.8, 6.3, 10.5), 'viga E-O', 'x', 1.8, 6.3, 10.5, EI, q=[(6.3, 10.5, {'D': PESO_VF}), (6.3, 7.125, {'D': PM_COMUN*0.21+PM_HUECO*(G.Z_IPN[0]-0.51)}),
-                                                                          (7.275, 9.525, {'D': 1.0}), (9.675, 10.425, {'D': 0.5})])
-    g.miembro(nombre_eje('x', 3.0, 7.2, 10.5), 'viga E-O', 'x', 3.0, 7.2, 10.5, EI, q=[(7.2, 10.5, {'D': PESO_VF}), (7.275, 9.525, {'D': 1.0}), (9.675, 10.425, {'D': 0.5})])
+        q = [(a, b, {'D': PESO_VF})] if (k, c, a, b) in G.VF_SIN_MURO else q_muro(eje, c, a, b)      # entrada y patio: sin pared encima
+        g.miembro(nombre_eje(eje, c, a, b), 'viga E-O' if eje == 'x' else 'viga N-S', eje, c, a, b, EI, q=q)
+    # tabiques de la heladera, del fondo del pasillo y de la ducha, y umbrales: sobre el contrapiso desde el 2026-12-13, no cargan las vigas
+    g.miembro(nombre_eje('x', 1.8, 7.2, 9.6), 'viga E-O', 'x', 1.8, 7.2, 9.6, EI, q=[(7.2, 9.6, {'D': PESO_VF}), (7.275, 9.525, {'D': 1.0})])
+    g.miembro(nombre_eje('x', 3.0, 7.2, 9.6), 'viga E-O', 'x', 3.0, 7.2, 9.6, EI, q=[(7.2, 9.6, {'D': PESO_VF}), (7.275, 9.525, {'D': 1.0})])
     g.miembro(nombre_eje('x', 2.4, x24, 12.6), 'viga E-O', 'x', 2.4, x24, 12.6, EI, q=[(x24, 12.6, {'D': PESO_VF}), (10.575, 12.6, {'D': MURO_BAJO})])
     g.miembro('VF central', 'viga central', 'y', 3.6, 0, 5.7, EI, q=[(0, 5.7, {'D': PESO_VF})])
-    g.miembro('VC fondo del pasillo', 'viga corta', 'y', 10.5, 1.8, 3.0, EI, q=[(1.8, 3.0, {'D': PESO_VF+MURO_BAJO})])
-    g.miembro('VC despensero', 'voladizo', 'x', 0.45, 6.3, 7.2, EI, q=[(6.3, 7.2, {'D': PESO_VF}), (6.3, 7.125, {'D': PM_COMUN*0.21+PM_HUECO*(zt(0.45)-0.51)})], empotrado=7.2)
-    g.miembro('VC ducha', 'voladizo', 'y', 11.4, 1.425, 2.4, EI, q=[(1.425, 2.4, {'D': PESO_VF}), (1.425, 2.325, {'D': PM_COMUN*0.21+PM_HUECO*(zt(1.9)-0.51)})], empotrado=2.4)
     for caso, rr in RA.items():
         if caso not in ('D', 'L'): continue
         for (x, y), r in rr.items():
@@ -291,7 +303,7 @@ def numeros(R):
     ev, et = A['viga_fund']['estribo'], A['viga_fund']['estribo_torsion']
     N['vf_res'] = dict(ab=fMn(150, D_VF, [A['viga_fund']['abajo']]), ar=fMn(150, D_VF, [A['viga_fund']['arriba']]), corte=fVn(150, D_VF, ev[1]*10, ev[0]))
     # torsión de la viga que sostiene un voladizo (CIRSOC 201, 11.6). Se toma todo el momento del arranque del voladizo de un solo lado de la viga (del lado seguro).
-    Tu = max(max(N['fund'][n]['arranques'].values()) for n in ('F1', 'F2'))
+    Tu = max((max(N['fund'][n]['arranques'].values(), default=0.0) for n in ('F1', 'F2')), default=0.0)      # sin voladizos: 0
     Vu = max(r['V'] for n in ('F1', 'F2') for r in N['fund'][n]['tabla'] if r['nombre'].startswith(('x = 7,20', 'y = 2,40')))
     N['torsion'] = {'Tu': Tu, 'Vu': Vu}
     for b in (150, round(G.ANCHO_TORSION*1000)):

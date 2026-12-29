@@ -1,9 +1,11 @@
 """Vistas y cortes de casa_campito.dwg (ventana abierta de CADCraft, ./abrir_cad.sh).
 Borra y vuelve a dibujar las capas V-* (vistas), C-* (cortes) y T-CORTES (marcas de corte en la planta).
-Las cuatro vistas van alrededor de la planta y los cortes abajo y a la derecha. Alturas sobre el terreno (0,00).
+Cada dibujo va en el recuadro de su lámina: la posición sale de hojas.py (ORIGEN). Alturas sobre el terreno (0,00).
     python3 herramientas/vistas_cortes.py [carpeta_para_imagenes_de_control]"""
 import sys, json, base64, os, math
 sys.path.insert(0, os.path.dirname(__file__)); from cad import llamar
+from hojas import ORIGEN, VENTANA
+import cad
 
 # ── medidas ──
 E, T = 0.075, 5.775                       # medio muro; cara de afuera del fondo
@@ -11,12 +13,12 @@ NPT, DECK = 0.50, 0.33                    # piso interior y decks
 P = 0.056                                 # pendiente del techo (sube hacia el fondo, norte)
 zb = lambda y: NPT+2.60+P*(y+E)           # cara de abajo de los tirantes: 2,60 sobre el piso en la cara del frente
 DIN = NPT+2.05                            # dintel de puertas y ventanas
-RAJ = (NPT+0.20, NPT+2.05)                # rajas del frente: casi hasta el piso, un solo vidrio
+RAJ = (NPT+1.00, NPT+2.05)                # ventanas de la cocina: sobre la mesada (0,90 + 10) hasta el dintel; el 2026-12-13 se bajaron de 1,10 a 1,00
 COM = NPT+0.90                            # antepecho de la ventana del comedor al norte
 ANT = NPT+0.20                            # antepecho de las dos ventanas del este
 Y0, Y1 = -0.869, 6.925                    # largo de los tirantes: alero del fondo de 1,20 desde el muro (decidido con el estudio de sol; antes 7,403)
 CUMB = zb(Y1+0.10)+0.277                  # punto más alto de la chapa
-rajas = [(1.2+1.2*i, 1.8+1.2*i) for i in range(4)]
+rajas = [(1.2, 3.0), (3.6, 5.4)]          # cocina: dos ventanas horizontales (pedido del 2026-12-13; antes 4 rajas verticales)
 PZ = NPT+2.05                             # pérgola del oeste: cara de abajo de sus tirantes, a la altura de los dinteles
 PX0, PX1 = -5.05, -0.125                  # del poste al muro: cubre todo el deck oeste
 XA, XB, YC = 5.1, 11.0, 4.35               # cortes: A-A y B-B transversales (miran al este), C-C longitudinal (mira al norte)
@@ -73,8 +75,7 @@ class Dib:
         C.append(("arc", {"center": s.p(u, z), "radius": r, "start": a0 % 360, "end": a1 % 360}))
     def grilla(s, u0, u1, z0, z1):                     # grilla de 30 cm, la misma de la planta (en x o en y) y desde el terreno en altura
         capa("00-GRILLA-VISTAS"); n0, n1, m0, m1 = round(u0/0.3), round(u1/0.3), round(z0/0.3), round(z1/0.3)
-        for i in range(n0, n1+1): s.L((0.3*i, 0.3*m0), (0.3*i, 0.3*m1))
-        for j in range(m0, m1+1): s.L((0.3*n0, 0.3*j), (0.3*n1, 0.3*j))
+        C.append(cad.grilla(s.p(0.3*n0, 0.3*m0), s.p(0.3*n1, 0.3*m1)))      # un arreglo del bloque GRILLA-30, el mismo de las plantas
     def titulo(s, u, t, sub=""):
         C.append(("text", {"at": [s.X0+s.su*u, s.Y0-0.75], "text": t, "height": 0.22, "justify": "C", "rotation": 0}))
         if sub: C.append(("text", {"at": [s.X0+s.su*u, s.Y0-1.05], "text": sub, "height": 0.10, "justify": "C", "rotation": 0}))
@@ -104,11 +105,11 @@ def arbol(d):                                          # YA NO SE USA: los árbo
     d.T(cx, 6.0, "arce negundo", 0.12, "C")
 
 # ══ VISTA SUR (frente): debajo de la planta, alineada en x ══
-S = Dib(0, -15.0); S.grilla(-11.1, 14.1, -0.9, 10.2)
+S = Dib(*ORIGEN['sur']); S.grilla(-11.1, 14.1, -0.9, 10.2)
 zt = zb(Y0-0.05)
 capa("V-TERRENO"); S.L((-11.5, 0), (15.5, 0)); S.L((-E, 0.30), (5.7, 0.30)); S.L((11.1, 0.30), (12.675, 0.30))
 capa("V-MUROS"); S.R(-E, 0, 7.275, zt); S.R(9.525, 0, 12.675, zt); S.L((7.275, DIN), (9.525, DIN))
-for a, b in rajas: S.ab(a, b, RAJ[0], RAJ[1], 1, 1, "V-CARPINTERIAS", False)
+for a, b in rajas: S.ab(a, b, RAJ[0], RAJ[1], 2, 1, "V-CARPINTERIAS", False)
 S.ab(7.275, 9.525, NPT, DIN, 4, 5, "V-CARPINTERIAS")
 capa("V-TECHO"); S.R(-0.625, zt, 13.225, zt+0.15); S.R(-0.74, zt+0.15, 13.34, zt+0.26); S.R(-0.74, zt+0.26, 13.34, CUMB)
 capa("V-DECKS"); S.R(-5.1, 0.03, -E, DECK); S.L((-5.1, DECK-0.025), (-E, DECK-0.025)); S.R(-3.15, DECK, -1.95, DECK+0.90); S.T(-2.55, DECK+0.4, "parrilla", 0.08, "C")
@@ -119,7 +120,7 @@ S.nivel(-5.4, DECK, "V-NIVELES", "deck", -1); S.nivel(-5.5, PZ, "V-NIVELES", "pe
 capa("V-TEXTO"); S.titulo(6.3, "VISTA SUR (frente)")
 
 # ══ VISTA NORTE (fondo): arriba de la planta, espejada porque se mira desde el norte (el oeste queda a la derecha) ══
-N = Dib(12.6, 12.0, -1); N.grilla(-11.1, 14.1, -0.9, 10.2)
+N = Dib(*ORIGEN['norte'], -1); N.grilla(-11.1, 14.1, -0.9, 10.2)
 zn = zb(Y1+0.05)
 capa("V-TERRENO"); N.L((-11.5, 0), (15.5, 0))
 capa("V-MUROS"); N.R(-E, 0, 7.275, zn); N.R(9.525, 0, 12.675, zn); N.L((7.275, zb(3.075)+0.15), (9.525, zb(3.075)+0.15)); N.L((7.275, DIN), (9.525, DIN))
@@ -140,8 +141,9 @@ def lado(d, oeste):
     d.incl(Y0-0.095, Y1+0.095, 0.15, 0.11); d.incl(Y0-0.12, Y1+0.10, 0.257, 0.02)
     if oeste:
         d.ab(1.8, 3.0, NPT, DIN, 2, 5, "V-CARPINTERIAS")
-        capa("V-DECKS"); d.R(-E, 0.03, 6.9, DECK); d.L((-E, DECK-0.025), (6.9, DECK-0.025)); d.R(0.15, DECK, 1.2, DECK+0.90); d.T(0.675, DECK+0.4, "parrilla", 0.08, "C"); d.R(-2.7, 0, -E, 0.17); d.R(-1.5, 0.03, -E, DECK)
-        capa("V-PERGOLA"); d.R(-E, PZ, 6.9, PZ+0.15); d.R(-E, PZ+0.15, 6.9, PZ+0.175)
+        capa("V-DECKS"); d.R(-E, 0.03, 5.775, DECK); d.L((-E, DECK-0.025), (5.775, DECK-0.025)); d.R(5.775, 0.03, 6.9, DECK);   # el deck oeste termina en la línea del muro norte; detrás asoma el deck norte
+        d.R(0.15, DECK, 1.2, DECK+0.90); d.T(0.675, DECK+0.4, "parrilla", 0.08, "C"); d.R(-2.7, 0, -E, 0.17); d.R(-1.5, 0.03, -E, DECK)
+        capa("V-PERGOLA"); d.R(-E, PZ, 5.775, PZ+0.15); d.R(-E, PZ+0.15, 5.775, PZ+0.175)
         for y in (0, 2.4, 4.8, 6.85): d.R(y-0.05, 0, y+0.05, PZ)
         d.nivel(7.3, DECK, "V-NIVELES", "deck", 1); d.nivel(7.3, PZ, "V-NIVELES", "pergola", 1)
     else:
@@ -150,8 +152,8 @@ def lado(d, oeste):
         capa("V-DECKS"); d.R(T, 0.03, 6.9, DECK); d.L((T, DECK-0.025), (6.9, DECK-0.025)); d.R(-2.7, 0, -E, 0.17); d.R(-1.5, 0.03, -E, DECK)
         d.nivel(7.3, DECK, "V-NIVELES", "deck", 1)
     d.nivel(-3.1, 0, "V-NIVELES", "", -1); d.nivel(-1.3, zb(Y0)+0.277, "V-NIVELES", "", -1); d.nivel(7.9, CUMB, "V-NIVELES", "", 1)
-ES = Dib(19.0, 0.0); ES.grilla(-3.6, 8.1, -0.9, 4.2); lado(ES, False); capa("V-TEXTO"); ES.titulo(2.85, "VISTA ESTE", "mirando desde el este: el frente (sur) queda a la izquierda")
-OE = Dib(-13.0, 0.0, -1); OE.grilla(-3.6, 8.1, -0.9, 4.2); lado(OE, True); capa("V-TEXTO"); OE.titulo(2.85, "VISTA OESTE", "mirando desde el oeste: el frente (sur) queda a la derecha")
+ES = Dib(*ORIGEN['este']); ES.grilla(-3.6, 8.1, -0.9, 4.2); lado(ES, False); capa("V-TEXTO"); ES.titulo(2.85, "VISTA ESTE", "mirando desde el este: el frente (sur) queda a la izquierda")
+OE = Dib(*ORIGEN['oeste'], -1); OE.grilla(-3.6, 8.1, -0.9, 4.2); lado(OE, True); capa("V-TEXTO"); OE.titulo(2.85, "VISTA OESTE", "mirando desde el oeste: el frente (sur) queda a la derecha")
 
 # ══ piezas comunes de los cortes ══
 def fundacion(d, u):                                   # viga de fundación 15x30 + 3 hiladas de ladrillo común
@@ -176,7 +178,7 @@ def cotas_t(d, ui=-1.3):
     capa("C-TEXTO"); d.T(0.25, zb(0.2)-0.16, "2,60 bajo tirante", 0.08, "L" if d.su > 0 else "R"); d.T(5.45, zb(5.5)-0.16, "2,93 bajo tirante", 0.08, "R" if d.su > 0 else "L")
 
 # ══ CORTE A-A: por el estar (x = 5,10), mirando al oeste (el norte queda a la derecha) ══
-A = Dib(19.0, -15.0); A.grilla(-3.6, 9.0, -0.9, 5.1)
+A = Dib(*ORIGEN['AA']); A.grilla(-3.6, 9.0, -0.9, 5.1)
 capa("C-TERRENO"); A.L((-2.6, 0), (9.4, 0))
 fundacion(A, 0); fundacion(A, 5.70); piso(A, E, 5.70-E)
 capa("C-CORTE"); A.rayar(A.R(-E, 0.51, E, RAJ[0])); muro_t(A, 0, RAJ[1]); A.rayar(A.R(5.70-E, 0.51, 5.70+E, COM)); muro_t(A, 5.70, DIN)
@@ -214,16 +216,10 @@ def rayos(d, v0, v1):                                  # v0, v1: antepecho y din
             d.R(T-0.15-p1, NPT, T-0.15-p0, NPT+0.03)
     return filas
 FV = rayos(A, COM, DIN)
-PU = Dib(33.5, -22.0); PU.grilla(-3.6, 9.0, -0.9, 5.7)   # el mismo corte, pero por una de las puertas dobles del estar (x = 1,20)
-capa("C-TERRENO"); PU.L((-2.6, 0), (9.4, 0))
-fundacion(PU, 0); fundacion(PU, 5.70); piso(PU, E, 5.70-E)
-capa("C-CORTE"); PU.rayar(PU.R(-E, 0.51, E, zb(0)+0.15)); muro_t(PU, 5.70, DIN)
-capa("C-CARPINTERIAS"); PU.R(5.67, NPT, 5.73, DIN)
-capa("C-MUEBLES"); PU.R(3.0, NPT, 5.25, NPT+0.45); PU.R(3.0, NPT+0.45, 5.25, NPT+0.75); PU.T(4.1, NPT+0.55, "sillon", 0.08, "C")
-techo_t(PU); deck_t(PU, T, 6.9); PU.nivel(2.05, NPT, "C-NIVELES", ""); PU.nivel(7.1, DECK, "C-NIVELES", "deck")
-FP = rayos(PU, NPT, DIN)
-capa("C-TEXTO"); PU.titulo(2.85, "SOL POR LAS PUERTAS DEL ESTAR", "corte por una puerta doble del norte, mirando al oeste; un rayo por mes, al mediodia del dia 21")
-TS = Dib(16.5, -4.4)
+class Nada:                                            # para sacar los números sin dibujar
+    def __getattr__(s, n): return lambda *a, **k: None
+FP = rayos(Nada(), NPT, DIN)                           # rayos por las puertas del estar (x = 1,20): solo para la tabla. El corte dibujado se borró el 2026-12-13 (pedido del usuario: repetía al A-A)
+TS = Dib(*ORIGEN['sol'])
 capa("C-TEXTO"); TS.T(0, 1.9, "ESTUDIO DE SOL - cara norte al mediodia, mes por mes", 0.20)
 TS.T(0, 1.55, f"Arana, 35 grados sur. Supone el fondo mirando al norte exacto. Alero del fondo: {DA:.2f} m desde el muro.".replace(".", ",", 1), 0.09)
 COLS = (0, 1.7, 3.1, 8.3)
@@ -236,7 +232,7 @@ for k, (fp, fv) in enumerate(zip(FP, FV)):
     z = 0.95-0.22*k; TS.T(COLS[0], z, fp[0], 0.10); TS.T(COLS[1], z, f"{fp[1]:.0f} grados", 0.10); TS.T(COLS[2], z, celda(fp), 0.10); TS.T(COLS[3], z, celda(fv), 0.10)
 
 # ══ CORTE B-B: por el baño y el dormitorio (x = 11,00), mirando al este (el sur queda a la derecha) ══
-B = Dib(27.0, -22.0, -1); B.grilla(-3.6, 8.1, -0.9, 4.2)      # corte por el baño y el dormitorio (antes pasaba por la entrada y el patio y no cortaba ninguna pared: pedido del 2026-12-07)
+B = Dib(*ORIGEN['BB'], -1); B.grilla(-3.6, 8.1, -0.9, 4.2)      # corte por el baño y el dormitorio (antes pasaba por la entrada y el patio y no cortaba ninguna pared: pedido del 2026-12-07)
 capa("C-TERRENO"); B.L((-3.6, 0), (8.6, 0))
 for u in (0, 2.4, 5.7): fundacion(B, u); muro_t(B, u, 0.51)
 piso(B, E, 2.4-E); piso(B, 2.4+E, 5.7-E)
@@ -251,7 +247,7 @@ capa("C-TEXTO"); B.T(1.2, 2.68, "BANO", 0.10, "C"); B.T(4.4, 2.68, "DORMITORIO",
 B.titulo(2.85, "CORTE B-B", "por el bano y el dormitorio, mirando al este")
 
 # ══ CORTE C-C: longitudinal por el estar, el patio y el dormitorio (y = 4,35), mirando al norte; alineado en x con la planta ══
-K = Dib(0, -22.0); K.grilla(-6.6, 14.1, -0.9, 4.2)
+K = Dib(*ORIGEN['CC']); K.grilla(-6.6, 14.1, -0.9, 4.2)
 zc = zb(YC); top = zc+0.15
 capa("C-TERRENO"); K.L((-7.0, 0), (15.0, 0))
 for x in (0, 7.2, 9.6, 12.6): fundacion(K, x)
@@ -314,6 +310,7 @@ for n in CAPAS:
     try: viejos += [e['handle'] for e in json.loads(una("query_entities", {"layer": n, "limit": 2000})[0]['text'])['entities']]
     except Exception: pass
 for i in range(0, len(viejos), 400): lote([("erase", {"handles": viejos[i:i+400]})])
+cad.asegurar_grilla()
 res = lote(C)
 hs = [res[i]['handle'] for i in RAYAR if isinstance(res[i], dict) and 'handle' in res[i]]
 hh = []
@@ -328,7 +325,6 @@ una("save", {})
 print('entidades', len(C), 'rayados', len(hh), 'de', len(RAYAR))
 for fp, fv in zip(FP, FV): print(fp[0], round(fp[1]), '| puertas:', celda(fp), '| ventana:', celda(fv))
 if len(sys.argv) > 1:
-    for n, (x0, y0, x1, y1) in {"sur": (-12, -16.5, 16.5, -4.3), "norte": (-4.5, 10.5, 24.5, 22.7), "este": (14.5, -1.5, 28.5, 4.6), "oeste": (-23, -1.5, -8.5, 4.6),
-                                 "A": (16, -16.5, 30, -1.8), "B": (16, -23.5, 28.5, -17.4), "C": (-7.5, -23.5, 15.8, -17.2), "P": (30, -23.5, 43.5, -15.5), "todo": (-24, -24, 45, 23)}.items():
+    for n, (x0, y0, x1, y1) in VENTANA.items():
         for k in una("render", {"window": [[x0, y0], [x1, y1]], "width": 2400}):
             if k.get('type') == 'image': open(os.path.join(sys.argv[1], f"_v_{n}.png"), 'wb').write(base64.b64decode(k['data']))

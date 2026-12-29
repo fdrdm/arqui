@@ -30,7 +30,7 @@ def viga(col, pref, v, z0, z1):
     return caja(col, n, a-E, c-E, z0, b+E, c+E, z1) if k == "y" else caja(col, n, c-E, a-E, z0, c+E, b+E, z1)
 for n, (x, y) in enumerate(sorted(PIL, key=lambda p: (-p[1], p[0])), 1):
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.125, depth=PROF, location=(x, y, -PROF/2)); o = poner(bpy.context.object, "1 Pilotines", f"P{n}"); o["medidas_cm"] = f"diametro 25 x {PROF*100:.0f}"
-for v in VF+[VC, VOL]+VCORTAS: viga("2 Vigas de fundacion", "VF", v, *Z_VF)
+for v in VF+[VC]+VCORTAS: viga("2 Vigas de fundacion", "VF", v, *Z_VF)
 for k, c, a, b in TORSION:                           # tramos de 25 x 30 que sostienen un tabique en voladizo (se superponen a la viga de 15)
     w = ANCHO_TORSION/2; n = f"VF-torsion-{lado((k, c, a, b))}-{a:.2f}a{b:.2f} ({ANCHO_TORSION*100:.0f}x30)"
     caja("2 Vigas de fundacion", n, a-E, c-w, Z_VF[0], b+E, c+w, Z_VF[1]) if k == "y" else caja("2 Vigas de fundacion", n, c-w, a-E, Z_VF[0], c+w, b+E, Z_VF[1])

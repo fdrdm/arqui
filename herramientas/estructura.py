@@ -1,12 +1,16 @@
 """Planos de estructura de casa_campito.dwg (ventana abierta de CADCraft): pilotines, vigas de fundación, columnas, encadenado superior,
 techo de madera, secciones tipo, el detalle del pilotín al techo, el cómputo y las notas de obra. La geometría y las armaduras están en geometria.py.
-Borra y vuelve a dibujar las capas S-*. Las secciones y armaduras son las que verifica analisis_estructural.py (informe en estructura/).
+Borra y vuelve a dibujar las capas S-*. Lo que se repite en varias láminas (vigas de fundación, tabiques, pilotines, columnas,
+encadenado, cotas generales) es un BLOQUE (EST-*); la grilla es un arreglo del bloque GRILLA-30, el mismo de vistas y cortes, definido una sola vez e insertado en cada planta: lo de adentro está en la capa 0, así que cada
+instancia toma el color de la capa donde se inserta (pedido del usuario del 2026-12-13: siempre el mismo dibujo, y se ve enseguida si algo no coincide). Las secciones y armaduras son las que verifica analisis_estructural.py (informe en estructura/).
 Falta el estudio de suelos del lote y la revisión y firma de un profesional matriculado.
     python3 herramientas/estructura.py [carpeta_para_imagenes_de_control]"""
 import sys, json, base64, os, math
 sys.path.insert(0, os.path.dirname(__file__)); from cad import llamar
+import cad
 from geometria import *
-CAPAS = {"00-GRILLA-ESTRUCTURA": "9", "S-MUROS": "8", "S-REFERENCIA": "8", "S-EJES": "8", "S-VIGAS-FUND": "30", "S-PILOTINES": "1", "S-COLUMNAS": "150", "S-ENCADENADO": "3",
+from hojas import ORIGEN, VENTANA                     # dónde va cada dibujo: un recuadro por lámina
+CAPAS = {"00-GRILLA-ESTRUCTURA": "9", "S-REFERENCIA": "8", "S-VIGAS-FUND": "30", "S-PILOTINES": "1", "S-COLUMNAS": "150", "S-ENCADENADO": "3",
          "S-DINTELES": "6", "S-IPN": "4", "S-ACERO": "1", "S-MADERA": "32", "S-COTAS": "2", "S-TEXTO": "7"}
 def una(herr, args):
     r = llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": herr, "arguments": args}}])[1]
@@ -24,7 +28,9 @@ def lote(cmds):
     return out
 C = []; SOLIDO = []                                   # SOLIDO: (índice en C, capa) de lo que se rellena
 def sol(i, c_): SOLIDO.append((i, c_)); return i
-def capa(n): C.append(("layer.current", {"name": n}))
+EN_BLOQUE = False                                     # dibujando la definición de un bloque: todo va a la capa 0
+def capa(n):
+    if not EN_BLOQUE: C.append(("layer.current", {"name": n}))
 class Dib:
     def __init__(s, X0, Y0): s.X0, s.Y0 = X0, Y0
     def p(s, x, y): return [s.X0+x, s.Y0+y]
@@ -32,10 +38,8 @@ class Dib:
     def R(s, a, b, c, d): C.append(("rectang", {"p1": s.p(a, b), "p2": s.p(c, d)})); return len(C)-1
     def T(s, x, y, t, h=0.10, j="L", rot=0): C.append(("text", {"at": s.p(x, y), "text": t, "height": h, "justify": j, "rotation": rot}))
     def circ(s, x, y, r): C.append(("circle", {"center": s.p(x, y), "radius": r})); return len(C)-1
-    def grilla(s, x0, x1, y0, y1):
-        capa("00-GRILLA-ESTRUCTURA"); n0, n1, m0, m1 = round(x0/0.3), round(x1/0.3), round(y0/0.3), round(y1/0.3)
-        for i in range(n0, n1+1): s.L((0.3*i, 0.3*m0), (0.3*i, 0.3*m1))
-        for j in range(m0, m1+1): s.L((0.3*n0, 0.3*j), (0.3*n1, 0.3*j))
+    def grilla(s, x0, x1, y0, y1):                      # un arreglo del bloque GRILLA-30, el mismo de vistas y cortes
+        capa("00-GRILLA-ESTRUCTURA"); C.append(cad.grilla(s.p(x0, y0), s.p(x1, y1)))
     def cota_x(s, xs, y, h=0.09):                       # cadena de cotas horizontal por los puntos xs, a la altura y
         capa("S-COTAS"); s.L((xs[0], y), (xs[-1], y))
         for x in xs: s.L((x-0.06, y-0.06), (x+0.06, y+0.06)); s.L((x, y-0.10), (x, y+0.10))
@@ -58,58 +62,69 @@ def notas(d, x, y, lineas, h=0.09, paso=0.16):        # renglones de texto; el p
     for i, t in enumerate(lineas): d.T(x, y-paso*i, t, h*1.15 if i == 0 else h)
 A_ = ARM; pb, vb, cb, eb, e3 = (A_[k] for k in ("pilotin", "viga_fund", "columna", "encadenado", "encadenado_30"))
 
+# ══ bloques: se dibujan una vez, lejos del dibujo (ORIGEN_B), y se convierten en bloque ══
+BLOQUES = []; ORIGEN_B = (1000.0, 1000.0)
+def bloque(nombre, dibujar):
+    global C, SOLIDO, EN_BLOQUE
+    C0, S0 = C, SOLIDO; C, SOLIDO, EN_BLOQUE = [], [], True
+    dibujar(Dib(*ORIGEN_B)); BLOQUES.append((nombre, C, [i for i, _ in SOLIDO]))
+    C, SOLIDO, EN_BLOQUE = C0, S0, False
+def poner(d, nombre, capa_):                          # una instancia del bloque en la planta d, en la capa que le da el color
+    capa(capa_); C.append(("insert", {"name": nombre, "at": d.p(0, 0)}))
+
 # ══ plantas, una por etapa de obra ══
 ORD = sorted(PIL, key=lambda p: (-p[1], p[0])); CORD = sorted(COL, key=lambda p: (-p[1], p[0]))
-def base(y0, vigas=True):
-    d = Dib(0, y0); d.grilla(-1.8, 14.4, -2.1, 7.5); capa("S-REFERENCIA")
-    if vigas:
-        for v in VF: banda(d, v)
-    for t in TAB: d.R(*t)
-    return d
 def cotas_gen(d):
     d.cota_x([0, 7.2, 9.6, 12.6], -1.35); d.cota_x([0, 12.6], -1.8); d.cota_y([0, 5.7], -1.4)
+bloque("EST-VIGAS-FUND", lambda d: [banda(d, v) for v in VF+[VC]+VCORTAS])
+bloque("EST-TABIQUES", lambda d: [d.R(*t) for t in TAB])
+bloque("EST-PILOTINES", lambda d: [sol(d.circ(x, y, 0.125), "0") for x, y in PIL])
+bloque("EST-COLUMNAS", lambda d: [sol(d.R(x-E, y-E, x+E, y+E), "0") for x, y in COL])
+bloque("EST-ENCADENADO", lambda d: [banda(d, v) for v in ENC])
+bloque("EST-COTAS", cotas_gen)
+def base(clave, vigas="S-REFERENCIA", tabiques=True):
+    d = Dib(*ORIGEN[clave]); d.grilla(-1.8, 14.4, -2.1, 7.5)
+    if vigas: poner(d, "EST-VIGAS-FUND", vigas)
+    if tabiques: poner(d, "EST-TABIQUES", "S-REFERENCIA")      # en E1 no: los tabiques del 8 van sobre el contrapiso y en gris se confunden con vigas (pedido del usuario, 2026-12-13)
+    return d
 XN = 9.0                                              # las notas de cada planta van arriba a la derecha, al lado de la tabla de materiales
 # E1 pilotines
-F = base(-39.0); banda(F, VC); capa("S-PILOTINES")
-for n, (x, y) in enumerate(ORD, 1): sol(F.circ(x, y, 0.125), "S-PILOTINES"); F.T(x+0.16, y+0.16, f"P{n}", 0.11)
-F.cota_x(list(XF), -0.9); cotas_gen(F); F.cota_y([0, 1.8, 3.75, 5.7], -0.9); F.cota_y([0, 1.8, 3.75, 5.7], 8.4); F.cota_y([0, 1.8, 3.75, 5.7], 13.5); F.cota_y([0, 2.85, 5.7], 4.2, 0.07); F.cota_y([0, 2.4, 5.7], 11.7, 0.07)
+F = base("e1", tabiques=False); poner(F, "EST-PILOTINES", "S-PILOTINES")
+for n, (x, y) in enumerate(ORD, 1): F.T(x+0.16, y+0.16, f"P{n}", 0.11)
+F.cota_x(list(XF), -0.9); poner(F, "EST-COTAS", "S-COTAS"); F.cota_y([0, 1.8, 3.75, 5.7], -0.9); F.cota_y([0, 1.8, 3.75, 5.7], 8.4); F.cota_y([0, 1.8, 3.75, 5.7], 13.5); F.cota_y([0, 2.85, 5.7], 4.2, 0.07); F.cota_y([0, 2.4, 5.7], 11.7, 0.07)
 F.titulo(6.3, -2.6, "E1 - PILOTINES", f"{len(PIL)} pilotines de 25 cm, en filas alineadas, nunca a menos de 1,50 m uno de otro. De -{coma(PROF)} a 0,00: {coma(PROF-FIRME)} m dentro del suelo firme. En gris, las vigas de fundacion.")
 notas(F, XN, 7.52, ["PARA EL QUE PERFORA", "Primero 3 pozos de prueba hasta -4,00 (2 esquinas y el centro).", f"Pozo de 25 cm hasta -{coma(PROF)}: {coma(PROF-FIRME)} m dentro del suelo firme (tosca).",
                      f"Si el firme aparece mas abajo de -{coma(FIRME)}, el pozo se alarga lo mismo.", "Si a -2,50 no aparecio el firme, o hay agua: PARAR y avisar.",
                      f"De 0,00 a -{coma(FIRME)}: doble manga de polietileno contra la tierra.", f"{pb['barras'][0]} hierros de {pb['barras'][1]} en todo el largo, estribos de {pb['estribo'][0]} cada {pb['estribo'][1]}; sobresalen {round(pb['espera']*100)} cm."])
 # E2 vigas de fundación
-V = base(-52.0, False); capa("S-VIGAS-FUND"); TT = round(ANCHO_TORSION*100)
-for v in VF+[VC, VOL]+VCORTAS: banda(V, v)
+V = base("e2", "S-VIGAS-FUND"); TT = round(ANCHO_TORSION*100)
 capa("S-ACERO")
 for v in TORSION: banda(V, v, ANCHO_TORSION/2)        # tramos que sostienen un tabique en voladizo: 25 x 30 y estribos más juntos
-capa("S-REFERENCIA")
-for x, y in PIL: V.circ(x, y, 0.125)
-V.cota_x([0, 3.6, 7.2, 9.6, 12.6], -0.9); cotas_gen(V); V.cota_y([0, 5.7], -0.9); V.cota_y([0, 1.8, 3.0, 5.7], 8.4); V.cota_y([0, 2.4, 5.7], 13.5)
+poner(V, "EST-PILOTINES", "S-REFERENCIA")
+V.cota_x([0, 3.6, 7.2, 9.6, 12.6], -0.9); poner(V, "EST-COTAS", "S-COTAS"); V.cota_y([0, 5.7], -0.9); V.cota_y([0, 1.8, 3.0, 5.7], 8.4); V.cota_y([0, 2.4, 5.7], 13.5)
 capa("S-TEXTO"); V.T(3.95, 2.85, "viga central", 0.10, "C", 90); V.T(1.8, 2.85, "relleno + contrapiso", 0.10, "C"); V.T(5.4, 2.85, "relleno + contrapiso", 0.10, "C")
 V.T(9.0, 4.35, "patio (deck)", 0.10, "C", 90); V.T(9.0, 0.9, "entrada (deck)", 0.10, "C", 90)
-V.T(6.1, 2.02, "voladizo 0,90: pared de la heladera", 0.07, "R"); V.T(6.1, 0.62, "viga corta 0,90: tabique del despensero", 0.07, "R"); V.T(11.2, 1.2, "vigas cortas bajo tabiques y puertas", 0.07, "C"); V.T(11.2, 1.05, "(sin pilotin: salen de la viga vecina)", 0.07, "C")
-V.T(7.48, 0.9, f"{TT} x 30, estribos cada {vb['estribo_torsion'][1]}", 0.07, "C", 90); V.T(11.85, 2.62, f"{TT} x 30, estribos cada {vb['estribo_torsion'][1]}", 0.07, "C"); V.T(10.05, 2.45, "pasillo:", 0.06, "C"); V.T(10.05, 2.32, "sin viga", 0.06, "C")
-V.titulo(6.3, -2.6, "E2 - VIGAS DE FUNDACION", f"Seccion 15 x 30, de 0,00 a +0,30, sobre 5 cm de telgopor, bajo todas las paredes y puertas, mas la viga central. En gris, los pilotines; en rojo, tramos de {TT} x 30 con estribos cada {vb['estribo_torsion'][1]}.")
-notas(V, XN, 7.52, ["PARA EL ARMADO", f"Seccion 15 x 30. Abajo {fe(vb['abajo'])}, arriba {fe(vb['arriba'])}.", f"Estribos de {vb['estribo'][0]} cada {vb['estribo'][1]} cm, cerrados con gancho.", f"Tramos en rojo: {TT} x 30, {fe(vb['piel_torsion'])} mas a media altura, estribos cada {vb['estribo_torsion'][1]}.",
-                     "Debajo de las vigas, 5 cm de telgopor (no sobre los pilotines).", "Vigas cortas: hierros de arriba doblados 25 cm en la viga vecina.",
+V.T(11.2, 1.2, "tabiques interiores del 8: sobre el contrapiso,", 0.07, "C"); V.T(11.2, 1.05, "sin viga (contrapiso armado, ver notas)", 0.07, "C"); V.T(6.1, 2.02, "tabique de la heladera: sobre el contrapiso", 0.07, "R")
+V.T(8.4, 0.12, "la viga sigue bajo la entrada", 0.06, "C"); V.T(8.4, 5.82, "la viga sigue bajo el patio", 0.06, "C"); V.T(10.05, 2.53, "pasillo", 0.06, "C")
+V.titulo(6.3, -2.6, "E2 - VIGAS DE FUNDACION", "Seccion 15 x 30, de 0,00 a +0,30, sobre 5 cm de telgopor, bajo todos los muros, mas la viga central. Frente y fondo de corrido. En gris, los pilotines.")
+notas(V, XN, 7.52, ["PARA EL ARMADO", f"Seccion 15 x 30. Abajo {fe(vb['abajo'])}, arriba {fe(vb['arriba'])}.", f"Estribos de {vb['estribo'][0]} cada {vb['estribo'][1]} cm, cerrados con gancho.", "Tabiques interiores: sobre el contrapiso armado.",
+                     "Debajo de las vigas, 5 cm de telgopor (no sobre los pilotines).", "Vigas que llegan a otra: hierros doblados 25 cm adentro.",
                      f"Dejar los arranques de las columnas: {fe(cb['barras'])} con pata de 25 cm.", "Empalmes: 55 cm el hierro de 8 y 70 cm el de 10."])
 # E3 columnas
-K = base(-65.0); capa("S-COLUMNAS")
-for n, (x, y) in enumerate(CORD, 1): sol(K.R(x-E, y-E, x+E, y+E), "S-COLUMNAS"); K.T(x+0.14, y+0.14, f"C{n}", 0.11)
-K.cota_x([0, 3.525, 7.2, 9.6, 12.6], -0.9); cotas_gen(K); K.cota_y([0, 1.8, 5.7], -0.9); K.cota_y([0, 1.8, 3.0, 5.7], 8.4); K.cota_y([0, 2.4, 5.7], 13.5)
+K = base("e3"); poner(K, "EST-COLUMNAS", "S-COLUMNAS")
+for n, (x, y) in enumerate(CORD, 1): K.T(x+0.14, y+0.14, f"C{n}", 0.11)
+K.cota_x([0, 3.525, 7.2, 9.6, 12.6], -0.9); poner(K, "EST-COTAS", "S-COTAS"); K.cota_y([0, 1.8, 5.7], -0.9); K.cota_y([0, 1.8, 3.0, 5.7], 8.4); K.cota_y([0, 2.4, 5.7], 13.5)
 K.cota_x([0, 3.675, 7.2], 6.08, 0.07)
 capa("S-TEXTO"); K.T(3.6, 3.9, "columnas en esquinas, encuentros de muros y medio del frente y del fondo", 0.10, "C"); K.T(3.6, 3.7, "el encadenado reparte el techo; entre columnas colabora el muro", 0.10, "C")
 K.titulo(6.3, -2.6, "E3 - COLUMNAS", f"{len(COL)} columnas de 15 x 15, de +0,30 (arriba de la viga de fundacion) a +2,55 (fondo del encadenado): 2,25 m. Las dos del IPN siguen hasta +2,98.")
 notas(K, XN, 7.52, ["PARA LEVANTAR", "Primero el muro, dejando el hueco de la columna; despues se llena.", f"{fe(cb['barras'])} y estribos de {cb['estribo'][0]} cada {cb['estribo'][1]} cm.", "Cada 3 hiladas, 2 hierros de 4,2 de 1 m: cruzan la columna",
                      "y entran 50 cm en la junta del muro de cada lado.", "Arriba, los 4 hierros doblan 20 cm dentro del encadenado."])
 # E4 encadenado superior: sigue los muros (ENC), no las vigas de fundación
-G = base(-78.0, False); capa("S-ENCADENADO")
-for v in ENC: banda(G, v)
+G = base("e4", None); poner(G, "EST-ENCADENADO", "S-ENCADENADO")
 capa("S-ACERO")
 for v in ENC_ALTO: banda(G, v, 0.11)                  # tramo de otra altura
 for x, y, l, db in REF_ENC: G.L((x-l/2, y-0.13), (x+l/2, y-0.13)); G.T(x, y-0.30, f"refuerzo arriba: 1 de {db} de {coma(l)} m sobre la columna", 0.07, "C")
-capa("S-REFERENCIA")
-for x, y in COL: G.R(x-E, y-E, x+E, y+E)
+poner(G, "EST-COLUMNAS", "S-REFERENCIA")
 capa("S-DINTELES")
 PASOS = [("x", 7.2, 1.875, 2.925), ("x", 9.6, 1.875, 2.925)]      # pasos abiertos del pasillo: no llevan carpintería, no se marcan como abertura
 for k, c, a, b in VANOS:
@@ -117,7 +132,7 @@ for k, c, a, b in VANOS:
     if k == "y": G.R(a, c-0.03, b, c+0.03)
     else: G.R(c-0.03, a, c+0.03, b)
 capa("S-IPN"); G.R(-E, 1.8-0.049, 7.275, 1.8+0.049); G.T(3.6, 1.95, "IPN 220 de 7,35 m: apoya en las dos columnas que siguen hasta +2,98", 0.09, "C")
-G.cota_x([0, 7.2, 9.6, 10.5, 12.6], -0.9); cotas_gen(G); G.cota_y([0, 1.8, 3.0, 5.7], -0.9); G.cota_y([0, 2.4, 5.7], 13.5)
+G.cota_x([0, 7.2, 9.6, 10.5, 12.6], -0.9); poner(G, "EST-COTAS", "S-COTAS"); G.cota_y([0, 1.8, 3.0, 5.7], -0.9); G.cota_y([0, 2.4, 5.7], 13.5)
 capa("S-TEXTO"); G.T(3.6, 3.9, "encadenado 15 x 20 horizontal, de +2,55 a +2,75, sobre todos los muros", 0.10, "C"); G.T(3.6, 3.7, "hace de dintel: todas las puertas y ventanas (en magenta) llegan hasta el", 0.10, "C")
 G.T(3.6, 3.5, "arriba, ladrillos hasta el techo: 35 cm al frente, 68 cm al fondo", 0.10, "C")
 for (k, c, a, b), alto in ENC_ALTO.items(): G.T((a+b)/2, c+0.20, f"15 x {round(alto*100)} (de +2,55 a +{coma(Z_ENC[0]+alto)}): {fe(e3['abajo'])} abajo y {fe(e3['arriba'])} arriba, estribos cada {e3['estribo'][1]}", 0.09, "C")
@@ -131,8 +146,7 @@ def apoyos(x):                                        # líneas donde apoya el t
     ys = {c for k, c, a, b in ENC+VIGAS_MADERA if k == "y" and a-E <= x <= b+E}
     if IPN[1] <= x <= IPN[2]: ys.add(IPN[0])
     return sorted(ys)
-TE = Dib(0, -91.0); TE.grilla(-1.8, 14.4, -2.1, 7.5); capa("S-REFERENCIA")
-for v in ENC: banda(TE, v)
+TE = Dib(*ORIGEN["e7"]); TE.grilla(-1.8, 14.4, -2.1, 7.5); poner(TE, "EST-ENCADENADO", "S-REFERENCIA")
 capa("S-IPN"); TE.R(IPN[1], IPN[0]-0.049, IPN[2], IPN[0]+0.049)
 capa("S-MADERA")
 for x in list(TIR_X)+list(TIR_BORDE): TE.R(x-0.025, TIR_Y[0], x+0.025, TIR_Y[1])
@@ -159,8 +173,8 @@ notas(TE, XN, 8.42, ["PARA EL TECHO", "Punto rojo: el tirante se ata al hierro d
 TE.titulo(6.3, -2.6, "E7 - TECHO: TIRANTES Y APOYOS", "Tirantes de 2x6 cada 60 cm sobre el muro del frente, el IPN, los muros interiores y el muro del fondo; en la entrada y el patio, sobre las vigas de madera.")
 
 # ══ secciones tipo, en tamaño real (se muestran 1:10 en la lámina) ══
-def seccion(x0, ancho, alto, abajo, arriba, titulo, notas, y0=-39.0):
-    d = Dib(x0, y0); capa("S-VIGAS-FUND"); d.R(0, 0, ancho, alto)
+def seccion(x0, ancho, alto, abajo, arriba, titulo, notas, y0=-39.0):     # x0, y0: posición de cuando el grupo empezaba en (20; -39)
+    d = Dib(ORIGEN["sec"][0]+x0-20.0, ORIGEN["sec"][1]+y0+39.0); capa("S-VIGAS-FUND"); d.R(0, 0, ancho, alto)
     capa("S-ACERO"); r = 0.028; d.R(r, r, ancho-r, alto-r)
     for i, diam in enumerate(abajo):
         x = r+0.012+(ancho-2*r-0.024)*i/max(1, len(abajo)-1); sol(d.circ(x, r+0.012, diam/2000), "S-ACERO")
@@ -172,7 +186,7 @@ def seccion(x0, ancho, alto, abajo, arriba, titulo, notas, y0=-39.0):
     return d
 hierros = lambda a: (a[1],)*a[0]
 s1 = seccion(20.0, 0.15, 0.30, hierros(vb["abajo"]), hierros(vb["arriba"]), "VIGA DE FUNDACION", ["15 cm de ancho x 30 de alto", f"abajo: {vb['abajo'][0]} hierros de {vb['abajo'][1]}", f"arriba: {vb['arriba'][0]} hierros de {vb['arriba'][1]}",
-     f"estribos de {vb['estribo'][0]} cada {vb['estribo'][1]} cm", f"(tramos en rojo de E2: {round(ANCHO_TORSION*100)} x 30, estribos cada {vb['estribo_torsion'][1]})", "entre pilotines: 5 cm de telgopor debajo", "de 0,00 a +0,30"])
+     f"estribos de {vb['estribo'][0]} cada {vb['estribo'][1]} cm", "entre pilotines: 5 cm de telgopor debajo", "de 0,00 a +0,30"])
 capa("S-PILOTINES"); s1.L((-0.05, 0), (-0.05, -0.55)); s1.L((0.20, 0), (0.20, -0.55)); s1.L((-0.05, -0.55), (0.02, -0.52), (0.08, -0.58), (0.20, -0.55))
 capa("S-ACERO"); s1.L((-0.01, 0.22), (-0.01, -0.50)); s1.L((0.16, 0.22), (0.16, -0.50))
 capa("S-TEXTO"); s1.T(0.25, -0.20, "pilotin de 25 cm de diametro", 0.022); s1.T(0.25, -0.245, f"{pb['barras'][0]} hierros de {pb['barras'][1]} + estribos de {pb['estribo'][0]} cada {pb['estribo'][1]} cm", 0.022); s1.T(0.25, -0.29, f"de -{coma(PROF)} a 0,00", 0.022)
@@ -183,7 +197,7 @@ seccion(21.8, 0.15, 0.30, hierros(e3["abajo"]), hierros(e3["arriba"]), "ENCADENA
      f"estribos de {e3['estribo'][0]} cada {e3['estribo'][1]} cm", "de +2,55 a +2,85"])
 
 # ══ detalle: del pilotín al techo (se muestra 1:30) ══
-D = Dib(38.0, -44.0); h = 0.06
+D = Dib(*ORIGEN["det"]); h = 0.06
 capa("S-REFERENCIA"); D.L((-1.6, 0), (1.9, 0)); D.R(-1.0, 0.30, -E, 0.51); D.R(E, 0.30, 1.0, 0.51)
 for z in (0.37, 0.44): D.L((-1.0, z), (-E, z)); D.L((E, z), (1.0, z))
 D.L((-1.0, NPT), (-E, NPT)); D.R(-1.0, Z_ENC[1], 1.0, Z_TIR); D.R(-1.0, Z_TIR, 1.0, Z_TIR+0.15)
@@ -216,7 +230,7 @@ D.T(0.2, -PROF-0.35, "DETALLE: DEL PILOTIN AL TECHO", 0.11, "C"); D.T(0.2, -PROF
 
 # ══ cómputo ══
 largo = sum(b-a for _, _, a, b in ENC); l30 = sum(b-a for _, _, a, b in ENC_ALTO); lff = sum(b-a for k, c, a, b in ENC if k == "y" and c in (0, 5.7))-l30     # encadenado: total, tramo de 15 x 30, frente y fondo de 15 x 20
-lcort = sum(b-a for _, _, a, b in VCORTAS)+VOL[3]-VOL[2]; lfund = sum(b-a for _, _, a, b in VF)+VC[3]-VC[2]+lcort; ltor = sum(b-a for _, _, a, b in TORSION)
+lcort = sum(b-a for _, _, a, b in VCORTAS); lfund = sum(b-a for _, _, a, b in VF)+VC[3]-VC[2]+lcort; ltor = sum(b-a for _, _, a, b in TORSION)
 alt_col = Z_ENC[0]-Z_VF[1]; hc = len(COL)*alt_col+len(COL_IPN)*(Z_IPN[0]-Z_ENC[0])                          # de la viga de fundación al fondo del encadenado
 barras = lambda m: math.ceil(m*1.10/12)                # barras de 12 m con 10 % de empalmes y recortes
 def acero(*partes):                                    # (diámetro, metros), ... -> {diámetro: barras}
@@ -229,7 +243,7 @@ def lados(v):                                          # arranques de encadenado
         t, cc = (x, y) if k == "y" else (y, x)
         if abs(cc-c) < 0.01 and a-0.2 <= t <= b+0.2: n += 1 if min(abs(t-a), abs(t-b)) < 0.2 else 2
     return n
-npil = len(PIL); nvf = len(VF)+2+len(VCORTAS); extra_enc = sum(lados(v) for v in ENC)*0.5*(1/(eb["estribo_apoyo"][1]/100)-1/(eb["estribo"][1]/100))
+npil = len(PIL); nvf = len(VF)+1+len(VCORTAS); extra_enc = sum(lados(v) for v in ENC)*0.5*(1/(eb["estribo_apoyo"][1]/100)-1/(eb["estribo"][1]/100))
 MAT = {"Pilotines": (npil*0.0491*PROF, acero((pb["barras"][1], npil*pb["barras"][0]*(PROF+pb["espera"])), (pb["estribo"][0], npil*PROF/(pb["estribo"][1]/100)*0.60))),
        "Vigas de fundacion": (lfund*0.045+ltor*0.30*(ANCHO_TORSION-0.15), acero((vb["abajo"][1], vb["abajo"][0]*(lfund+nvf*0.6)), (vb["arriba"][1], vb["arriba"][0]*(lfund+nvf*0.6)),
                                                  (vb["piel_torsion"][1], vb["piel_torsion"][0]*(ltor+len(TORSION)*0.8)),
@@ -242,7 +256,7 @@ DESC = {"Pilotines": f"{npil} de {coma(PROF)} m, con manga hasta -{coma(FIRME)}"
 dn = lambda d: coma(d, 1) if d != int(d) else str(int(d))
 filas = [(n, DESC[n], f"{m3:.2f} m3", " + ".join(f"{q} barras de {dn(d)}" if i == 0 else f"{q} de {dn(d)}" for i, (d, q) in enumerate(ac.items()))) for n, (m3, ac) in MAT.items()]
 BOLSAS = 14                                            # bolsas de cemento de 25 kg por m3: 350 kg
-Q = Dib(20.0, -43.5); capa("S-TEXTO"); Q.T(0, 1.6, "COMPUTO (barras de 12 m, 10 % de empalmes y recortes)", 0.16)
+Q = Dib(*ORIGEN["comp"]); capa("S-TEXTO"); Q.T(0, 1.6, "COMPUTO (barras de 12 m, 10 % de empalmes y recortes)", 0.16)
 for i, f in enumerate(filas):
     for x, t in zip((0, 3.2, 7.4, 9.4), f): Q.T(x, 1.2-0.24*i, t.replace(".", ","), 0.10)
 m3t = sum(m3 for m3, _ in MAT.values())
@@ -285,8 +299,8 @@ NOTAS = [("ANTES DE EMPEZAR", ["Secciones y armaduras salen del calculo de estru
                              f"De 0,00 a -{coma(FIRME)}, doble manga de polietileno contra la tierra: la arcilla no tiene que agarrar el pilotin.",
                              f"{pb['barras'][0]} hierros de {pb['barras'][1]} en todo el largo y estribos de {pb['estribo'][0]} cada {pb['estribo'][1]} cm, con 6 cm de recubrimiento. Sobresalen {round(pb['espera']*100)} cm: entran 25 en la viga y doblan 15.",
                              "Hormigonar el mismo dia que se perfora, con el pozo seco y el fondo limpio, de una sola vez. Anotar cuanto hormigon entra en cada uno."]),
-         ("VIGAS DE FUNDACION (E2)", [f"15 x 30. Abajo {fe(vb['abajo'])}, arriba {fe(vb['arriba'])}. Estribos de {vb['estribo'][0]} cada {vb['estribo'][1]} cm, cerrados con gancho.", f"Los dos tramos marcados en rojo en E2 sostienen un tabique en voladizo y trabajan a torsion: van de {round(ANCHO_TORSION*100)} x 30 (centrados en el eje), con {fe(vb['piel_torsion'])} mas a media altura y estribos cerrados cada {vb['estribo_torsion'][1]} cm.",
-                                      "Debajo de todas las vigas, 5 cm de telgopor: la arcilla se hincha y no tiene que empujar la viga.", "Vigas cortas sin pilotin en la punta: los hierros de arriba doblan 25 cm dentro de la viga vecina.",
+         ("VIGAS DE FUNDACION (E2)", [f"15 x 30. Abajo {fe(vb['abajo'])}, arriba {fe(vb['arriba'])}. Estribos de {vb['estribo'][0]} cada {vb['estribo'][1]} cm, cerrados con gancho.", "Las vigas del frente y del fondo van de corrido, tambien bajo la entrada y el patio.",
+                                      "Debajo de todas las vigas, 5 cm de telgopor: la arcilla se hincha y no tiene que empujar la viga.", "Tabiques interiores de ladrillo del 8 (heladera, fondo del pasillo, ducha): sobre el contrapiso, sin viga. Bajo cada uno, franja de 60 cm de contrapiso de 10 cm con malla de 6 cada 15. Junta (buna o sellador) donde tocan un muro; el del pasillo no toca el encadenado: 2 cm de telgopor arriba.",
                                       "Empalmes: 55 cm el hierro de 8 y 70 cm el de 10. Abajo se empalma sobre un pilotin; arriba, al medio del tramo.", f"Antes de hormigonar, dejar los arranques de las {len(COL)} columnas: {fe(cb['barras'])} con pata de 25 cm."]),
          ("COLUMNAS (E3)", [f"15 x 15, {fe(cb['barras'])}, estribos de {cb['estribo'][0]} cada {cb['estribo'][1]} cm. De +0,30 a +2,55; las 2 del IPN, hasta +2,98.", "Primero se levanta el muro, dejando el hueco de la columna; despues se llena.",
                             "Cada 3 hiladas, 2 hierros de 4,2 de 1 m que cruzan la columna y entran 50 cm en la junta de cada lado.", "Arriba, los 4 hierros doblan 20 cm dentro del encadenado."]),
@@ -301,7 +315,7 @@ NOTAS = [("ANTES DE EMPEZAR", ["Secciones y armaduras salen del calculo de estru
                        "Recubrimiento de los hierros: 6 cm en pilotines, 5 cm abajo en las vigas de fundacion, 3 cm en el resto."]),
          ("ALREDEDOR DE LA CASA", ["Vereda perimetral con pendiente hacia afuera y desagues lejos de los muros: la arcilla no se tiene que mojar."])]
 import textwrap
-NO = Dib(20.0, -52.0); capa("S-TEXTO"); NO.T(0, 0.45, "NOTAS DE OBRA", 0.22)
+NO = Dib(*ORIGEN["notas"]); capa("S-TEXTO"); NO.T(0, 0.45, "NOTAS DE OBRA", 0.22)
 ANCHO_N = 57                                           # letras por renglón: a 9 cm de alto, una letra ocupa unos 7,3 cm. Tres columnas de 4,5 m
 BLOQ = [(tit, [r for t in lineas for r in textwrap.wrap("- "+t, ANCHO_N, subsequent_indent="  ")]) for tit, lineas in NOTAS]
 ITEMS = [it for tit, rs in BLOQ for it in [("t", tit)]+[("r", r) for r in rs]+[("g", "")]]      # título, renglones y un espacio; el texto corre de una columna a la otra
@@ -321,6 +335,13 @@ for n in CAPAS:
     try: viejos += [e['handle'] for e in json.loads(una("query_entities", {"layer": n, "limit": 5000})[0]['text'])['entities']]
     except Exception: pass
 for i in range(0, len(viejos), 400): lote([("erase", {"handles": viejos[i:i+400]})])
+lote([("purge", {"type": "blocks", "names": "EST-*"})]); cad.asegurar_grilla()            # las definiciones viejas, ya sin instancias
+for nombre, cmds, solidos in BLOQUES:                                 # definir los bloques antes de insertarlos
+    lote([("layer.current", {"name": "0"})]); rb = lote(cmds)
+    hs = [h for x in rb if isinstance(x, dict) for h in (x.get('handles') or [x['handle']] if 'handle' in x or 'handles' in x else [])]      # line devuelve 'handles'
+    hs += [x['handle'] for x in lote([("hatch", {"handles": [rb[i]['handle']], "pattern": "SOLID"}) for i in solidos]) if isinstance(x, dict) and 'handle' in x]
+    lote([("block", {"name": nombre, "base": list(ORIGEN_B), "handles": hs, "keep": "delete"})])
+    print('bloque', nombre, len(hs), 'piezas')
 res = lote(C)
 for capa_ in sorted({c_ for _, c_ in SOLIDO}):
     hs = [res[i]['handle'] for i, c_ in SOLIDO if c_ == capa_ and isinstance(res[i], dict) and 'handle' in res[i]]
@@ -333,7 +354,6 @@ for f in filas: print(' | '.join(f))
 for r in RESUMEN: print(' | '.join(r))
 print('FALTA COMPRAR', FALTA)
 if len(sys.argv) > 1:
-    for n, (x0, y0, x1, y1) in {"E1": (-2.5, -42.3, 15, -31), "E2": (-2.5, -55.3, 15, -44), "E3": (-2.5, -68.3, 15, -57), "E4": (-2.5, -81.3, 15, -70), "E7": (-2.5, -94.3, 15, -82), "sec": (19.5, -40.7, 23.6, -38.6),
-                                "det": (36.3, -48.25, 43.6, -40.6), "comp": (19.5, -44.5, 34, -41.4), "notas": (19.8, -52.2-ALTO_N, 33.6, -51.2)}.items():
+    for n, (x0, y0, x1, y1) in VENTANA.items():
         for k in una("render", {"window": [[x0, y0], [x1, y1]], "width": 2200}):
             if k.get('type') == 'image': open(os.path.join(sys.argv[1], f"_e_{n}.png"), 'wb').write(base64.b64decode(k['data']))

@@ -274,6 +274,44 @@ window.DATOS = {
  },
  "commits": [
   {
+   "id": "2d02100",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-07T15:31:54-03:00",
+   "asunto": "Estructura verificada y pasada a planos: láminas E1 a E8 y análisis estructural",
+   "detalle": "- Pilotines: 26, hasta -3,50 (1,50 m en el firme), con doble manga de polietileno\n  y protocolo de tres pozos de prueba antes de perforar.\n- Vigas de fundación: sin tramo en el pasillo, vigas cortas bajo puertas y\n  tabiques, tramos de 25 x 30 donde sostienen un voladizo (torsión).\n- Encadenado siguiendo los muros, fondo del estar de 15 x 30.\n- Techo: lámina E7 nueva (tirantes, vigas de madera de entrada y patio, ataduras).\n- Notas de obra: lámina E8 nueva, con lo que queda por decidir.\n- Análisis estructural (estructura/analisis_estructural.*): verifica el estado\n  dibujado; suma revisión de suelo, mampostería, normativa 2005/2025 y una\n  revisión independiente del cálculo. Respuesta punto por punto a la crítica\n  externa.\n- Cómputo, lista de compras, modelo 3D, renders y sitio actualizados.",
+   "archivos": 40,
+   "areas": [
+    [
+     "documentos",
+     20
+    ],
+    [
+     "sitio",
+     8
+    ],
+    [
+     "renders",
+     4
+    ],
+    [
+     "otros",
+     3
+    ],
+    [
+     "dibujos",
+     2
+    ],
+    [
+     "modelo 3D",
+     2
+    ],
+    [
+     "compras",
+     1
+    ]
+   ]
+  },
+  {
    "id": "09dc5b2",
    "autor": "Federico Domenici",
    "fecha": "2026-12-07T10:26:31-03:00",
@@ -457,10 +495,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   6
+   7
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-07T15:31:37-03:00"
+ "generado": "2026-12-13T17:36:55-03:00"
 };

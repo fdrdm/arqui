@@ -37,7 +37,7 @@ def plano(N):
     E, mx, my = 46, 58, 44; W = 12.6*E+2*mx; H = 5.7*E+2*my+46
     X = lambda x: mx+x*E; Y = lambda y: my+(5.7-y)*E
     s = [f'<svg class="plano" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="Planta de fundación con la carga de cada pilotín en toneladas">']
-    for k, v, a, b in G.VF+[G.VC, G.VOL]+G.VCORTAS:
+    for k, v, a, b in G.VF+[G.VC]+G.VCORTAS:
         p = (X(a), Y(v), X(b), Y(v)) if k == 'y' else (X(v), Y(a), X(v), Y(b))
         s.append('<line class="viga" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % p)
     for x in sorted({p[0] for p in N['pil']}): s.append(f'<text class="eje" x="{X(x):.1f}" y="{Y(0)+34:.1f}" text-anchor="middle">{c(x, 2)}</text>')
@@ -93,7 +93,7 @@ Todo esto ya está dibujado (E1 a E8), computado y en el modelo 3D.
 | Pieza | Cómo quedó | Por qué |
 |---|---|---|
 | Pilotines (E1) | **{npil}**, Ø25, en filas, nunca a menos de 1,50 m uno de otro. Hasta **−{P} m**: {dentro} m dentro del firme. **Doble manga de polietileno** de 0,00 a −{F}. {A_['pilotin']['barras'][0]} Ø{A_['pilotin']['barras'][1]} en todo el largo | A −1,50 quedaban dentro de la arcilla que se mueve. El de (11,10; 2,40) es nuevo: la viga entre baño y dormitorio recorría 3 m sin apoyo |
-| Vigas de fundación (E2) | 15 × 30 sobre 5 cm de telgopor, bajo toda pared y puerta. Abajo 2 Ø10, arriba 3 Ø8, estribos Ø6 c/12. **Los dos tramos que sostienen un tabique en voladizo, de {at} × 30**, con 2 Ø8 más y estribos c/8. Sin tramo que cruce el pasillo | Si la arcilla se hincha aplasta el telgopor y no levanta la viga. El ensanche sale de la revisión independiente (sección 4.2) |
+| Vigas de fundación (E2) | 15 × 30 sobre 5 cm de telgopor, bajo todos los muros. Abajo 2 Ø10, arriba 3 Ø8, estribos Ø6 c/12. **Frente y fondo de corrido** (también por la entrada y el patio) y la viga entre baño y dormitorio cruza el pasillo. Los tabiques interiores, de ladrillo del 8, van sobre el contrapiso: **sin vigas cortas ni voladizos** | Si la arcilla se hincha aplasta el telgopor y no levanta la viga. Los cambios del 13 de diciembre son marcas del usuario (sección 4.2) |
 | Columnas (E3) | 16 de 15 × 15, 4 Ø8, estribos c/12 | Sin cambios de posición |
 | Encadenado (E4) | Sigue los muros, no las vigas. 15 × 20, abajo 2 Ø10 (3 en frente y fondo), arriba 3 Ø8. **Fondo del estar de 15 × 30** con 3 Ø10 arriba y abajo. Estribos c/15 y c/8 junto a las columnas | Para que se sostenga aun sin contar los muros |
 | Techo (E7, nueva) | Tirantes 2×6" cada 60 cm, IPN 220 en el estar, **vigas de madera** (dos 2×6" juntos) en la entrada y el patio, apoyadas {round(G.APOYO_VM*100)} cm en cada muro. Una atadura de Ø6 por tirante y apoyo | Sin esas vigas los tirantes de la entrada y el patio volaban 2,67 y 3,93 m |
@@ -103,9 +103,8 @@ Todo esto ya está dibujado (E1 a E8), computado y en el modelo 3D.
 
 - Vigas de entrada y patio **de madera, por debajo** de los tirantes (las otras opciones eran madera a ras u hormigón).
 - Tirantes del estar de **2×6"** (pasan en resistencia; la flecha final pasa lo recomendado, sección 5.1).
-- Sacar el tramo de viga que cruzaba el pasillo, con el pilotín nuevo.
 - Pilotines con **4 Ø10 y manga** de polietileno.
-- Profundidad **−{P} m** en vez de −3,00 (sección 3.2) y tramos de torsión de **{at} × 30** (sección 4.2): las dos salen de las verificaciones de hoy.
+- Profundidad **−{P} m** en vez de −3,00 (sección 3.2) (sección 3.2): sale de las verificaciones de hoy.
 """)
 
     filas = [
@@ -115,9 +114,6 @@ Todo esto ya está dibujado (E1 a E8), computado y en el modelo 3D.
         ('Lo mismo, caso alto (sin manga)', f'{c(hu_a, 0)} kN', f'{c(hi["resiste"], 0)} kN', hu_a/hi['resiste'], NO+': sin manga no alcanza; por eso la manga (3.4)'),
         ('Vigas de fundación, flexión (la peor)', f'{c(pfd[2])} kNm', f'{c(pfd[3])} kNm', pfd[0], None),
         ('Vigas de fundación, corte', f'{c(Vfd)} kN', f'{c(vr["corte"][1])} kN', Vfd/vr['corte'][1], None),
-        (f'Viga que sostiene un voladizo, torsión, {at} × 30', f'{c(tor["Tu"])} kNm', f'{c(T25["resiste"])} kNm', tor['Tu']/T25['resiste'], None),
-        (f'La misma sección contra aplastamiento de bielas, {at} × 30', f'{c(T25["biela"], 2)} N/mm²', f'{c(T25["lim"], 2)} N/mm²', T25['uso'], None),
-        ('Lo mismo si fuera de 15 × 30, como estaba', f'{c(T15["biela"], 2)} N/mm²', f'{c(T15["lim"], 2)} N/mm²', T15['uso'], None),
         ('Columna más cargada, compresión', f'{c(col["Pu"], 0)} kN', f'{c(col["fPn"], 0)} kN', col['Pu']/col['fPn'], None),
         ('Columnas sueltas frente al viento, sin muros', f'{c(vi["col_M"])} a {c(2*vi["col_M"])} kNm', f'{c(col["fMn"])} kNm', vi['col_M']/col['fMn'], NO+': el viento lo llevan los muros (6)'),
         ('Encadenado, contando los muros', f'{c(pe1[2])} kNm', f'{c(pe1[3])} kNm', pe1[0], None),
@@ -213,19 +209,21 @@ Sección 15 × 30, hormigón de 15 MPa en el cálculo (en obra, H-20 o más), al
     A(f"""
 Momentos en kNm, envolvente de las dos hipótesis. El corte mayor es de {c(Vfd)} kN y los estribos Ø6 cada 12 cm resisten {c(vr['corte'][1])} kN.
 
-### 4.2 Torsión: los dos tabiques en voladizo
+### 4.2 Cambios del 13 de diciembre: tabiques sobre el contrapiso
 
-El tabique del despensero y el de la ducha apoyan en vigas cortas sin pilotín en la punta (no se puede poner sin quedar a menos de 1,50 m de otro). Se sostienen **retorciendo la viga de la que salen**: {c(tor['Tu'])} kNm en el peor caso, tomando todo el torsor de un solo lado de la viga.
+Marcas del usuario en su capa del plano:
 
-El cálculo anterior solo comprobaba que los estribos alcanzaran. Faltaba la otra mitad de la verificación del reglamento (CIRSOC 201, 11.6.3.1): que el hormigón no se aplaste en diagonal. **Con 15 × 30 no pasaba** ({pct(T15['uso'])}), y agregar estribos no lo arregla porque es la sección. Lo encontró la revisión independiente.
+- **Las vigas del frente y del fondo siguen de corrido** por la entrada y el patio (x de 7,20 a 9,60). Esos tramos no tienen muro encima, pero cierran el anillo de la fundación: las dos alas quedan atadas también por el perímetro. Ya había pilotines en sus puntas.
+- **La viga entre baño y dormitorio cruza el pasillo** hasta la viga x = 9,60.
+- **El tabique del despensero no se hace.**
+- **Los tabiques interiores (heladera, fondo del pasillo, ducha) y los umbrales de las puertas del baño y del dormitorio van sobre el contrapiso**, de ladrillo hueco del 8, sin viga. Se sacaron las cinco vigas cortas.
 
-Con **{at} × 30** en esos dos tramos (x = 7,20 entre el frente y y = 1,80; y = 2,40 entre x = 10,50 y 12,60):
+Consecuencias:
 
-- Bielas: {c(T25['biela'], 2)} contra {c(T25['lim'], 2)} N/mm², uso {pct(T25['uso'])}.
-- Estribos Ø6 cada 8 cm (máximo permitido {c(T25['smax']/10, 1)} cm): resisten {c(T25['resiste'])} kNm.
-- Hierro longitudinal: hacen falta {c(T25['Al'], 0)} mm² por torsión más lo de flexión; con 2 Ø10 + 3 Ø8 + 2 Ø8 a media altura hay {c(T25['Al_hay'], 0)} mm².
-
-Cuesta {c(0.30*(G.ANCHO_TORSION-0.15)*sum(b-a for _, _, a, b in G.TORSION), 2)} m³ de hormigón y una barra de Ø8.
+- **Ya no hay torsión.** Los dos tramos de {at} × 30 existían solo para sostener los tabiques en voladizo; ahora toda la viga de fundación es de 15 × 30. Lo que queda es corte común: las bielas trabajan al {pct(T15['uso'])}.
+- El muro del fondo del pasillo **no apoya el encadenado**: entre el último ladrillo y el encadenado va una junta blanda de 2 cm (telgopor o espuma), para que el encadenado no cargue un tabique que está sobre el contrapiso. El encadenado de ese tramo ya verificaba sin muros (caso S2).
+- **El contrapiso tiene que sostener esos tabiques**: malla Ø6 cada 15 cm y 10 cm de espesor en una franja de 60 cm bajo cada uno, sobre relleno bien compactado. En el encuentro con un muro que está sobre viga va una junta (buña o sellador): el contrapiso y la viga se mueven distinto y ahí puede aparecer una fisura. En la ducha, la impermeabilización sube por esa junta.
+- La casa pesa menos sobre los pilotines y el más cargado baja a {c(pmax)} t.
 
 ## 5. Techo
 
@@ -299,7 +297,7 @@ Se recibió una revisión crítica de la versión anterior, hecha con ChatGPT (n
 |---|---|---|
 | Los resultados buenos eran de cambios que no estaban en E1–E6 | **Sí**, cuando lo escribió | Los cambios están dibujados (E1 a E8) y este informe verifica lo dibujado, leyendo las medidas del mismo archivo que los planos |
 | El suelo es de un lote vecino y el escalado por área no verifica la capacidad | **Sí** | La capacidad se calcula ahora con la fórmula de suelos para tres firmes posibles (3.2). En el blando no verifica: no se puede afirmar sin datos del lote. Pozos de prueba antes de todo y, mejor, estudio propio |
-| Fórmulas de memoria; emparrillado sin torsión | **En parte** | Una revisión independiente rehízo las cuentas a mano: coinciden dentro del 5 % en las piezas principales. Encontró una verificación que faltaba (torsión, 4.2), que no pasaba y está corregida |
+| Fórmulas de memoria; emparrillado sin torsión | **En parte** | Una revisión independiente rehízo las cuentas a mano: coinciden dentro del 5 % en las piezas principales. Encontró una verificación que faltaba (torsión), que no pasaba y se corrigió; desde el 13 de diciembre ya no hay voladizos y no hace falta (4.2) |
 | Reglamentos de 2005; la Resolución SOP 11/2026 puso ediciones nuevas | **Sí, existe** | Comparadas en la sección 9. Lo más exigente (hormigón mínimo, recubrimientos) se pasó a las notas |
 | Viento de 46 m/s y muros de ladrillo hueco no portante | **Sí**, y es lo más serio | El viento está confirmado. El ladrillo es la decisión pendiente más importante (6) |
 | Falta plano de techo, resistencia del hormigón y uniones | **Sí** | E7 (techo) y E8 (notas, H-20 mínimo) son nuevas. Ataduras con planchuela e IPN con placa y bulones están pedidos; el clavado del diafragma lo define quien firme |
@@ -339,7 +337,7 @@ Un segundo cálculo, hecho a mano y con otros programas, sin mirar los resultado
 | Torsión admitida en 15 × 30 | 2,59 kNm | 1,37 kNm | **−47 %: faltaba una verificación (4.2)** |
 | Viga de madera doble: momento | 2,58 kNm | 2,61 kNm | +1 % |
 
-Hallazgos de la revisión y qué se hizo: torsión (corregido, 4.2); camino del viento por el techo (pedido como diafragma, 5.4); columnas solas frente al viento (ya se contaba con los muros, 6); tirón de la arcilla sin mayorar (mayorado ahora y resuelto con la manga, 3.4); asientos diferenciales (3.5); corte del encadenado mal informado (corregido, 7); sobrecarga alternada (5.1); hasta 5 % de peso sin contar (columnas y antepechos, no cambia ningún veredicto); la atadura aplasta la madera (planchuela, 5.4).
+Hallazgos de la revisión y qué se hizo: torsión (corregido; desde el 13 de diciembre ya no hay voladizos, 4.2); camino del viento por el techo (pedido como diafragma, 5.4); columnas solas frente al viento (ya se contaba con los muros, 6); tirón de la arcilla sin mayorar (mayorado ahora y resuelto con la manga, 3.4); asientos diferenciales (3.5); corte del encadenado mal informado (corregido, 7); sobrecarga alternada (5.1); hasta 5 % de peso sin contar (columnas y antepechos, no cambia ningún veredicto); la atadura aplasta la madera (planchuela, 5.4).
 
 ## 11. Cargas y supuestos
 

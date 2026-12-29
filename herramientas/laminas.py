@@ -1,9 +1,11 @@
 """Arma las láminas de casa_campito.dwg en la ventana abierta de CADCraft y las exporta a PDF:
 laminas/*.pdf en A3 apaisado (varios dibujos por hoja) y laminas/a4/*.pdf en A4 apaisado (un dibujo por hoja, a la mayor escala normal que entra).
-Borra y vuelve a crear sus presentaciones; el modelo no se toca. Sin grilla (pedido del usuario). Después de correrlo hay que MIRAR TODAS las hojas.
+Borra y vuelve a crear sus presentaciones. En el modelo solo dibuja los recuadros de cada lámina (capa 00-RECUADROS, no se imprime);
+las posiciones salen de hojas.py. Sin grilla (pedido del usuario). Después de correrlo hay que MIRAR TODAS las hojas.
     python3 herramientas/laminas.py"""
 import sys, json, os, subprocess, datetime
 sys.path.insert(0, os.path.dirname(__file__)); from cad import llamar
+from hojas import VENTANA, LAMINAS, RECUADRO
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SAL = os.path.join(RAIZ, "laminas")
 def ex(c, p={}):
     r = llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "execute", "arguments": {"command": c, "params": p}}}])[1]
@@ -16,16 +18,14 @@ D = {"planta": ("PLANTA", (-6.4, -4.6, 13.6, 8.3), 20, []),
      "norte": ("VISTA NORTE", (-4.2, 11.1, 23.7, 22.2), 10, []), "sur": ("VISTA SUR", (-11.1, -15.9, 16.8, -4.8), 10, []),
      "este": ("VISTA ESTE", (13.9, -0.9, 28.6, 4.2), 20, []), "oeste": ("VISTA OESTE", (-22.8, -0.9, -8.1, 4.2), 20, ["X-ARBOL", "fede"]),
      "AA": ("CORTE A-A", (15.4, -15.9, 29.6, -9.9), 20, []), "BB": ("CORTE B-B", (18.9, -22.9, 29.7, -17.8), 20, []),
-     "CC": ("CORTE C-C", (-8.4, -22.9, 15.6, -17.8), 40/3, []), "sol": ("SOL POR LAS PUERTAS DEL ESTAR", (30.2, -22.9, 42.5, -16.3), 20, []),
+     "CC": ("CORTE C-C", (-8.4, -22.9, 15.6, -17.8), 40/3, []), "sol": ("ESTUDIO DE SOL", None, 20, []),
      "e1": ("PILOTINES", (-2.0, -42.2, 14.6, -31.3), 20, []), "e2": ("VIGAS DE FUNDACION", (-2.0, -55.2, 14.6, -44.3), 20, []),
      "e3": ("COLUMNAS", (-2.0, -68.2, 14.6, -57.3), 20, []), "e4": ("ENCADENADO SUPERIOR", (-2.0, -81.2, 14.6, -70.3), 20, []),
      "sec": ("SECCIONES TIPO", (19.75, -40.35, 23.3, -38.45), 100, []), "comp": ("COMPUTO", (19.9, -44.5, 34.6, -41.7), 20, []),
      "det": ("DETALLE DEL PILOTIN AL TECHO", (36.3, -48.25, 43.6, -40.6), 100/3, []),
      "e7": ("TECHO: TIRANTES Y APOYOS", (-2.0, -94.2, 14.6, -82.3), 20, []), "notas": ("NOTAS DE OBRA", (19.8, -60.15, 33.6, -51.2), 20, [])}
-A3 = [("A1", "PLANTA", ["planta"]), ("A2", "VISTAS SUR Y NORTE", ["norte", "sur"]), ("A3", "VISTAS ESTE Y OESTE", ["este", "oeste"]), ("A4", "CORTES A-A Y B-B", ["AA", "BB"]),
-      ("A5", "CORTE C-C Y SOL POR LAS PUERTAS", ["CC", "sol"]), ("E1", "PILOTINES", ["e1"]), ("E2", "VIGAS DE FUNDACION", ["e2"]), ("E3", "COLUMNAS", ["e3"]),
-      ("E4", "ENCADENADO SUPERIOR", ["e4"]), ("E5", "SECCIONES TIPO Y COMPUTO", ["sec", "comp"]), ("E6", "DETALLE DEL PILOTIN AL TECHO", ["det"]),
-      ("E7", "TECHO: TIRANTES Y APOYOS", ["e7"]), ("E8", "NOTAS DE OBRA", ["notas"])]         # E7 y E8 se agregaron al final para no cambiarles el número a las anteriores
+D = {k: (t, VENTANA[k], e, fr) for k, (t, _, e, fr) in D.items()}        # las ventanas salen de hojas.py
+A3 = LAMINAS                                          # E7 y E8 se agregaron al final para no cambiarles el número a las anteriores
 A4 = [(f"{i+1:02d}", D[k][0], [k]) for i, k in enumerate(["planta", "sur", "norte", "este", "oeste", "AA", "BB", "CC", "sol", "e1", "e2", "e3", "e4", "sec", "comp", "det", "e7", "notas"])]
 ESC = [(100, "1:10"), (200/3, "1:15"), (50, "1:20"), (40, "1:25"), (100/3, "1:30"), (25, "1:40"), (20, "1:50"), (40/3, "1:75"), (10, "1:100"), (8, "1:125"), (20/3, "1:150"), (5, "1:200")]
 nombre_esc = lambda k: next(n for v, n in ESC if abs(v-k) < 1e-6)
@@ -35,10 +35,16 @@ COLOR = {"C-SOL": "225,130,0", "S-PILOTINES": "200,0,0", "S-ACERO": "200,0,0", "
 dib = json.loads(llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "inspect_drawing", "arguments": {}}}])[1]['result']['content'][0]['text'])
 capas = [l['name'] for l in dib['layers']]
 col = {c: COLOR.get(c, "125,125,125" if c.startswith("M-") else "0,0,0") for c in capas}
-GRILLAS = [c for c in capas if c.startswith("00-GRILLA")]
+GRILLAS = [c for c in capas if c.startswith("00-GRILLA")]+["00-RECUADROS"]
 for _k in ("e1", "e2", "e3", "e4", "sec", "comp", "det", "e7", "notas"): D[_k][3].append("fede")      # las marcas del usuario sobre los planos de estructura no se imprimen
-for n_, c_ in (("L-VENTANAS", "9"), ("L-ROTULO", "7")):
+for n_, c_ in (("L-VENTANAS", "9"), ("L-ROTULO", "7"), ("00-RECUADROS", "8")):
     if n_ not in capas: ex("layer.new", {"name": n_, "color": c_})
+# recuadros del modelo: uno por lámina, con su nombre arriba
+viejos = json.loads(llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "query_entities", "arguments": {"layer": "00-RECUADROS", "limit": 500}}}])[1]['result']['content'][0]['text'])['entities']
+if viejos: ex("erase", {"handles": [e['handle'] for e in viejos]})
+ex("layout.set", {"name": "Model"}); ex("layer.current", {"name": "00-RECUADROS"})
+for n_, t_, _ in LAMINAS:
+    x0, y0, x1, y1 = RECUADRO[n_]; ex("rectang", {"p1": [x0, y0], "p2": [x1, y1]}); ex("text", {"at": [x0, y1+0.15], "text": f"{n_} - {t_}", "height": 0.40})
 hoy = datetime.date.today().isoformat(); SEP = 8
 def hoja(nombre, titulo, claves, papel, X0, X1, Y0, Y1, carpeta, auto):
     ex("layout.new", {"name": nombre, "viewport": False})

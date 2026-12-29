@@ -1,10 +1,10 @@
 # Análisis estructural de Casa Campito
 
-*7 de diciembre de 2026. Verificación de la estructura **tal como está dibujada hoy** en las láminas E1 a E8. Los planos, el cómputo, el modelo 3D y este cálculo leen las medidas del mismo archivo (`herramientas/geometria.py`), así que no pueden contar cosas distintas. Reglamentos: CIRSOC 101 (cargas), 102 (viento), 201 (hormigón), 301 (acero), 501-E (mampostería) y 601 (madera), ediciones 2005, comparadas con las de 2024-2025 en la sección 9.*
+*13 de diciembre de 2026. Verificación de la estructura **tal como está dibujada hoy** en las láminas E1 a E8. Los planos, el cómputo, el modelo 3D y este cálculo leen las medidas del mismo archivo (`herramientas/geometria.py`), así que no pueden contar cosas distintas. Reglamentos: CIRSOC 101 (cargas), 102 (viento), 201 (hormigón), 301 (acero), 501-E (mampostería) y 601 (madera), ediciones 2005, comparadas con las de 2024-2025 en la sección 9.*
 
 ## 1. Respuesta corta
 
-**Con los datos que hay, todo lo que se calculó verifica.** La casa, con el techo cargado al máximo que pide el reglamento, pesa **46,3 t** (57,2 t con los pilotines). El pilotín más cargado recibe **4,5 t**. Si el suelo firme de este lote es como el típico de la zona, un pilotín de 25 cm a −3,50 m admite unas **7,2 t**: trabaja al 62 %.
+**Con los datos que hay, todo lo que se calculó verifica.** La casa, con el techo cargado al máximo que pide el reglamento, pesa **44,6 t** (55,5 t con los pilotines). El pilotín más cargado recibe **4,0 t**. Si el suelo firme de este lote es como el típico de la zona, un pilotín de 25 cm a −3,50 m admite unas **7,2 t**: trabaja al 56 %.
 
 **Tres cosas no se pueden asegurar desde acá**, y no son detalles:
 
@@ -21,7 +21,7 @@ Todo esto ya está dibujado (E1 a E8), computado y en el modelo 3D.
 | Pieza | Cómo quedó | Por qué |
 |---|---|---|
 | Pilotines (E1) | **26**, Ø25, en filas, nunca a menos de 1,50 m uno de otro. Hasta **−3,50 m**: 1,50 m dentro del firme. **Doble manga de polietileno** de 0,00 a −2,00. 4 Ø10 en todo el largo | A −1,50 quedaban dentro de la arcilla que se mueve. El de (11,10; 2,40) es nuevo: la viga entre baño y dormitorio recorría 3 m sin apoyo |
-| Vigas de fundación (E2) | 15 × 30 sobre 5 cm de telgopor, bajo toda pared y puerta. Abajo 2 Ø10, arriba 3 Ø8, estribos Ø6 c/12. **Los dos tramos que sostienen un tabique en voladizo, de 25 × 30**, con 2 Ø8 más y estribos c/8. Sin tramo que cruce el pasillo | Si la arcilla se hincha aplasta el telgopor y no levanta la viga. El ensanche sale de la revisión independiente (sección 4.2) |
+| Vigas de fundación (E2) | 15 × 30 sobre 5 cm de telgopor, bajo todos los muros. Abajo 2 Ø10, arriba 3 Ø8, estribos Ø6 c/12. **Frente y fondo de corrido** (también por la entrada y el patio) y la viga entre baño y dormitorio cruza el pasillo. Los tabiques interiores, de ladrillo del 8, van sobre el contrapiso: **sin vigas cortas ni voladizos** | Si la arcilla se hincha aplasta el telgopor y no levanta la viga. Los cambios del 13 de diciembre son marcas del usuario (sección 4.2) |
 | Columnas (E3) | 16 de 15 × 15, 4 Ø8, estribos c/12 | Sin cambios de posición |
 | Encadenado (E4) | Sigue los muros, no las vigas. 15 × 20, abajo 2 Ø10 (3 en frente y fondo), arriba 3 Ø8. **Fondo del estar de 15 × 30** con 3 Ø10 arriba y abajo. Estribos c/15 y c/8 junto a las columnas | Para que se sostenga aun sin contar los muros |
 | Techo (E7, nueva) | Tirantes 2×6" cada 60 cm, IPN 220 en el estar, **vigas de madera** (dos 2×6" juntos) en la entrada y el patio, apoyadas 25 cm en cada muro. Una atadura de Ø6 por tirante y apoyo | Sin esas vigas los tirantes de la entrada y el patio volaban 2,67 y 3,93 m |
@@ -31,9 +31,8 @@ Todo esto ya está dibujado (E1 a E8), computado y en el modelo 3D.
 
 - Vigas de entrada y patio **de madera, por debajo** de los tirantes (las otras opciones eran madera a ras u hormigón).
 - Tirantes del estar de **2×6"** (pasan en resistencia; la flecha final pasa lo recomendado, sección 5.1).
-- Sacar el tramo de viga que cruzaba el pasillo, con el pilotín nuevo.
 - Pilotines con **4 Ø10 y manga** de polietileno.
-- Profundidad **−3,50 m** en vez de −3,00 (sección 3.2) y tramos de torsión de **25 × 30** (sección 4.2): las dos salen de las verificaciones de hoy.
+- Profundidad **−3,50 m** en vez de −3,00 (sección 3.2) (sección 3.2): sale de las verificaciones de hoy.
 
 ### Cuadro de verificación
 
@@ -41,15 +40,12 @@ Cada fila compara lo que la pieza tiene que aguantar (mayorado como pide el regl
 
 | Pieza | Exigencia | Resistencia | Uso | Veredicto |
 |---|---|---|---|---|
-| Pilotín más cargado (7,20; 1,80), firme típico (su = 150 kPa) | 4,5 t | 7,2 t | 62 % | ✔ Verifica |
-| Lo mismo si el firme es blando (su = 75 kPa) | 4,5 t | 3,6 t | 125 % | ? Falta dato: lo dicen los pozos de prueba (3.3) |
+| Pilotín más cargado (3,60; 5,70), firme típico (su = 150 kPa) | 4,0 t | 7,2 t | 56 % | ✔ Verifica |
+| Lo mismo si el firme es blando (su = 75 kPa) | 4,0 t | 3,6 t | 112 % | ? Falta dato: lo dicen los pozos de prueba (3.3) |
 | Tirón de la arcilla sobre el hierro del pilotín, mayorado, caso medio | 75 kN | 119 kN | 64 % | ✔ Verifica |
 | Lo mismo, caso alto (sin manga) | 151 kN | 119 kN | 127 % | ✘ No verifica: sin manga no alcanza; por eso la manga (3.4) |
-| Vigas de fundación, flexión (la peor) | 10,0 kNm | 13,2 kNm | 76 % | ✔ Verifica |
-| Vigas de fundación, corte | 23,1 kN | 53,1 kN | 44 % | ✔ Verifica |
-| Viga que sostiene un voladizo, torsión, 25 × 30 | 3,9 kNm | 6,6 kNm | 59 % | ✔ Verifica |
-| La misma sección contra aplastamiento de bielas, 25 × 30 | 1,45 N/mm² | 2,42 N/mm² | 60 % | ✔ Verifica |
-| Lo mismo si fuera de 15 × 30, como estaba | 6,85 N/mm² | 2,42 N/mm² | 283 % | ✘ No verifica |
+| Vigas de fundación, flexión (la peor) | 9,5 kNm | 13,2 kNm | 72 % | ✔ Verifica |
+| Vigas de fundación, corte | 22,1 kN | 53,1 kN | 42 % | ✔ Verifica |
 | Columna más cargada, compresión | 42 kN | 192 kN | 22 % | ✔ Verifica |
 | Columnas sueltas frente al viento, sin muros | 7,6 a 15,3 kNm | 4,1 kNm | 184 % | ✘ No verifica: el viento lo llevan los muros (6) |
 | Encadenado, contando los muros | 2,6 kNm | 8,7 kNm | 30 % | ✔ Verifica |
@@ -67,7 +63,7 @@ Cada fila compara lo que la pieza tiene que aguantar (mayorado como pide el regl
 | Vigas de madera de entrada y patio (dos 2×6") | 6,9 N/mm² | 9,4 N/mm² | 73 % | ✔ Verifica |
 | Punta del alero del fondo con una persona parada | 7,4 N/mm² | 9,4 N/mm² | 79 % | ✔ Verifica |
 | Atadura de cada tirante contra el viento (un Ø6) | 5,2 kN | 10,7 kN | 48 % | ✔ Verifica |
-| Que el viento levante la casa entera | 159 kN | 314 kN | 51 % | ✔ Verifica |
+| Que el viento levante la casa entera | 159 kN | 299 kN | 53 % | ✔ Verifica |
 
 ## 3. Fundaciones
 
@@ -88,11 +84,11 @@ En la versión anterior de este informe reduje las 13 t del estudio por el área
 
 | Firme | su | Admite a −3,00 m | Admite a −3,50 m | Uso del pilotín más cargado a −3,50 |
 |---|---|---|---|---|
-| Blando para la zona | 75 kPa | 2,8 t | 3,6 t | 125 % |
-| **Típico de la zona** (Pampeano firme) | **150 kPa** | 5,6 t | **7,2 t** | **62 %** |
-| Duro | 300 kPa | 11,1 t | 14,4 t | 31 % |
+| Blando para la zona | 75 kPa | 2,8 t | 3,6 t | 112 % |
+| **Típico de la zona** (Pampeano firme) | **150 kPa** | 5,6 t | **7,2 t** | **56 %** |
+| Duro | 300 kPa | 11,1 t | 14,4 t | 28 % |
 
-Con la punta a −3,00 m y el firme típico, el pilotín más cargado quedaba al 81 %: demasiado justo para algo que no se puede ver. A −3,50 m, con 1,50 m dentro del firme, queda al 62 % y además ancla mejor contra el tirón de la arcilla (3.4). Cuesta 0,64 m³ más de hormigón. Agrandar el diámetro a 30 cm daba lo mismo con casi el triple de hormigón.
+Con la punta a −3,00 m y el firme típico, el pilotín más cargado quedaba al 73 %: demasiado justo para algo que no se puede ver. A −3,50 m, con 1,50 m dentro del firme, queda al 56 % y además ancla mejor contra el tirón de la arcilla (3.4). Cuesta 0,64 m³ más de hormigón. Agrandar el diámetro a 30 cm daba lo mismo con casi el triple de hormigón.
 
 Para que verifique hace falta un firme con su de 120 a 140 kPa o más. La manera barata de saberlo son los pozos de prueba; la segura, un estudio de suelos con dos sondeos de 6 m (CIRSOC 401) o el PDF original del estudio N.º 11258.
 
@@ -120,29 +116,29 @@ Los dos metros de arriba se mueven con la humedad. El pilotín los atraviesa y l
 
 | Pilotín (x; y) | Con muros | Sin contar muros | Con peso propio | Uso a −3,50 (firme típico) |
 |---|---|---|---|---|
-| (7,20; 1,80) | 4,1 t | 4,0 t | **4,5 t** | 62 % |
-| (9,60; 1,80) | 2,9 t | 3,6 t | **4,0 t** | 56 % |
 | (3,60; 5,70) | 1,9 t | 3,6 t | **4,0 t** | 56 % |
+| (9,60; 1,80) | 2,6 t | 3,5 t | **3,9 t** | 54 % |
+| (7,20; 1,80) | 3,4 t | 3,3 t | **3,8 t** | 53 % |
 | (0,00; 1,80) | 2,6 t | 3,3 t | **3,7 t** | 52 % |
-| (11,10; 2,40) nuevo | 2,9 t | 2,0 t | **3,3 t** | 46 % |
-| (9,60; 3,75) | 2,3 t | 2,5 t | **3,0 t** | 41 % |
 | (3,60; 0,00) | 1,4 t | 2,5 t | **2,9 t** | 40 % |
+| (9,60; 3,75) | 2,1 t | 2,4 t | **2,8 t** | 40 % |
 | (12,60; 1,80) | 1,7 t | 2,2 t | **2,6 t** | 36 % |
 | (0,00; 5,70) | 1,5 t | 2,2 t | **2,6 t** | 36 % |
-| (7,20; 5,70) | 1,6 t | 2,0 t | **2,4 t** | 33 % |
+| (7,20; 5,70) | 1,7 t | 2,1 t | **2,5 t** | 35 % |
+| (9,60; 5,70) | 1,5 t | 2,0 t | **2,4 t** | 33 % |
 | (11,10; 5,70) | 2,0 t | 0,9 t | **2,4 t** | 33 % |
 | (1,80; 5,70) | 1,9 t | 0,7 t | **2,4 t** | 33 % |
-| (7,20; 0,00) | 1,7 t | 1,9 t | **2,3 t** | 32 % |
-| (9,60; 5,70) | 1,3 t | 1,8 t | **2,3 t** | 31 % |
+| (11,10; 2,40) nuevo | 1,9 t | 1,0 t | **2,3 t** | 32 % |
 | (12,60; 5,70) | 1,2 t | 1,8 t | **2,2 t** | 31 % |
+| (7,20; 3,75) | 1,7 t | 1,5 t | **2,2 t** | 30 % |
 | (5,40; 5,70) | 1,7 t | 0,5 t | **2,2 t** | 30 % |
+| (7,20; 0,00) | 1,5 t | 1,7 t | **2,1 t** | 29 % |
 | (0,00; 3,75) | 1,7 t | 1,0 t | **2,1 t** | 29 % |
-| (7,20; 3,75) | 1,7 t | 1,5 t | **2,1 t** | 29 % |
 | (5,40; 0,00) | 1,7 t | 0,9 t | **2,1 t** | 29 % |
 | (11,10; 0,00) | 1,6 t | 0,9 t | **2,1 t** | 29 % |
-| (1,80; 0,00) | 1,6 t | 0,8 t | **2,0 t** | 28 % |
+| (9,60; 0,00) | 1,3 t | 1,6 t | **2,0 t** | 28 % |
 | (12,60; 3,75) | 1,6 t | 1,3 t | **2,0 t** | 28 % |
-| (9,60; 0,00) | 1,2 t | 1,5 t | **1,9 t** | 26 % |
+| (1,80; 0,00) | 1,6 t | 0,8 t | **2,0 t** | 28 % |
 | (0,00; 0,00) | 1,2 t | 1,2 t | **1,7 t** | 23 % |
 | (12,60; 0,00) | 0,9 t | 1,2 t | **1,6 t** | 22 % |
 | (3,60; 2,85) | 0,4 t | 0,4 t | **0,8 t** | 12 % |
@@ -160,36 +156,37 @@ Sección 15 × 30, hormigón de 15 MPa en el cálculo (en obra, H-20 o más), al
 | Viga | Abajo: exigido / resiste | Arriba: exigido / resiste | Corte | Veredicto |
 |---|---|---|---|---|
 | y = 0,00 (x de 0,00 a 7,20) | 2,7 / 13,2 | 3,4 / 12,7 | 10,2 kN | ✔ Verifica (27 %) |
+| y = 0,00 (x de 7,20 a 9,60) | 1,1 / 13,2 | 0,0 / 12,7 | 1,9 kN | ✔ Verifica (9 %) |
 | y = 0,00 (x de 9,60 a 12,60) | 1,8 / 13,2 | 3,1 / 12,7 | 9,9 kN | ✔ Verifica (24 %) |
 | y = 5,70 (x de 0,00 a 7,20) | 7,2 / 13,2 | 5,6 / 12,7 | 16,0 kN | ✔ Verifica (54 %) |
+| y = 5,70 (x de 7,20 a 9,60) | 1,1 / 13,2 | 0,0 / 12,7 | 1,9 kN | ✔ Verifica (9 %) |
 | y = 5,70 (x de 9,60 a 12,60) | 2,2 / 13,2 | 3,7 / 12,7 | 12,0 kN | ✔ Verifica (29 %) |
 | x = 0,00 (y de 0,00 a 5,70) | 3,2 / 13,2 | 3,5 / 12,7 | 10,8 kN | ✔ Verifica (28 %) |
-| x = 7,20 (y de 0,00 a 5,70) | 4,8 / 13,2 | 4,3 / 12,7 | 13,3 kN | ✔ Verifica (37 %) |
-| x = 9,60 (y de 0,00 a 5,70) | 10,0 / 13,2 | 6,5 / 12,7 | 23,1 kN | ✔ Verifica (76 %) |
-| x = 12,60 (y de 0,00 a 5,70) | 7,3 / 13,2 | 5,2 / 12,7 | 21,9 kN | ✔ Verifica (55 %) |
-| y = 1,80 (x de 6,30 a 10,50) | 0,5 / 13,2 | 3,1 / 12,7 | 6,5 kN | ✔ Verifica (25 %) |
-| y = 3,00 (x de 7,20 a 10,50) | 1,9 / 13,2 | 2,1 / 12,7 | 18,2 kN | ✔ Verifica (17 %) |
-| y = 2,40 (x de 10,50 a 12,60) | 1,7 / 13,2 | 6,9 / 12,7 | 19,5 kN | ✔ Verifica (54 %) |
+| x = 7,20 (y de 0,00 a 5,70) | 5,0 / 13,2 | 4,0 / 12,7 | 13,8 kN | ✔ Verifica (38 %) |
+| x = 9,60 (y de 0,00 a 5,70) | 9,5 / 13,2 | 6,2 / 12,7 | 22,0 kN | ✔ Verifica (72 %) |
+| x = 12,60 (y de 0,00 a 5,70) | 7,3 / 13,2 | 5,3 / 12,7 | 22,1 kN | ✔ Verifica (55 %) |
+| y = 1,80 (x de 7,20 a 9,60) | 2,1 / 13,2 | 0,0 / 12,7 | 3,5 kN | ✔ Verifica (16 %) |
+| y = 3,00 (x de 7,20 a 9,60) | 2,7 / 13,2 | 0,0 / 12,7 | 17,5 kN | ✔ Verifica (21 %) |
+| y = 2,40 (x de 9,60 a 12,60) | 2,1 / 13,2 | 4,1 / 12,7 | 12,4 kN | ✔ Verifica (32 %) |
 | VF central | 0,9 / 13,2 | 1,6 / 12,7 | 2,8 kN | ✔ Verifica (13 %) |
-| VC fondo del pasillo | 0,1 / 13,2 | 1,3 / 12,7 | 4,8 kN | ✔ Verifica (10 %) |
-| VC despensero | 0,0 / 13,2 | 3,3 / 12,7 | 6,8 kN | ✔ Verifica (26 %) |
-| VC ducha | 0,0 / 13,2 | 3,9 / 12,7 | 7,6 kN | ✔ Verifica (31 %) |
 
-Momentos en kNm, envolvente de las dos hipótesis. El corte mayor es de 23,1 kN y los estribos Ø6 cada 12 cm resisten 53,1 kN.
+Momentos en kNm, envolvente de las dos hipótesis. El corte mayor es de 22,1 kN y los estribos Ø6 cada 12 cm resisten 53,1 kN.
 
-### 4.2 Torsión: los dos tabiques en voladizo
+### 4.2 Cambios del 13 de diciembre: tabiques sobre el contrapiso
 
-El tabique del despensero y el de la ducha apoyan en vigas cortas sin pilotín en la punta (no se puede poner sin quedar a menos de 1,50 m de otro). Se sostienen **retorciendo la viga de la que salen**: 3,9 kNm en el peor caso, tomando todo el torsor de un solo lado de la viga.
+Marcas del usuario en su capa del plano:
 
-El cálculo anterior solo comprobaba que los estribos alcanzaran. Faltaba la otra mitad de la verificación del reglamento (CIRSOC 201, 11.6.3.1): que el hormigón no se aplaste en diagonal. **Con 15 × 30 no pasaba** (283 %), y agregar estribos no lo arregla porque es la sección. Lo encontró la revisión independiente.
+- **Las vigas del frente y del fondo siguen de corrido** por la entrada y el patio (x de 7,20 a 9,60). Esos tramos no tienen muro encima, pero cierran el anillo de la fundación: las dos alas quedan atadas también por el perímetro. Ya había pilotines en sus puntas.
+- **La viga entre baño y dormitorio cruza el pasillo** hasta la viga x = 9,60.
+- **El tabique del despensero no se hace.**
+- **Los tabiques interiores (heladera, fondo del pasillo, ducha) y los umbrales de las puertas del baño y del dormitorio van sobre el contrapiso**, de ladrillo hueco del 8, sin viga. Se sacaron las cinco vigas cortas.
 
-Con **25 × 30** en esos dos tramos (x = 7,20 entre el frente y y = 1,80; y = 2,40 entre x = 10,50 y 12,60):
+Consecuencias:
 
-- Bielas: 1,45 contra 2,42 N/mm², uso 60 %.
-- Estribos Ø6 cada 8 cm (máximo permitido 9,4 cm): resisten 6,6 kNm.
-- Hierro longitudinal: hacen falta 267 mm² por torsión más lo de flexión; con 2 Ø10 + 3 Ø8 + 2 Ø8 a media altura hay 408 mm².
-
-Cuesta 0,12 m³ de hormigón y una barra de Ø8.
+- **Ya no hay torsión.** Los dos tramos de 25 × 30 existían solo para sostener los tabiques en voladizo; ahora toda la viga de fundación es de 15 × 30. Lo que queda es corte común: las bielas trabajan al 16 %.
+- El muro del fondo del pasillo **no apoya el encadenado**: entre el último ladrillo y el encadenado va una junta blanda de 2 cm (telgopor o espuma), para que el encadenado no cargue un tabique que está sobre el contrapiso. El encadenado de ese tramo ya verificaba sin muros (caso S2).
+- **El contrapiso tiene que sostener esos tabiques**: malla Ø6 cada 15 cm y 10 cm de espesor en una franja de 60 cm bajo cada uno, sobre relleno bien compactado. En el encuentro con un muro que está sobre viga va una junta (buña o sellador): el contrapiso y la viga se mueven distinto y ahí puede aparecer una fisura. En la ducha, la impermeabilización sube por esa junta.
+- La casa pesa menos sobre los pilotines y el más cargado baja a 4,0 t.
 
 ## 5. Techo
 
@@ -223,7 +220,7 @@ Viento de 46 m/s (Figura 1B del CIRSOC 102-2005, confirmado), campo abierto, cas
 
 - **Succión**: 0,91 kN/m² de promedio y 1,90 en bordes. El techo pesa 0,35: sin atar, se vuela.
 - **Ataduras**: cada tirante tira hasta 5,2 kN. Un Ø6 que nace en el encadenado y abraza el tirante resiste 10,7 kN. Tiene que pasar **sobre una planchuela** de 3 × 25 mm: directo sobre la madera la aplasta.
-- **La casa entera**: el viento la levanta con 159 kN y pesa, minorada, 314 kN. No se levanta si la cadena está completa: tirante, atadura, encadenado, columna y viga de fundación.
+- **La casa entera**: el viento la levanta con 159 kN y pesa, minorada, 299 kN. No se levanta si la cadena está completa: tirante, atadura, encadenado, columna y viga de fundación.
 - **El camino horizontal.** El frente y el fondo del estar miden 7,20 m entre muros transversales. El encadenado, solo, no alcanza a llevar el empuje de costado hasta esos muros (la revisión lo calculó al 187-281 %). Lo tiene que llevar el techo como **diafragma**: el cielorraso de fenólico de 18 mm, clavado a cada tirante y unido a los muros, lo hace con un corte bajo (2,5 kN/m). **Está pedido en las notas, pero el clavado y las uniones los tiene que definir quien firme.**
 
 ## 6. Columnas, muros y el reglamento de mampostería
@@ -257,10 +254,10 @@ Calculado de dos maneras, y tiene que pasar las dos: **con muros** (apoya en las
 | x = 7,20 (y de 0,00 a 5,70) | 0,4 / 9,0 | 0,7 / 8,7 | 2,1 / 9,0 | 2,3 / 8,7 | ✔ Verifica (26 %) |
 | x = 9,60 (y de 0,00 a 5,70) | 0,2 / 9,0 | 0,5 / 8,7 | 2,1 / 9,0 | 2,3 / 8,7 | ✔ Verifica (26 %) |
 | x = 12,60 (y de 0,00 a 5,70) | 0,8 / 9,0 | 1,1 / 8,7 | 3,8 / 9,0 | 4,6 / 8,7 | ✔ Verifica (53 %) |
-| y = 1,80 (x de 7,20 a 10,50) | 1,4 / 9,0 | 1,6 / 8,7 | 0,9 / 9,0 | 6,3 / 8,7 | ✔ Verifica (73 %) |
+| y = 1,80 (x de 7,20 a 10,50) | 1,4 / 9,0 | 1,7 / 8,7 | 0,9 / 9,0 | 6,3 / 8,7 | ✔ Verifica (73 %) |
 | y = 3,00 (x de 7,20 a 10,50) | 2,2 / 9,0 | 2,6 / 8,7 | 1,3 / 9,0 | 7,1 / 8,7 | ✔ Verifica (82 %) |
 | y = 2,40 (x de 10,50 a 12,60) | 0,1 / 9,0 | 0,0 / 8,7 | 4,4 / 9,0 | 0,0 / 8,7 | ✔ Verifica (49 %) |
-| x = 10,50 (y de 1,80 a 3,00) | 0,0 / 9,0 | 0,2 / 8,7 | 2,8 / 9,0 | 0,0 / 8,7 | ✔ Verifica (32 %) |
+| x = 10,50 (y de 1,80 a 3,00) | 0,0 / 9,0 | 0,6 / 8,7 | 2,8 / 9,0 | 0,0 / 8,7 | ✔ Verifica (32 %) |
 
 Momentos en kNm: exigido / resiste. **Corte**: con estribos cada 15 cm, más separados que la mitad de la altura útil, el reglamento no deja contarlos; el tramo de 15 × 20 resiste 12,3 kN con el hormigón solo y 49,9 kN con los estribos cada 8 junto a las columnas. El corte solo pasa de 12,3 kN a menos de 8 cm de una columna, dentro de la zona de c/8. El fondo del estar (15 × 30, c/12) resiste 59,5 kN contra 22,0.
 
@@ -272,7 +269,7 @@ Se recibió una revisión crítica de la versión anterior, hecha con ChatGPT (n
 |---|---|---|
 | Los resultados buenos eran de cambios que no estaban en E1–E6 | **Sí**, cuando lo escribió | Los cambios están dibujados (E1 a E8) y este informe verifica lo dibujado, leyendo las medidas del mismo archivo que los planos |
 | El suelo es de un lote vecino y el escalado por área no verifica la capacidad | **Sí** | La capacidad se calcula ahora con la fórmula de suelos para tres firmes posibles (3.2). En el blando no verifica: no se puede afirmar sin datos del lote. Pozos de prueba antes de todo y, mejor, estudio propio |
-| Fórmulas de memoria; emparrillado sin torsión | **En parte** | Una revisión independiente rehízo las cuentas a mano: coinciden dentro del 5 % en las piezas principales. Encontró una verificación que faltaba (torsión, 4.2), que no pasaba y está corregida |
+| Fórmulas de memoria; emparrillado sin torsión | **En parte** | Una revisión independiente rehízo las cuentas a mano: coinciden dentro del 5 % en las piezas principales. Encontró una verificación que faltaba (torsión), que no pasaba y se corrigió; desde el 13 de diciembre ya no hay voladizos y no hace falta (4.2) |
 | Reglamentos de 2005; la Resolución SOP 11/2026 puso ediciones nuevas | **Sí, existe** | Comparadas en la sección 9. Lo más exigente (hormigón mínimo, recubrimientos) se pasó a las notas |
 | Viento de 46 m/s y muros de ladrillo hueco no portante | **Sí**, y es lo más serio | El viento está confirmado. El ladrillo es la decisión pendiente más importante (6) |
 | Falta plano de techo, resistencia del hormigón y uniones | **Sí** | E7 (techo) y E8 (notas, H-20 mínimo) son nuevas. Ataduras con planchuela e IPN con placa y bulones están pedidos; el clavado del diafragma lo define quien firme |
@@ -312,7 +309,7 @@ Un segundo cálculo, hecho a mano y con otros programas, sin mirar los resultado
 | Torsión admitida en 15 × 30 | 2,59 kNm | 1,37 kNm | **−47 %: faltaba una verificación (4.2)** |
 | Viga de madera doble: momento | 2,58 kNm | 2,61 kNm | +1 % |
 
-Hallazgos de la revisión y qué se hizo: torsión (corregido, 4.2); camino del viento por el techo (pedido como diafragma, 5.4); columnas solas frente al viento (ya se contaba con los muros, 6); tirón de la arcilla sin mayorar (mayorado ahora y resuelto con la manga, 3.4); asientos diferenciales (3.5); corte del encadenado mal informado (corregido, 7); sobrecarga alternada (5.1); hasta 5 % de peso sin contar (columnas y antepechos, no cambia ningún veredicto); la atadura aplasta la madera (planchuela, 5.4).
+Hallazgos de la revisión y qué se hizo: torsión (corregido; desde el 13 de diciembre ya no hay voladizos, 4.2); camino del viento por el techo (pedido como diafragma, 5.4); columnas solas frente al viento (ya se contaba con los muros, 6); tirón de la arcilla sin mayorar (mayorado ahora y resuelto con la manga, 3.4); asientos diferenciales (3.5); corte del encadenado mal informado (corregido, 7); sobrecarga alternada (5.1); hasta 5 % de peso sin contar (columnas y antepechos, no cambia ningún veredicto); la atadura aplasta la madera (planchuela, 5.4).
 
 ## 11. Cargas y supuestos
 
@@ -330,7 +327,7 @@ Hallazgos de la revisión y qué se hizo: torsión (corregido, 4.2); camino del 
 | Rigidez de vigas y encadenado | 35 % de la sin fisurar | CIRSOC 201 |
 | Suelo firme | su de 75, 150 y 300 kPa | Rango de la zona: no hay dato del lote |
 
-Peso total que baja a los pilotines: 454 kN (46,3 t), 349 kN de peso propio y 105 de sobrecarga de techo. El piso es un contrapiso sobre relleno compactado que no carga las vigas; si alguna vez se hace losa apoyada en las vigas, este análisis deja de valer.
+Peso total que baja a los pilotines: 437 kN (44,6 t), 332 kN de peso propio y 105 de sobrecarga de techo. El piso es un contrapiso sobre relleno compactado que no carga las vigas; si alguna vez se hace losa apoyada en las vigas, este análisis deja de valer.
 
 ## 12. Lo que falta para que no quede ninguna duda
 

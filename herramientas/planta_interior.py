@@ -30,12 +30,13 @@ def tramos(a, b, huecos):
         cur = h1
     if b > cur+1e-6: out.append((cur, b))
     return out
-rajas = [(1.2+1.2*i, 1.8+1.2*i) for i in range(4)]            # un vano entre tirantes si, uno no
+rajas = [(1.2, 3.0), (3.6, 5.4)]            # cocina: dos ventanas horizontales sobre la mesada (pedido del 2026-12-13; antes 4 rajas verticales)
 MY = {0: [(-E_, 5.775, [(1.8, 3.0)])], 12.6: [(-E_, 5.775, [(0.3, 2.1), (3.45, 5.25)])],
       7.2: [(-E_, 1.875, []), (2.925, 5.775, [(3.75, 4.95)])], 9.6: [(-E_, 1.875, []), (2.925, 5.775, [(3.15, 3.75), (4.95, 5.55)])],
-      10.5: [(1.725, 3.075, [])], 11.4: [(1.425, 2.325, [])]}
+      10.5: [(1.725, 3.075, [])], 11.4: [(1.425, 2.325, [])],
+      6.3: [(0.825, 1.725, [])]}      # cubículo de heladera y calefón: pared perpendicular a la barra, del ancho de la barra (pedido del 2026-12-13)
 MX = {0: [(E_, 7.125, rajas), (9.675, 12.525, [])], 5.70: [(E_, 7.125, [(0.6, 1.8), (2.4, 3.6), (4.2, 6.6)]), (9.675, 12.525, [])],
-      1.80: [(6.3, 7.125, [])], 0.45: [(6.3, 7.125, [])], 2.40: [(10.575, 12.525, [])]}
+      1.80: [(6.225, 7.125, [])], 2.40: [(10.575, 12.525, [])]}
 rects = []
 for x, l in MY.items():
     for a, b, h in l: rects += [(x-E_, y0, x+E_, y1) for y0, y1 in tramos(a, b, h)]
@@ -64,7 +65,7 @@ def vx(y, x0, x1, parte=()):
 def vy(x, y0, y1, parte=()):
     R(x-E_, y0, x+E_, y1); L((x, y0), (x, y1))
     for m in parte: L((x-E_, m), (x+E_, m))
-for a, b in rajas: vx(0, a, b)
+for a, b in rajas: vx(0, a, b, ((a+b)/2,))
 vx(1.80, 7.275, 9.525, (7.8, 8.4, 9.0)); hoja(7.8, 1.80, 360, 270); hoja(9.0, 1.80, 180, 270)        # entrada
 vx(3.00, 7.275, 9.525, (7.8, 8.4, 9.0))                                                          # paño fijo al patio
 vy(7.2, 3.75, 4.95, (4.35,)); hoja(7.2, 3.75, 90, 0); hoja(7.2, 4.95, 270, 360)   # centrada en el patio (eje 4,35), igual que las del dormitorio             # salida del estar al patio
@@ -82,9 +83,9 @@ for cx, cy, r in ((2.57, 1.15, 0.09), (2.83, 1.15, 0.07), (2.57, 1.40, 0.07), (2
 for xt in (3.3, 4.8): txt(xt, 1.25, "mesada")
 txt(1.8, 1.25, "barra")
 for cx, cy in ((1.5, 1.95), (2.1, 1.95), (1.5, 0.60), (2.1, 0.60)): circ(cx, cy, 0.18)
-R(6.375, 0.675, 7.125, 1.575); L((6.375, 0.675), (7.125, 1.575)); txt(6.75, 1.30, "heladera")      # abre hacia la isla, entre dos muros paralelos a la circulación
-C.append(("arc", {"center": P(6.375, 0.675), "radius": 0.45, "start": 90, "end": 180})); C.append(("arc", {"center": P(6.375, 1.575), "radius": 0.45, "start": 180, "end": 270}))
-R(6.3, 0.075, 7.125, 0.375); L((6.3, 0.075), (7.125, 0.375)); L((6.3, 0.375), (7.125, 0.075)); txt(5.85, 0.20, "despensero extraible")
+R(6.40, 1.025, 7.10, 1.725); L((6.40, 1.025), (7.10, 1.725)); txt(6.75, 1.40, "heladera")      # cubículo: la heladera (hasta 70 de ancho) contra el tabique norte, abre hacia el sur
+C.append(("arc", {"center": P(7.10, 1.025), "radius": 0.70, "start": 180, "end": 270}))
+R(6.55, 0.075, 6.95, 0.325); txt(6.75, 0.40, "calefon")                                          # calefón de tiro balanceado en el muro sur (exterior)
 capa("M-ESTAR")
 for x0 in (0.45, 2.85): R(x0, 3.00, x0+0.90, 5.25); R(x0+0.12, 3.12, x0+0.78, 5.13); txt(x0+0.45, 4.1, "sillon chester", 1.5708)
 R(1.80, 3.75, 2.40, 4.50); txt(2.10, 4.10, "mesita")

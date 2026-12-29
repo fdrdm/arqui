@@ -10,17 +10,17 @@
 - **Peso**: 31,1 kg/m, unos 230 kg el tramo.
 - **Pendiente antes de comprar**: que quien firme la estructura confirme la sección y el apoyo de cada punta (placa y 2 bulones sobre la columna; 1,3 t por apoyo). Según el análisis del 7/12/2026 verifica (flecha 20 mm contra 24 admitidos), pero **solo si cada tirante va fijado al ala de arriba**: suelto no alcanza.
 
-## Estructura de hormigón (cómputo de las láminas E1 a E5, 7/12/2026)
+## Estructura de hormigón (cómputo de las láminas E1 a E5, 13/12/2026)
 
 Lo que falta comprar descontando lo que ya hay (55 bolsas de cemento, 6 t de arena, 6 t de piedra, 12 barras de Ø10, 70 de Ø8, 15 de Ø6 y 30 de Ø4,2). Sale de `python3 herramientas/estructura.py`; si cambia la estructura, cambia esta lista.
 
 | Material | Falta |
 |---|---|
-| Cemento, bolsas de 25 kg | 85 |
-| Hierro Ø10, barras de 12 m | 56 |
-| Hierro Ø6, barras de 12 m | 105 |
-| Piedra | 3,9 t |
-| Arena | 0,9 t |
+| Cemento, bolsas de 25 kg | 83 |
+| Hierro Ø10, barras de 12 m | 55 |
+| Hierro Ø6, barras de 12 m | 103 |
+| Piedra | 3,8 t |
+| Arena | 0,8 t |
 | Telgopor de 5 cm (bajo las vigas de fundación) | 11 planchas de 1 × 1 m (9,2 m²) |
 | Polietileno de 200 micrones (doble manga de los 26 pilotines, de 0,00 a −2,00) | unos 100 m² |
 | Planchuela de 3 × 25 mm (una por atadura del techo, 47) | unos 8 m |
