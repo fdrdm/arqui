@@ -533,6 +533,32 @@ window.DATOS = {
  },
  "commits": [
   {
+   "id": "5947443",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-29T14:41:48-03:00",
+   "asunto": "Renders con Cycles (vidrios transparentes, para la IA) con teles, biblioteca y barra nuevas",
+   "detalle": "",
+   "archivos": 54,
+   "areas": [
+    [
+     "sitio",
+     42
+    ],
+    [
+     "renders",
+     10
+    ],
+    [
+     "modelo 3D",
+     1
+    ],
+    [
+     "otros",
+     1
+    ]
+   ]
+  },
+  {
    "id": "9ebf89e",
    "autor": "Federico Domenici",
    "fecha": "2026-12-29T14:21:00-03:00",
@@ -854,6 +880,33 @@ window.DATOS = {
   }
  ],
  "linea": [
+  {
+   "tipo": "cambio",
+   "fecha": "2026-12-29T14:41:48-03:00",
+   "titulo": "Renders con Cycles (vidrios transparentes, para la IA) con teles, biblioteca y barra nuevas",
+   "texto": "",
+   "autor": "Federico Domenici",
+   "id": "5947443",
+   "areas": [
+    [
+     "sitio",
+     42
+    ],
+    [
+     "renders",
+     10
+    ],
+    [
+     "modelo 3D",
+     1
+    ],
+    [
+     "otros",
+     1
+    ]
+   ],
+   "archivos": 54
+  },
   {
    "tipo": "cambio",
    "fecha": "2026-12-29T14:21:00-03:00",
@@ -1934,10 +1987,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   10
+   11
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-29T14:41:48-03:00"
+ "generado": "2026-12-29T14:41:49-03:00"
 };
