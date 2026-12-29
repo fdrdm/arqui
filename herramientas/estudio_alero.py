@@ -302,6 +302,8 @@ lz = bpy.data.lights.new('Luz dormitorio', 'POINT'); lz.energy = 50; lz.shadow_s
 lo = bpy.data.objects.new('Luz dormitorio', lz); lo.location = (10.6, 1.4, 0.9); bpy.context.collection.objects.link(lo)
 EXP = {'08_esquina_adentro': 0.0, '05_interior_esquina': 2.2, '06_interior_muro_oeste': 2.2, '07_entrada': 0.4}
 EXP.update({n: 0.5 for n in ('06_cocina_barra', '07_estar_desde_comedor', '08_living', '09_comedor', '10_pasillo', '11_dormitorio', '12_dormitorio_al_patio', '13_bano', '14_bano_toallero')} if os.environ.get('VISTAS') == 'anteriores' else {})
+if os.environ.get('VISTAS') == 'anteriores' and os.environ.get('MOTOR') != 'eevee':      # en Cycles los interiores salen más oscuros (2026-12-29)
+    EXP.update({n: 1.5 for n in ('06_cocina_barra', '07_estar_desde_comedor', '08_living', '09_comedor', '10_pasillo', '11_dormitorio', '12_dormitorio_al_patio')}); EXP['05_patio'] = 0.8
 SOLO = sys.argv[sys.argv.index('--')+2].split(',') if '--' in sys.argv and len(sys.argv) > sys.argv.index('--')+2 else None
 s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'GPU'; s.cycles.samples = 64; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = 0.08
 s.cycles.use_denoising = True

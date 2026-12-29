@@ -68,7 +68,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Frente",
-   "fecha": "2026-12-29T14:10:55-03:00"
+   "fecha": "2026-12-29T14:21:00-03:00"
   },
   {
    "img": "img/render_02.jpg?v=99ece902",
@@ -76,7 +76,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Cara noroeste y expansión",
-   "fecha": "2026-12-29T14:11:40-03:00"
+   "fecha": "2026-12-29T14:21:00-03:00"
   },
   {
    "img": "img/render_03.jpg?v=2a89c8c9",
@@ -84,7 +84,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Contrafrente",
-   "fecha": "2026-12-29T14:12:38-03:00"
+   "fecha": "2026-12-29T14:21:00-03:00"
   },
   {
    "img": "img/render_04.jpg?v=6b327eef",
@@ -92,87 +92,87 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Cara este",
-   "fecha": "2026-12-29T14:13:20-03:00"
+   "fecha": "2026-12-29T14:21:00-03:00"
   },
   {
-   "img": "img/render_05.jpg?v=f6ef1741",
-   "mini": "img/m_render_05.jpg?v=f6ef1741",
+   "img": "img/render_05.jpg?v=eb0c8e79",
+   "mini": "img/m_render_05.jpg?v=eb0c8e79",
    "w": 1600,
    "h": 1000,
    "titulo": "Patio interior",
-   "fecha": "2026-12-29T14:15:04-03:00"
+   "fecha": "2026-12-29T14:31:26-03:00"
   },
   {
-   "img": "img/render_06.jpg?v=1eec1a35",
-   "mini": "img/m_render_06.jpg?v=1eec1a35",
+   "img": "img/render_06.jpg?v=ec245973",
+   "mini": "img/m_render_06.jpg?v=ec245973",
    "w": 1600,
    "h": 1000,
    "titulo": "Cocina y barra",
-   "fecha": "2026-12-29T14:16:28-03:00"
+   "fecha": "2026-12-29T14:32:45-03:00"
   },
   {
-   "img": "img/render_07.jpg?v=116db38d",
-   "mini": "img/m_render_07.jpg?v=116db38d",
+   "img": "img/render_07.jpg?v=042afea0",
+   "mini": "img/m_render_07.jpg?v=042afea0",
    "w": 1600,
    "h": 1000,
    "titulo": "Estar desde el comedor",
-   "fecha": "2026-12-29T14:17:51-03:00"
+   "fecha": "2026-12-29T14:34:06-03:00"
   },
   {
-   "img": "img/render_08.jpg?v=4b7414f8",
-   "mini": "img/m_render_08.jpg?v=4b7414f8",
+   "img": "img/render_08.jpg?v=a9ec8cae",
+   "mini": "img/m_render_08.jpg?v=a9ec8cae",
    "w": 1600,
    "h": 1000,
    "titulo": "Living",
-   "fecha": "2026-12-29T14:19:12-03:00"
+   "fecha": "2026-12-29T14:35:26-03:00"
   },
   {
-   "img": "img/render_09.jpg?v=577823c9",
-   "mini": "img/m_render_09.jpg?v=577823c9",
+   "img": "img/render_09.jpg?v=2d31571e",
+   "mini": "img/m_render_09.jpg?v=2d31571e",
    "w": 1600,
    "h": 1000,
    "titulo": "Comedor",
-   "fecha": "2026-12-29T13:55:36-03:00"
+   "fecha": "2026-12-29T14:36:51-03:00"
   },
   {
-   "img": "img/render_10.jpg?v=a6a177cd",
-   "mini": "img/m_render_10.jpg?v=a6a177cd",
+   "img": "img/render_10.jpg?v=102774f9",
+   "mini": "img/m_render_10.jpg?v=102774f9",
    "w": 1600,
    "h": 1000,
    "titulo": "Pasillo vidriado",
-   "fecha": "2026-12-29T13:55:36-03:00"
+   "fecha": "2026-12-29T14:38:32-03:00"
   },
   {
-   "img": "img/render_11.jpg?v=8f6f26d2",
-   "mini": "img/m_render_11.jpg?v=8f6f26d2",
+   "img": "img/render_11.jpg?v=1a3ecc40",
+   "mini": "img/m_render_11.jpg?v=1a3ecc40",
    "w": 1600,
    "h": 1000,
    "titulo": "Dormitorio",
-   "fecha": "2026-12-29T13:55:36-03:00"
+   "fecha": "2026-12-29T14:39:58-03:00"
   },
   {
-   "img": "img/render_12.jpg?v=e3baf544",
-   "mini": "img/m_render_12.jpg?v=e3baf544",
+   "img": "img/render_12.jpg?v=3d60db05",
+   "mini": "img/m_render_12.jpg?v=3d60db05",
    "w": 1600,
    "h": 1000,
    "titulo": "Dormitorio hacia el patio",
-   "fecha": "2026-12-29T13:55:36-03:00"
+   "fecha": "2026-12-29T14:41:19-03:00"
   },
   {
-   "img": "img/render_13.jpg?v=93f71a52",
-   "mini": "img/m_render_13.jpg?v=93f71a52",
+   "img": "img/render_13.jpg?v=40966424",
+   "mini": "img/m_render_13.jpg?v=40966424",
    "w": 1600,
    "h": 1000,
    "titulo": "Baño",
-   "fecha": "2026-12-29T13:55:36-03:00"
+   "fecha": "2026-12-29T14:27:17-03:00"
   },
   {
-   "img": "img/render_14.jpg?v=5552407e",
-   "mini": "img/m_render_14.jpg?v=5552407e",
+   "img": "img/render_14.jpg?v=502669aa",
+   "mini": "img/m_render_14.jpg?v=502669aa",
    "w": 1600,
    "h": 1000,
    "titulo": "Baño, ducha y toallero",
-   "fecha": "2026-12-29T13:55:36-03:00"
+   "fecha": "2026-12-29T14:29:04-03:00"
   }
  ],
  "ia": [
@@ -290,8 +290,8 @@ window.DATOS = {
    "v": 1798564480,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T14:14:40-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T14:21:00-03:00",
+   "sin_subir": false
   },
   {
    "n": "A2",
@@ -381,8 +381,8 @@ window.DATOS = {
    "v": 1798564486,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T14:14:46-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T14:21:00-03:00",
+   "sin_subir": false
   },
   {
    "n": "A9",
@@ -394,8 +394,8 @@ window.DATOS = {
    "v": 1798564486,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T14:14:46-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T14:21:00-03:00",
+   "sin_subir": false
   },
   {
    "n": "A10",
@@ -407,8 +407,8 @@ window.DATOS = {
    "v": 1798564487,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T14:14:47-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T14:21:00-03:00",
+   "sin_subir": false
   },
   {
    "n": "E1",
@@ -529,9 +529,39 @@ window.DATOS = {
   "glb": "modelo/casa.glb?v=ed0ba910",
   "kb": 1962,
   "origen": "estudio_alero.blend",
-  "fecha": "2026-12-29T14:10:15-03:00"
+  "fecha": "2026-12-29T14:41:19-03:00"
  },
  "commits": [
+  {
+   "id": "9ebf89e",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-29T14:21:00-03:00",
+   "asunto": "Teles, biblioteca, barra libre abajo, cocina con horno, tabique de la ducha e inodoro",
+   "detalle": "- Living: sin el chester de la pared oeste; biblioteca de 35 cm con tele de 55\".\n- Dormitorio: tele de 49\" entre P6 y P7, frente a la cama.\n- Barra libre abajo para las banquetas; cocina de 60 con horno.\n- Baño: tabique de la instalación junto a la ducha (mampara solo al frente) e inodoro redondeado.\n- Revoque con grano fino; planta A1 con los muebles nuevos.\n- La mampostería usa su propia capa de textos (MA-TEXTO): la planta y los alzados se borraban los textos.",
+   "archivos": 77,
+   "areas": [
+    [
+     "sitio",
+     53
+    ],
+    [
+     "documentos",
+     13
+    ],
+    [
+     "renders",
+     9
+    ],
+    [
+     "dibujos",
+     1
+    ],
+    [
+     "modelo 3D",
+     1
+    ]
+   ]
+  },
   {
    "id": "09c1aa5",
    "autor": "Federico Domenici",
@@ -826,6 +856,37 @@ window.DATOS = {
  "linea": [
   {
    "tipo": "cambio",
+   "fecha": "2026-12-29T14:21:00-03:00",
+   "titulo": "Teles, biblioteca, barra libre abajo, cocina con horno, tabique de la ducha e inodoro",
+   "texto": "- Living: sin el chester de la pared oeste; biblioteca de 35 cm con tele de 55\".\n- Dormitorio: tele de 49\" entre P6 y P7, frente a la cama.\n- Barra libre abajo para las banquetas; cocina de 60 con horno.\n- Baño: tabique de la instalación junto a la ducha (mampara solo al frente) e inodoro redondeado.\n- Revoque con grano fino; planta A1 con los muebles nuevos.\n- La mampostería usa su propia capa de textos (MA-TEXTO): la planta y los alzados se borraban los textos.",
+   "autor": "Federico Domenici",
+   "id": "9ebf89e",
+   "areas": [
+    [
+     "sitio",
+     53
+    ],
+    [
+     "documentos",
+     13
+    ],
+    [
+     "renders",
+     9
+    ],
+    [
+     "dibujos",
+     1
+    ],
+    [
+     "modelo 3D",
+     1
+    ]
+   ],
+   "archivos": 77
+  },
+  {
+   "tipo": "cambio",
    "fecha": "2026-12-29T13:55:36-03:00",
    "titulo": "Encadenado subido, mampostería ladrillo por ladrillo, personas de escala y sol en el visor",
    "texto": "- Encadenado de +2,785 a +2,985 en toda la casa (tope: asiento del IPN) para la puerta\n  de entrada de 2,20; vanos a 2,285 del piso y antepechos de las ventanas compradas subidos.\n- Alzados de mampostería A8-A10 dibujados ladrillo por ladrillo: 12 hiladas de hueco,\n  común abajo y arriba del encadenado, rebaje para las vigas de madera.\n- Planilla de vanos, estructura E3-E8, cortes, replanteo, cálculo e informe actualizados.\n- Maqueta: dos personas de 1,85 m, renders en renders/2026-12-29.\n- Visor 3D: texturas dibujadas con medida real, aristas, colores de madera corregidos\n  y control del sol por estación y hora (Arana, UTC-3).\n- Renders con IA del 28/12, carpinterías nuevas, columnas como en obra, sin P10.",
@@ -862,8 +923,8 @@ window.DATOS = {
   {
    "tipo": "renders",
    "fecha": "2026-12-29T13:45:00-03:00",
-   "titulo": "Encadenado subido",
-   "texto": "El encadenado sube 23,5 cm en toda la casa (+2,785 a +2,985) para que entre la puerta de entrada de 2,20: las puertas llegan a 2,285 del piso y las ventanas compradas suben con el dintel. Los muros, dibujados ladrillo por ladrillo en las láminas A8 a A10. Con dos personas de 1,85 m (en la puerta de entrada y junto a la ventana del dormitorio) para ver la escala.",
+   "titulo": "Encadenado subido, teles y biblioteca",
+   "texto": "El encadenado sube 23,5 cm en toda la casa (+2,785 a +2,985) para que entre la puerta de entrada de 2,20; las ventanas compradas suben con el dintel. Biblioteca con tele en el living (sale el chester de la pared), tele en el dormitorio entre las puertas al patio, barra libre abajo con cocina con horno, tabique de la instalación en la ducha e inodoro nuevo. Dos personas de 1,85 m para la escala. Renderizado con Cycles: por los vidrios se ve lo de atrás, listos para pasar por la IA.",
    "medios": [
     {
      "img": "img/linea/renders_2026_12_29_01.jpg",
@@ -1873,10 +1934,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   9
+   10
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-29T14:19:54-03:00"
+ "generado": "2026-12-29T14:41:48-03:00"
 };
