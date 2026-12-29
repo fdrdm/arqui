@@ -26,7 +26,7 @@ def q(L):
     try: return json.loads(r['result']['content'][0]['text'])['entities']
     except Exception: return []
 
-CAPAS = {"M-LADRILLO": "8", "M-COMUN": "9", "M-HORMIGON": "5", "M-RELLENO": "8", "M-VANOS": "1", "M-MADERA": "32", "M-COTAS": "7", "M-TEXTO": "7"}
+CAPAS = {"M-LADRILLO": "8", "M-COMUN": "9", "M-HORMIGON": "5", "M-RELLENO": "8", "M-VANOS": "1", "M-MADERA": "32", "M-COTAS": "7", "MA-TEXTO": "7"}
 _hay = [l["name"] for l in json.loads(llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "inspect_drawing", "arguments": {}}}])[1]["result"]["content"][0]["text"])["layers"]]
 lote([("layer.new", {"name": n, "color": c}) for n, c in CAPAS.items() if n not in _hay])
 viejos = [e['handle'] for n in CAPAS for e in q(n)]
@@ -153,11 +153,11 @@ def alzado(clave, dx, eje, c, u0, u1, nombre, visto, extremos, textos=True):
                 zv = max(base, NPT+ant)
                 if zv > base+1e-6: aparejo(d, va, vb, base, zv, Z_COM, H_HUECO, HUECO[0], HUECO[1], u0, "M-LADRILLO")        # antepecho
             cur = max(cur, vb)
-        if tab(a, b): d.capa("M-TEXTO"); d.T((a+b)/2, NPT+0.10, "tabique del 8", 0.06, "C", 90 if b-a < 0.5 else 0)
+        if tab(a, b): d.capa("MA-TEXTO"); d.T((a+b)/2, NPT+0.10, "tabique del 8", 0.06, "C", 90 if b-a < 0.5 else 0)
     # vanos
     for k, va, vb, ant in vanos:
         zv = max(Z_COM, NPT+ant); d.capa("M-VANOS"); d.R(va, zv, vb, Z_DIN); d.L((va, zv), (vb, Z_DIN)); d.L((va, Z_DIN), (vb, zv))
-        d.capa("M-TEXTO"); m = (va+vb)/2; zt = (zv+Z_DIN)/2
+        d.capa("MA-TEXTO"); m = (va+vb)/2; zt = (zv+Z_DIN)/2
         if k != "--" and vb-va >= 0.9:
             d.T(m, zt+0.10, k, 0.13, "C"); d.T(m, zt-0.08, f"{cm(vb-va)} x {cm(DINTEL-ant)}", 0.08, "C")
             if ant: d.T(m, zt-0.22, f"antepecho {cm(ant)}", 0.07, "C")
@@ -204,11 +204,11 @@ def alzado(clave, dx, eje, c, u0, u1, nombre, visto, extremos, textos=True):
     for a, b, z0, z1, cp, t in huecos_arriba:
         d.capa(cp); d.R(a, z0, b, z1)
         if t:
-            d.capa("M-TEXTO")
+            d.capa("MA-TEXTO")
             for i_, t_ in enumerate(t.split("|")): d.T((a+b)/2, (Z_DIN-0.20 if eje == "y" else z1+0.20)-0.11*i_, t_, 0.07, "C")
         if cp == "M-MADERA" and any(z0 < zt-1e-6 and a < bb and aa < b for aa, bb, zt in enc):            # la viga de madera se apoya sobre el encadenado
             zt_ = max(zt for aa, bb, zt in enc if a < bb and aa < b)
-            d.capa("M-TEXTO")
+            d.capa("MA-TEXTO")
             if eje == "y": d.T((a+b)/2, Z_DIN-0.45, f"rebaje de {round((zt_-z0)*100+0.5)} cm en el encadenado", 0.07, "C"); d.T((a+b)/2, Z_DIN-0.56, "bajo cada apoyo de la viga", 0.07, "C")
             else: d.T(a, z1+0.45, f"viga de madera: rebaje de {round((zt_-z0)*100+0.5)} cm en el encadenado", 0.07, "L")
     if eje == "y":
@@ -223,7 +223,7 @@ def alzado(clave, dx, eje, c, u0, u1, nombre, visto, extremos, textos=True):
     zenc = max(zt for *_, zt in enc) if enc else Z_DIN
     d.cota_z(sorted({0, Z_VF[1], Z_COM, Z_DIN, zenc, round(tope(u0), 3)}), u0-0.45)
     d.cota_z(sorted({zenc, round(tope(u1), 3)}), u1+0.35, lado=1)
-    d.capa("M-TEXTO")
+    d.capa("MA-TEXTO")
     if textos: d.T(u0-0.95, Z_COM+0.02, "+0,51 capa aisladora", 0.07, "R"); d.T(u0-0.95, Z_DIN-0.04, f"+{cm(Z_DIN)} fondo del encadenado", 0.07, "R")
     if textos: d.T(u0-0.95, zenc-0.04, f"+{cm(zenc)} arriba del encadenado", 0.07, "R")
     # altura del ladrillo arriba del encadenado en cada columna y en las puntas: lo que el albañil marca para tirar el hilo
@@ -233,7 +233,7 @@ def alzado(clave, dx, eje, c, u0, u1, nombre, visto, extremos, textos=True):
             if any(a-1e-6 <= u <= b+1e-6 for a, b, _ in enc):
                 za = next(zt for a, b, zt in enc if a-1e-6 <= u <= b+1e-6)
                 d.T(u+0.03, za+0.05, f"{round((tope(u)-za)*100)} cm", 0.07, "L" if u < (u0+u1)/2 else "R", 90 if eje == "x" else 0)
-    d.capa("M-TEXTO"); d.L((u0-0.3, 0), (u1+0.3, 0))
+    d.capa("MA-TEXTO"); d.L((u0-0.3, 0), (u1+0.3, 0))
     d.T((u0+u1)/2, max(tope(u0), tope(u1))+0.45, nombre, 0.18 if textos else 0.11, "C"); d.T((u0+u1)/2, max(tope(u0), tope(u1))+0.25, visto, 0.08, "C")
     d.T(u0, -1.0, extremos[0], 0.09, "L"); d.T(u1, -1.0, extremos[1], 0.09, "R")
 
@@ -265,7 +265,7 @@ notas = ["NOTAS PARA LA MAMPOSTERIA",
          "5. Dejar los huecos: canes de 2x6 en los muros oeste y este, IPN 220 en los muros oeste y 7,20 (apoya arriba del encadenado), vigas de madera de la entrada y el patio (entran 25 cm en cada muro).",
          "   Arriba del encadenado: en los muros parejos, hiladas enteras de hueco y el resto en comun; en los muros en pendiente, todo comun (se corta contra el hilo). Gris oscuro = comun.",
          "6. Cotas en metros. Alturas desde el terreno natural (0,00); el piso terminado queda a +0,50. Las medidas de los vanos estan tambien en la planilla de la lamina A7."]
-K.capa("M-TEXTO")
+K.capa("MA-TEXTO")
 for i, t in enumerate(notas): K.T(0, -0.235*i, t, 0.14 if i == 0 else 0.10)
 
 r = lote(C+[("layer.current", {"name": "A-MUROS"})])

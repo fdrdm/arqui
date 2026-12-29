@@ -63,68 +63,68 @@ window.DATOS = {
  ],
  "renders": [
   {
-   "img": "img/render_01.jpg?v=219f07e8",
-   "mini": "img/m_render_01.jpg?v=219f07e8",
+   "img": "img/render_01.jpg?v=175549ce",
+   "mini": "img/m_render_01.jpg?v=175549ce",
    "w": 1600,
    "h": 1000,
    "titulo": "Frente",
-   "fecha": "2026-12-29T13:54:11-03:00"
+   "fecha": "2026-12-29T14:10:55-03:00"
   },
   {
-   "img": "img/render_02.jpg?v=eedd6676",
-   "mini": "img/m_render_02.jpg?v=eedd6676",
+   "img": "img/render_02.jpg?v=99ece902",
+   "mini": "img/m_render_02.jpg?v=99ece902",
    "w": 1600,
    "h": 1000,
    "titulo": "Cara noroeste y expansión",
-   "fecha": "2026-12-29T13:52:07-03:00"
+   "fecha": "2026-12-29T14:11:40-03:00"
   },
   {
-   "img": "img/render_03.jpg?v=c37bd49a",
-   "mini": "img/m_render_03.jpg?v=c37bd49a",
+   "img": "img/render_03.jpg?v=2a89c8c9",
+   "mini": "img/m_render_03.jpg?v=2a89c8c9",
    "w": 1600,
    "h": 1000,
    "titulo": "Contrafrente",
-   "fecha": "2026-12-29T13:52:08-03:00"
+   "fecha": "2026-12-29T14:12:38-03:00"
   },
   {
-   "img": "img/render_04.jpg?v=c508beb8",
-   "mini": "img/m_render_04.jpg?v=c508beb8",
+   "img": "img/render_04.jpg?v=6b327eef",
+   "mini": "img/m_render_04.jpg?v=6b327eef",
    "w": 1600,
    "h": 1000,
    "titulo": "Cara este",
-   "fecha": "2026-12-29T13:52:08-03:00"
+   "fecha": "2026-12-29T14:13:20-03:00"
   },
   {
-   "img": "img/render_05.jpg?v=3a86007f",
-   "mini": "img/m_render_05.jpg?v=3a86007f",
+   "img": "img/render_05.jpg?v=f6ef1741",
+   "mini": "img/m_render_05.jpg?v=f6ef1741",
    "w": 1600,
    "h": 1000,
    "titulo": "Patio interior",
-   "fecha": "2026-12-29T13:52:09-03:00"
+   "fecha": "2026-12-29T14:15:04-03:00"
   },
   {
-   "img": "img/render_06.jpg?v=9e10c1b3",
-   "mini": "img/m_render_06.jpg?v=9e10c1b3",
+   "img": "img/render_06.jpg?v=1eec1a35",
+   "mini": "img/m_render_06.jpg?v=1eec1a35",
    "w": 1600,
    "h": 1000,
    "titulo": "Cocina y barra",
-   "fecha": "2026-12-29T13:52:10-03:00"
+   "fecha": "2026-12-29T14:16:28-03:00"
   },
   {
-   "img": "img/render_07.jpg?v=dc07e802",
-   "mini": "img/m_render_07.jpg?v=dc07e802",
+   "img": "img/render_07.jpg?v=116db38d",
+   "mini": "img/m_render_07.jpg?v=116db38d",
    "w": 1600,
    "h": 1000,
    "titulo": "Estar desde el comedor",
-   "fecha": "2026-12-29T13:52:10-03:00"
+   "fecha": "2026-12-29T14:17:51-03:00"
   },
   {
-   "img": "img/render_08.jpg?v=f022f1d6",
-   "mini": "img/m_render_08.jpg?v=f022f1d6",
+   "img": "img/render_08.jpg?v=4b7414f8",
+   "mini": "img/m_render_08.jpg?v=4b7414f8",
    "w": 1600,
    "h": 1000,
    "titulo": "Living",
-   "fecha": "2026-12-29T13:52:11-03:00"
+   "fecha": "2026-12-29T14:19:12-03:00"
   },
   {
    "img": "img/render_09.jpg?v=577823c9",
@@ -132,7 +132,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Comedor",
-   "fecha": "2026-12-29T13:52:12-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/render_10.jpg?v=a6a177cd",
@@ -140,7 +140,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Pasillo vidriado",
-   "fecha": "2026-12-29T13:52:12-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/render_11.jpg?v=8f6f26d2",
@@ -148,7 +148,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Dormitorio",
-   "fecha": "2026-12-29T13:52:13-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/render_12.jpg?v=e3baf544",
@@ -156,7 +156,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Dormitorio hacia el patio",
-   "fecha": "2026-12-29T13:52:13-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/render_13.jpg?v=93f71a52",
@@ -164,7 +164,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Baño",
-   "fecha": "2026-12-29T13:52:14-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/render_14.jpg?v=5552407e",
@@ -172,7 +172,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Baño, ducha y toallero",
-   "fecha": "2026-12-29T13:52:15-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   }
  ],
  "ia": [
@@ -182,7 +182,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Frente",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/ia_02.jpg?v=66db314b",
@@ -190,7 +190,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Cara noroeste y expansión",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/ia_03.jpg?v=a47841b7",
@@ -198,7 +198,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Contrafrente",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/ia_04.jpg?v=60bf1860",
@@ -206,7 +206,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Cara este",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/ia_05.jpg?v=7b97cbd0",
@@ -214,7 +214,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Cocina y barra",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/ia_06.jpg?v=7eb31363",
@@ -222,7 +222,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Estar desde el comedor",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/ia_07.jpg?v=f7830b49",
@@ -230,7 +230,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Living",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/ia_08.jpg?v=9b084dea",
@@ -238,7 +238,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Comedor",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/ia_09.jpg?v=0d1f5818",
@@ -246,7 +246,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Dormitorio",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   },
   {
    "img": "img/ia_10.jpg?v=e6aaaf3b",
@@ -254,7 +254,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Dormitorio hacia el patio",
-   "fecha": "2026-12-29T02:14:41-03:00"
+   "fecha": "2026-12-29T13:55:36-03:00"
   }
  ],
  "dibujos": [
@@ -287,10 +287,10 @@ window.DATOS = {
    "mini": "laminas/m_A1.png",
    "pdf": "laminas/A1.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562380,
+   "v": 1798564480,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:40-03:00",
+   "fecha": "2026-12-29T14:14:40-03:00",
    "sin_subir": true
   },
   {
@@ -300,11 +300,11 @@ window.DATOS = {
    "mini": "laminas/m_A2.png",
    "pdf": "laminas/A2.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562380,
+   "v": 1798564481,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:40-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "A3",
@@ -313,11 +313,11 @@ window.DATOS = {
    "mini": "laminas/m_A3.png",
    "pdf": "laminas/A3.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562380,
+   "v": 1798564481,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:40-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "A4",
@@ -326,11 +326,11 @@ window.DATOS = {
    "mini": "laminas/m_A4.png",
    "pdf": "laminas/A4.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562380,
+   "v": 1798564482,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:40-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "A5",
@@ -339,11 +339,11 @@ window.DATOS = {
    "mini": "laminas/m_A5.png",
    "pdf": "laminas/A5.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562380,
+   "v": 1798564482,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:40-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "A6",
@@ -352,11 +352,11 @@ window.DATOS = {
    "mini": "laminas/m_A6.png",
    "pdf": "laminas/A6.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562382,
+   "v": 1798564485,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:42-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "A7",
@@ -365,11 +365,11 @@ window.DATOS = {
    "mini": "laminas/m_A7.png",
    "pdf": "laminas/A7.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562382,
+   "v": 1798564485,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:42-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "A8",
@@ -378,10 +378,10 @@ window.DATOS = {
    "mini": "laminas/m_A8.png",
    "pdf": "laminas/A8.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562382,
+   "v": 1798564486,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:42-03:00",
+   "fecha": "2026-12-29T14:14:46-03:00",
    "sin_subir": true
   },
   {
@@ -391,10 +391,10 @@ window.DATOS = {
    "mini": "laminas/m_A9.png",
    "pdf": "laminas/A9.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562382,
+   "v": 1798564486,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:42-03:00",
+   "fecha": "2026-12-29T14:14:46-03:00",
    "sin_subir": true
   },
   {
@@ -404,10 +404,10 @@ window.DATOS = {
    "mini": "laminas/m_A10.png",
    "pdf": "laminas/A10.pdf",
    "grupo": "Arquitectura",
-   "v": 1798562383,
+   "v": 1798564487,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:43-03:00",
+   "fecha": "2026-12-29T14:14:47-03:00",
    "sin_subir": true
   },
   {
@@ -417,11 +417,11 @@ window.DATOS = {
    "mini": "laminas/m_E1.png",
    "pdf": "laminas/E1.pdf",
    "grupo": "Estructura",
-   "v": 1798562381,
+   "v": 1798564482,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:41-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "E2",
@@ -430,11 +430,11 @@ window.DATOS = {
    "mini": "laminas/m_E2.png",
    "pdf": "laminas/E2.pdf",
    "grupo": "Estructura",
-   "v": 1798562381,
+   "v": 1798564483,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:41-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "E3",
@@ -443,11 +443,11 @@ window.DATOS = {
    "mini": "laminas/m_E3.png",
    "pdf": "laminas/E3.pdf",
    "grupo": "Estructura",
-   "v": 1798562381,
+   "v": 1798564483,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:41-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "E4",
@@ -456,11 +456,11 @@ window.DATOS = {
    "mini": "laminas/m_E4.png",
    "pdf": "laminas/E4.pdf",
    "grupo": "Estructura",
-   "v": 1798562381,
+   "v": 1798564483,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:41-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "E5",
@@ -469,11 +469,11 @@ window.DATOS = {
    "mini": "laminas/m_E5.png",
    "pdf": "laminas/E5.pdf",
    "grupo": "Estructura",
-   "v": 1798562381,
+   "v": 1798564484,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:41-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "E6",
@@ -482,11 +482,11 @@ window.DATOS = {
    "mini": "laminas/m_E6.png",
    "pdf": "laminas/E6.pdf",
    "grupo": "Estructura",
-   "v": 1798562381,
+   "v": 1798564484,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:41-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "E7",
@@ -495,11 +495,11 @@ window.DATOS = {
    "mini": "laminas/m_E7.png",
    "pdf": "laminas/E7.pdf",
    "grupo": "Estructura",
-   "v": 1798562381,
+   "v": 1798564484,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:41-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   },
   {
    "n": "E8",
@@ -508,11 +508,11 @@ window.DATOS = {
    "mini": "laminas/m_E8.png",
    "pdf": "laminas/E8.pdf",
    "grupo": "Estructura",
-   "v": 1798562382,
+   "v": 1798564485,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-29T13:39:42-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "sin_subir": false
   }
  ],
  "juegos": [
@@ -526,12 +526,46 @@ window.DATOS = {
   }
  ],
  "modelo": {
-  "glb": "modelo/casa.glb?v=a69d54f5",
-  "kb": 1446,
+  "glb": "modelo/casa.glb?v=ed0ba910",
+  "kb": 1962,
   "origen": "estudio_alero.blend",
-  "fecha": "2026-12-29T13:54:12-03:00"
+  "fecha": "2026-12-29T14:10:15-03:00"
  },
  "commits": [
+  {
+   "id": "09c1aa5",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "asunto": "Encadenado subido, mampostería ladrillo por ladrillo, personas de escala y sol en el visor",
+   "detalle": "- Encadenado de +2,785 a +2,985 en toda la casa (tope: asiento del IPN) para la puerta\n  de entrada de 2,20; vanos a 2,285 del piso y antepechos de las ventanas compradas subidos.\n- Alzados de mampostería A8-A10 dibujados ladrillo por ladrillo: 12 hiladas de hueco,\n  común abajo y arriba del encadenado, rebaje para las vigas de madera.\n- Planilla de vanos, estructura E3-E8, cortes, replanteo, cálculo e informe actualizados.\n- Maqueta: dos personas de 1,85 m, renders en renders/2026-12-29.\n- Visor 3D: texturas dibujadas con medida real, aristas, colores de madera corregidos\n  y control del sol por estación y hora (Arana, UTC-3).\n- Renders con IA del 28/12, carpinterías nuevas, columnas como en obra, sin P10.",
+   "archivos": 398,
+   "areas": [
+    [
+     "sitio",
+     289
+    ],
+    [
+     "renders",
+     55
+    ],
+    [
+     "documentos",
+     48
+    ],
+    [
+     "otros",
+     4
+    ],
+    [
+     "dibujos",
+     1
+    ],
+    [
+     "modelo 3D",
+     1
+    ]
+   ]
+  },
   {
    "id": "d528a49",
    "autor": "Federico Domenici",
@@ -790,6 +824,41 @@ window.DATOS = {
   }
  ],
  "linea": [
+  {
+   "tipo": "cambio",
+   "fecha": "2026-12-29T13:55:36-03:00",
+   "titulo": "Encadenado subido, mampostería ladrillo por ladrillo, personas de escala y sol en el visor",
+   "texto": "- Encadenado de +2,785 a +2,985 en toda la casa (tope: asiento del IPN) para la puerta\n  de entrada de 2,20; vanos a 2,285 del piso y antepechos de las ventanas compradas subidos.\n- Alzados de mampostería A8-A10 dibujados ladrillo por ladrillo: 12 hiladas de hueco,\n  común abajo y arriba del encadenado, rebaje para las vigas de madera.\n- Planilla de vanos, estructura E3-E8, cortes, replanteo, cálculo e informe actualizados.\n- Maqueta: dos personas de 1,85 m, renders en renders/2026-12-29.\n- Visor 3D: texturas dibujadas con medida real, aristas, colores de madera corregidos\n  y control del sol por estación y hora (Arana, UTC-3).\n- Renders con IA del 28/12, carpinterías nuevas, columnas como en obra, sin P10.",
+   "autor": "Federico Domenici",
+   "id": "09c1aa5",
+   "areas": [
+    [
+     "sitio",
+     289
+    ],
+    [
+     "renders",
+     55
+    ],
+    [
+     "documentos",
+     48
+    ],
+    [
+     "otros",
+     4
+    ],
+    [
+     "dibujos",
+     1
+    ],
+    [
+     "modelo 3D",
+     1
+    ]
+   ],
+   "archivos": 398
+  },
   {
    "tipo": "renders",
    "fecha": "2026-12-29T13:45:00-03:00",
@@ -1804,10 +1873,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   8
+   9
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-29T13:55:11-03:00"
+ "generado": "2026-12-29T14:19:54-03:00"
 };

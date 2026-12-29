@@ -11,9 +11,15 @@ zb = lambda y: 2.80 + P*(y+E)                      # cara de abajo de los tirant
 def mat(n, col, rug=0.6, metal=0.0):
     m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; m.diffuse_color = (*col, 1)   # el visor web usa este color cuando el nodo tiene textura
     b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = rug; b.inputs['Metallic'].default_value = metal; return m
-REV = mat('Revoque', (0.86, 0.85, 0.82), 0.85); HOR = mat('Hormigon', (0.52, 0.52, 0.50), 0.8); MAD = mat('Madera', (0.36, 0.20, 0.09), 0.55)
+REV = mat('Revoque', (0.88, 0.87, 0.84), 0.9); HOR = mat('Hormigon', (0.52, 0.52, 0.50), 0.8); MAD = mat('Madera', (0.36, 0.20, 0.09), 0.55)
 MAC = mat('Machimbre', (0.62, 0.42, 0.22), 0.5); CHA = mat('Chapa', (0.55, 0.57, 0.58), 0.35, 0.9); PAS = mat('Pasto', (0.16, 0.26, 0.09), 0.95); ACE = mat('Acero', (0.18, 0.18, 0.19), 0.5, 0.8)
 
+def _revoque(m):                                    # revoque fino: grano que se ve de cerca, para que no se lea como ladrillo a la vista
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']; tc = nt.nodes.new('ShaderNodeTexCoord'); no = nt.nodes.new('ShaderNodeTexNoise')
+    no.inputs['Scale'].default_value = 900.0; no.inputs['Detail'].default_value = 4; nt.links.new(tc.outputs['Object'], no.inputs['Vector'])
+    bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = 0.12; bu.inputs['Distance'].default_value = 0.002
+    nt.links.new(no.outputs[0], bu.inputs['Height']); nt.links.new(bu.outputs['Normal'], b.inputs['Normal'])
+_revoque(REV)
 def caja(n, x0, y0, z0, x1, y1, z1, m, rx=0.0):
     bpy.ops.mesh.primitive_cube_add(size=1, location=((x0+x1)/2, (y0+y1)/2, (z0+z1)/2))
     o = bpy.context.object; o.name = n; o.scale = (abs(x1-x0), abs(y1-y0), abs(z1-z0)); o.rotation_euler.x = rx; o.data.materials.append(m); return o
@@ -149,21 +155,48 @@ def mesa4(n, x0, y0, x1, y1, alto, m, tapa=0.04, pata=0.05, mt=None):
 for n, a, b, c, d in (('Piso estar', E, E, 7.125, 5.625), ('Piso dormitorio', 9.675, E, 12.525, 5.625), ('Piso pasillo', 7.275, 1.725, 9.525, 3.075)):
     caja(n, a, b, Z0-0.012, c, d, Z0+0.002, PISO)
 # cocina: isla de 4,20 x 0,90 (barra al oeste, anafe, bacha), banquetas, heladera y calefón en el cubículo
-caja('Isla mueble', 1.25, 0.875, Z0+0.10, 5.35, 1.675, Z0+0.86, MUE); caja('Isla zocalo', 1.30, 0.92, Z0, 5.30, 1.63, Z0+0.10, NEG)
-caja('Isla tapa', 1.2, 0.825, Z0+0.86, 5.4, 1.725, Z0+0.90, TAPA)
-caja('Anafe', 2.41, 1.02, Z0+0.90, 2.99, 1.53, Z0+0.905, NEG)
+# barra (x 1,20 a 2,40): solo la tapa y un costado, vacía abajo para las piernas de los que se sientan en las banquetas (pedido del 2026-12-29)
+caja('Isla mueble', 2.40, 0.875, Z0+0.10, 5.35, 1.675, Z0+0.86, MUE); caja('Isla zocalo', 2.45, 0.92, Z0, 5.30, 1.63, Z0+0.10, NEG)
+caja('Isla tapa', 1.2, 0.825, Z0+0.86, 5.4, 1.725, Z0+0.90, TAPA); caja('Barra costado', 1.20, 0.875, Z0, 1.24, 1.675, Z0+0.86, TAPA)
+caja('Barra fondo', 2.36, 0.90, Z0+0.10, 2.40, 1.65, Z0+0.86, MUE)
+# cocina de 60 con horno (frente al norte, al lado del estar) y 4 hornallas
+caja('Cocina', 2.41, 0.875, Z0, 2.99, 1.70, Z0+0.86, INOX); caja('Cocina hornallas', 2.41, 1.02, Z0+0.90, 2.99, 1.53, Z0+0.905, NEG)
+caja('Cocina horno puerta', 2.45, 1.70, Z0+0.14, 2.95, 1.72, Z0+0.70, NEG); caja('Cocina horno manija', 2.48, 1.72, Z0+0.64, 2.92, 1.74, Z0+0.655, INOX)
+for hx, hy, hr in ((2.57, 1.15, 0.09), (2.83, 1.15, 0.07), (2.57, 1.40, 0.07), (2.83, 1.40, 0.09)): cil('Cocina quemador', hx, hy, Z0+0.905, Z0+0.92, hr, INOX)
+for k in range(4): cil('Cocina perilla', 2.50+0.13*k, 1.73, Z0+0.78, Z0+0.80, 0.018, NEG).rotation_euler.x = math.pi/2
 caja('Bacha cocina', 3.70, 1.10, Z0+0.70, 4.10, 1.45, Z0+0.902, INOX); cil('Griferia cocina', 3.9, 1.55, Z0+0.90, Z0+1.20, 0.015, INOX)
 for cx, cy in ((1.5, 1.95), (2.1, 1.95), (1.5, 0.60), (2.1, 0.60)):
     cil('Banqueta asiento', cx, cy, Z0+0.70, Z0+0.74, 0.18, MUE); cil('Banqueta pie', cx, cy, Z0, Z0+0.70, 0.025, NEG); cil('Banqueta base', cx, cy, Z0, Z0+0.02, 0.15, NEG)
 caja('Heladera', 6.40, 1.025, Z0, 7.10, 1.725, Z0+1.80, HEL); caja('Calefon', 6.55, 0.075, Z0+1.30, 6.95, 0.325, Z0+2.00, HEL)
 # estar: dos chesters enfrentados, mesita, alfombra y salamandra con su caño
 caja('Alfombra', 1.35, 3.30, Z0+0.002, 2.85, 4.95, Z0+0.012, ALF)
-for x0, sg in ((0.45, 1), (2.85, -1)):
+for x0, sg in ((2.85, -1),):                                    # el de la pared oeste se sacó: ahí va la biblioteca con la tele (2026-12-29)
     caja('Chester base', x0, 3.00, Z0+0.10, x0+0.90, 5.25, Z0+0.45, CUE)
     caja('Chester respaldo', x0 if sg > 0 else x0+0.72, 3.00, Z0+0.10, x0+0.18 if sg > 0 else x0+0.90, 5.25, Z0+0.78, CUE)
     for y0 in (3.00, 5.07): caja('Chester brazo', x0, y0, Z0+0.10, x0+0.90, y0+0.18, Z0+0.70, CUE)
     for px in (x0+0.05, x0+0.80): [caja('Chester pata', px, py, Z0, px+0.05, py+0.05, Z0+0.10, NEG) for py in (3.05, 5.15)]
 mesa4('Mesita', 1.80, 3.75, 2.40, 4.50, 0.42, MUE)
+PAN = mat('Pantalla TV', (0.02, 0.02, 0.025), 0.12)
+def tele(n, eje, c, centro, zc, ancho=1.23, alto=0.71, sale=1):     # tele colgada de un muro: eje 'y' = muro hacia el fondo en x = c
+    if eje == 'y': caja(n, c, centro-ancho/2, zc-alto/2, c+sale*0.045, centro+ancho/2, zc+alto/2, NEG); caja(n+' pantalla', c+sale*0.045, centro-ancho/2+0.012, zc-alto/2+0.012, c+sale*0.047, centro+ancho/2-0.012, zc+alto/2-0.012, PAN)
+# biblioteca de la pared oeste del estar: de la puerta P5 al rincón del fondo, 35 cm de fondo, hasta 2,20; hueco central para la tele de 55"
+BX0, BX1, BY0, BY1, BZ = 0.075, 0.425, 3.15, 5.55, Z0+2.20
+caja('Biblioteca mueble bajo', BX0, BY0, Z0, BX1+0.10, BY1, Z0+0.50, MUE)                                  # bajo de 45 de fondo, con puertas
+for yp in (BY0, 3.75, 4.95, BY1-0.025): caja('Biblioteca costado', BX0, yp, Z0+0.50, BX1, yp+0.025, BZ, MUE)
+caja('Biblioteca techo', BX0, BY0, BZ-0.025, BX1, BY1, BZ, MUE)
+for zs in (0.90, 1.30, 1.70): [caja('Biblioteca estante', BX0, a, Z0+zs, BX1, b, Z0+zs+0.025, MUE) for a, b in ((BY0, 3.75), (4.975, BY1))]
+caja('Biblioteca estante tele', BX0, 3.775, Z0+1.65, BX1, 4.95, Z0+1.675, MUE)
+LIB = [mat('Libro rojo', (0.45, 0.10, 0.08), 0.8), mat('Libro azul', (0.10, 0.18, 0.32), 0.8), mat('Libro ocre', (0.65, 0.50, 0.25), 0.8), mat('Libro gris', (0.55, 0.55, 0.52), 0.8)]
+import random; random.seed(7)
+for a, b in ((BY0+0.03, 3.73), (4.995, BY1-0.03)):
+    for zs in (0.525, 0.925, 1.325, 1.725):
+        y = a
+        while y < b-0.05:
+            w = random.uniform(0.025, 0.05); h = random.uniform(0.20, 0.30)
+            if random.random() < 0.82: caja('Libro', BX0+0.04, y, Z0+zs, BX0+random.uniform(0.20, 0.26), y+w, Z0+zs+h, random.choice(LIB))
+            y += w+0.003
+tele('Tele living', 'y', BX0+0.02, 4.36, Z0+1.12)                                            # 55", centro a 1,12 del piso, frente al chester
+
 cil('Salamandra', 2.10, 5.275, Z0+0.10, Z0+0.85, 0.22, NEG); cil('Salamandra cano', 2.10, 5.275, Z0+0.85, 2.85, 0.065, NEG)
 # comedor: mesa de 1,50 x 1,65 y 8 sillas
 mesa4('Mesa', 4.65, 3.15, 6.15, 4.80, 0.76, MUE, 0.05, 0.07)
@@ -175,7 +208,16 @@ for cx, cy, rot in ((5.025, 3.00, 's'), (5.775, 3.00, 's'), (5.025, 4.95, 'n'), 
 caja('Ducha piso', 11.475, 1.425, Z0-0.01, 12.525, 2.325, Z0+0.004, CER)
 caja('Mampara', 11.475, 1.395, Z0, 12.525, 1.405, Z0+1.95, VID); cil('Ducha lluvia', 12.0, 1.875, Z0+2.00, Z0+2.02, 0.12, INOX)
 for yj in (1.65, 1.875, 2.10): caja('Chorro', 11.475, yj-0.02, Z0+1.0, 11.50, yj+0.02, Z0+1.04, INOX); caja('Chorro', 12.50, yj-0.02, Z0+1.0, 12.525, yj+0.02, Z0+1.04, INOX)
-caja('Inodoro mochila', 10.78, 2.125, Z0+0.38, 11.12, 2.325, Z0+0.78, LOZ); caja('Inodoro taza', 10.80, 1.66, Z0, 11.10, 2.15, Z0+0.40, LOZ)
+muro_y('Tabique ducha', 11.40, 1.425, 2.325)                      # tabique del 8 donde van los caños de la ducha (TAB de geometria.py): la mampara cierra solo el frente
+def redondear(o, r, seg=4):
+    m = o.modifiers.new('Bisel', 'BEVEL'); m.width = r; m.segments = seg; m.limit_method = 'NONE'; return o
+# inodoro: mochila con cantos redondeados, taza ovalada que se angosta hacia el piso, asiento y tapa
+redondear(caja('Inodoro mochila', 10.77, 2.135, Z0+0.40, 11.13, 2.315, Z0+0.80, LOZ), 0.03)
+redondear(caja('Inodoro boton', 10.92, 2.20, Z0+0.80, 10.98, 2.26, Z0+0.81, INOX), 0.005, 2)
+o = cil('Inodoro pie', 10.95, 2.00, Z0, Z0+0.30, 0.13, LOZ, 32); o.scale = (1, 1.45, 1)
+o = cil('Inodoro taza', 10.95, 1.93, Z0+0.24, Z0+0.39, 0.18, LOZ, 40); o.scale = (1, 1.45, 1); redondear(o, 0.03)
+o = cil('Inodoro asiento', 10.95, 1.93, Z0+0.39, Z0+0.41, 0.185, LOZ, 40); o.scale = (1, 1.45, 1); redondear(o, 0.008, 2)
+caja('Inodoro union', 10.83, 2.06, Z0+0.24, 11.07, 2.14, Z0+0.40, LOZ)
 caja('Mueble bano', 9.675, 0.075, Z0+0.15, 11.475, 0.525, Z0+0.82, MUE); caja('Mueble bano tapa', 9.675, 0.075, Z0+0.82, 11.475, 0.525, Z0+0.85, TAPA)
 cil('Bacha bano', 10.575, 0.30, Z0+0.85, Z0+0.99, 0.17, LOZ); caja('Espejo', 10.15, 0.076, Z0+1.10, 11.0, 0.085, Z0+1.90, ESP)
 for k in range(8): caja('Toallero barra', 11.72, 0.10, Z0+0.40+0.12*k, 12.28, 0.12, Z0+0.42+0.12*k, INOX)
@@ -183,6 +225,7 @@ for k in range(8): caja('Toallero barra', 11.72, 0.10, Z0+0.40+0.12*k, 12.28, 0.
 caja('Cama base', 10.625, 3.675, Z0, 12.525, 5.025, Z0+0.30, MUE); caja('Cama colchon', 10.65, 3.70, Z0+0.30, 12.45, 5.00, Z0+0.52, TEL)
 caja('Cama manta', 10.62, 3.67, Z0+0.50, 11.80, 5.03, Z0+0.545, MAN); caja('Cama respaldo', 12.45, 3.675, Z0, 12.525, 5.025, Z0+1.05, MUE)
 for ya in (3.80, 4.40): caja('Almohada', 12.00, ya, Z0+0.52, 12.42, ya+0.55, Z0+0.64, TEL)
+tele('Tele dormitorio', 'y', 9.675, 4.35, Z0+1.20, 1.10, 0.64)                             # 49" entre las dos puertas al patio, frente a la cama (2026-12-29)
 for ym in (3.30, 5.10): caja('Mesa de luz', 12.20, ym, Z0, 12.50, ym+0.30, Z0+0.50, MUE); cil('Velador', 12.35, ym+0.15, Z0+0.50, Z0+0.80, 0.08, TEL)
 caja('Placard', 10.575, 2.475, Z0, 12.525, 3.02, Z0+2.05, MUE)                                              # cuerpo
 caja('Placard puerta corrediza', 10.575, 3.02, Z0+0.02, 11.60, 3.045, Z0+2.03, MUE); caja('Placard puerta corrediza', 11.50, 3.048, Z0+0.02, 12.525, 3.073, Z0+2.03, MUE)
