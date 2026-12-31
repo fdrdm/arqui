@@ -69,8 +69,14 @@ else:
     cia = RAIZ / cfg.get('ia_principal', 'renders/ia')                  # las de IA más nuevas (solo las que respetan el diseño)
     ia = galeria(sorted(p for p in cia.glob('*') if p.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp')), 'ia', cfg.get('renders', {}) if cia != RAIZ / 'renders' / 'ia' else {})
     portada = None
-if not SOLO_DIBUJOS and cfg.get('portada') and (RAIZ / cfg['portada']).exists():
-    imagen(RAIZ / cfg['portada'], DOCS / 'img' / 'portada.jpg', 2200, 88); portada = 'img/portada.jpg?v=' + __import__('hashlib').md5((RAIZ / cfg['portada']).read_bytes()).hexdigest()[:8]
+# portada: siempre de la última tanda de renders con IA (renders/ia/<fecha>/), la vista de sitio.json "portada_vista" (o la primera)
+_tandas = sorted(d for d in (RAIZ / 'renders' / 'ia').iterdir() if d.is_dir() and re.match(r'\d{4}-\d{2}-\d{2}$', d.name)) if (RAIZ / 'renders' / 'ia').exists() else []
+_fotos = sorted(f for f in _tandas[-1].iterdir() if f.suffix.lower() in ('.jpg', '.jpeg', '.png')) if _tandas else []
+_port = next((f for f in _fotos if f.stem == cfg.get('portada_vista')), _fotos[0] if _fotos else None)
+if _port is None and cfg.get('portada') and (RAIZ / cfg['portada']).exists(): _port = RAIZ / cfg['portada']
+if not SOLO_DIBUJOS and _port:
+    imagen(_port, DOCS / 'img' / 'portada.jpg', 2200, 88); portada = 'img/portada.jpg?v=' + __import__('hashlib').md5(_port.read_bytes()).hexdigest()[:8]
+    print('portada:', _port.relative_to(RAIZ))
 
 # ---------- dibujos (DWG -> PNG con cadcraft-cli)
 dibujos = []

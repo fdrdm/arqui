@@ -671,6 +671,20 @@ window.DATOS = {
  ],
  "commits": [
   {
+   "id": "3a80b5b",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-31T02:29:48-03:00",
+   "asunto": "Página regenerada",
+   "detalle": "",
+   "archivos": 1,
+   "areas": [
+    [
+     "sitio",
+     1
+    ]
+   ]
+  },
+  {
    "id": "46ca95f",
    "autor": "Federico Domenici",
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -1070,6 +1084,21 @@ window.DATOS = {
   }
  ],
  "linea": [
+  {
+   "tipo": "cambio",
+   "fecha": "2026-12-31T02:29:48-03:00",
+   "titulo": "Página regenerada",
+   "texto": "",
+   "autor": "Federico Domenici",
+   "id": "3a80b5b",
+   "areas": [
+    [
+     "sitio",
+     1
+    ]
+   ],
+   "archivos": 1
+  },
   {
    "tipo": "cambio",
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -2627,10 +2656,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   13
+   14
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-31T02:29:48-03:00"
+ "generado": "2026-12-31T02:33:29-03:00"
 };

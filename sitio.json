@@ -1,7 +1,6 @@
 {
   "titulo": "Casa Campito",
   "bajada": "Casa de campo de una planta en Arana, La Plata: estar, comedor y cocina, un hall con patio y el dormitorio con baño, bajo un solo techo de chapa.",
-  "portada": "renders/ia/2026-12-31/02_noroeste.jpg",
   "ficha": [
     [
       "Ubicación",
@@ -161,5 +160,6 @@
     }
   },
   "renders_principal": "renders/2026-12-31",
-  "ia_principal": "renders/ia/2026-12-31"
+  "ia_principal": "renders/ia/2026-12-31",
+  "portada_vista": "02_noroeste"
 }
