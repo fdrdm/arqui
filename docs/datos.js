@@ -335,7 +335,7 @@ window.DATOS = {
    "mini": "laminas/m_A1.png",
    "pdf": "laminas/A1.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694111,
+   "v": 1798731392,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -348,7 +348,7 @@ window.DATOS = {
    "mini": "laminas/m_A2.png",
    "pdf": "laminas/A2.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694111,
+   "v": 1798731392,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -361,7 +361,7 @@ window.DATOS = {
    "mini": "laminas/m_A3.png",
    "pdf": "laminas/A3.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694111,
+   "v": 1798731393,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -374,7 +374,7 @@ window.DATOS = {
    "mini": "laminas/m_A4.png",
    "pdf": "laminas/A4.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694112,
+   "v": 1798731393,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -387,7 +387,7 @@ window.DATOS = {
    "mini": "laminas/m_A5.png",
    "pdf": "laminas/A5.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694112,
+   "v": 1798731393,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -400,11 +400,11 @@ window.DATOS = {
    "mini": "laminas/m_A6.png",
    "pdf": "laminas/A6.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694113,
+   "v": 1798731395,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:28:58-03:00",
-   "sin_subir": false
+   "fecha": "2026-12-31T12:36:35-03:00",
+   "sin_subir": true
   },
   {
    "n": "A7",
@@ -413,11 +413,11 @@ window.DATOS = {
    "mini": "laminas/m_A7.png",
    "pdf": "laminas/A7.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694113,
+   "v": 1798731395,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:28:58-03:00",
-   "sin_subir": false
+   "fecha": "2026-12-31T12:36:35-03:00",
+   "sin_subir": true
   },
   {
    "n": "A8",
@@ -426,11 +426,11 @@ window.DATOS = {
    "mini": "laminas/m_A8.png",
    "pdf": "laminas/A8.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694114,
+   "v": 1798731395,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:28:58-03:00",
-   "sin_subir": false
+   "fecha": "2026-12-31T12:36:35-03:00",
+   "sin_subir": true
   },
   {
    "n": "A9",
@@ -439,11 +439,11 @@ window.DATOS = {
    "mini": "laminas/m_A9.png",
    "pdf": "laminas/A9.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694114,
+   "v": 1798731395,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:28:58-03:00",
-   "sin_subir": false
+   "fecha": "2026-12-31T12:36:35-03:00",
+   "sin_subir": true
   },
   {
    "n": "A10",
@@ -452,11 +452,11 @@ window.DATOS = {
    "mini": "laminas/m_A10.png",
    "pdf": "laminas/A10.pdf",
    "grupo": "Arquitectura",
-   "v": 1798694114,
+   "v": 1798731396,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:28:58-03:00",
-   "sin_subir": false
+   "fecha": "2026-12-31T12:36:36-03:00",
+   "sin_subir": true
   },
   {
    "n": "E1",
@@ -465,7 +465,7 @@ window.DATOS = {
    "mini": "laminas/m_E1.png",
    "pdf": "laminas/E1.pdf",
    "grupo": "Estructura",
-   "v": 1798694112,
+   "v": 1798731393,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -478,7 +478,7 @@ window.DATOS = {
    "mini": "laminas/m_E2.png",
    "pdf": "laminas/E2.pdf",
    "grupo": "Estructura",
-   "v": 1798694112,
+   "v": 1798731393,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -491,7 +491,7 @@ window.DATOS = {
    "mini": "laminas/m_E3.png",
    "pdf": "laminas/E3.pdf",
    "grupo": "Estructura",
-   "v": 1798694112,
+   "v": 1798731394,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -504,7 +504,7 @@ window.DATOS = {
    "mini": "laminas/m_E4.png",
    "pdf": "laminas/E4.pdf",
    "grupo": "Estructura",
-   "v": 1798694112,
+   "v": 1798731394,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -517,7 +517,7 @@ window.DATOS = {
    "mini": "laminas/m_E5.png",
    "pdf": "laminas/E5.pdf",
    "grupo": "Estructura",
-   "v": 1798694113,
+   "v": 1798731394,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -530,7 +530,7 @@ window.DATOS = {
    "mini": "laminas/m_E6.png",
    "pdf": "laminas/E6.pdf",
    "grupo": "Estructura",
-   "v": 1798694113,
+   "v": 1798731394,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -543,7 +543,7 @@ window.DATOS = {
    "mini": "laminas/m_E7.png",
    "pdf": "laminas/E7.pdf",
    "grupo": "Estructura",
-   "v": 1798694113,
+   "v": 1798731394,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -556,7 +556,7 @@ window.DATOS = {
    "mini": "laminas/m_E8.png",
    "pdf": "laminas/E8.pdf",
    "grupo": "Estructura",
-   "v": 1798694113,
+   "v": 1798731395,
    "w": 1191,
    "h": 842,
    "fecha": "2026-12-31T02:28:58-03:00",
@@ -580,6 +580,28 @@ window.DATOS = {
   "fecha": "2026-12-31T02:28:58-03:00"
  },
  "commits": [
+  {
+   "id": "d3f3dc4",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-31T02:35:16-03:00",
+   "asunto": "Sin gastos en la página: quedan en un Excel local, fuera del repositorio",
+   "detalle": "",
+   "archivos": 9,
+   "areas": [
+    [
+     "sitio",
+     5
+    ],
+    [
+     "otros",
+     2
+    ],
+    [
+     "compras",
+     2
+    ]
+   ]
+  },
   {
    "id": "94103d9",
    "autor": "Federico Domenici",
@@ -1012,6 +1034,29 @@ window.DATOS = {
   }
  ],
  "linea": [
+  {
+   "tipo": "cambio",
+   "fecha": "2026-12-31T02:35:16-03:00",
+   "titulo": "Sin gastos en la página: quedan en un Excel local, fuera del repositorio",
+   "texto": "",
+   "autor": "Federico Domenici",
+   "id": "d3f3dc4",
+   "areas": [
+    [
+     "sitio",
+     5
+    ],
+    [
+     "otros",
+     2
+    ],
+    [
+     "compras",
+     2
+    ]
+   ],
+   "archivos": 9
+  },
   {
    "tipo": "cambio",
    "fecha": "2026-12-31T02:33:41-03:00",
@@ -2603,10 +2648,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   15
+   16
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-31T02:35:16-03:00"
+ "generado": "2026-12-31T12:37:34-03:00"
 };

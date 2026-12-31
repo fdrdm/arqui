@@ -19,8 +19,8 @@ VREL = {k: (w[0]-o[0], w[1]-o[1], w[2]-o[0], w[3]-o[1]) for k, (o, w) in _ANTES.
 # dibujos nuevos, ya en coordenadas relativas a su origen: plano para los albañiles (replanteo.py, 2026-12-28)
 VREL.update({"replanteo": (-1.9, -3.05, 14.3, 7.95), "vanos": (-0.2, -8.3, 17.2, 0.4), "niveles": (-0.7, -0.5, 5.8, 3.45)})
 # alzados de mampostería (mamposteria.py, 2026-12-29): u desde la punta izquierda del muro, z = nivel real
-VREL.update({"m_sur": (-2.8, -1.2, 13.4, 4.2), "m_norte": (-2.8, -1.2, 13.4, 4.5), "m_ns1": (-2.8, -1.2, 16.0, 4.5), "m_ns2": (-2.8, -1.2, 16.0, 4.5),
-             "m_int": (-1.0, -1.2, 16.0, 4.4), "m_notas": (-0.2, -3.3, 17.0, 0.3)})
+VREL.update({"m_sur": (-3.3, -1.8, 13.4, 4.2), "m_norte": (-3.3, -1.8, 13.4, 4.5), "m_ns1": (-3.3, -1.8, 16.0, 4.5), "m_ns2": (-3.3, -1.8, 16.0, 4.5),
+             "m_int": (-1.0, -1.8, 16.0, 4.4), "m_notas": (-0.2, -3.3, 17.0, 0.3)})
 
 # láminas A3, en el orden en que se imprimen: (nombre, título, dibujos de arriba abajo)
 LAMINAS = [("A1", "PLANTA", ["planta"]), ("A2", "VISTAS SUR Y NORTE", ["norte", "sur"]), ("A3", "VISTAS ESTE Y OESTE", ["este", "oeste"]),

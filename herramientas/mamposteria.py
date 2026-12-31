@@ -7,7 +7,7 @@ Todo sale de geometria.py. Borra y vuelve a dibujar las capas M-*.
 import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__)); from cad import llamar
 from hojas import ORIGEN
-from geometria import (ABERTURAS, MUROS_Y, MUROS_X, TAB, NPT, Z_VF, Z_ENC, Z_IPN, COL, COL_IPN, E, VF, ENC, ENC_ALTO, PEND,
+from geometria import (PIL, ABERTURAS, MUROS_Y, MUROS_X, TAB, NPT, Z_VF, Z_ENC, Z_IPN, COL, COL_IPN, E, VF, ENC, ENC_ALTO, PEND,
                        TIR_X, CANES_Y, VIGAS_MADERA, APOYO_VM, IPN, ARM, DINTEL, ALTO_VANO)
 
 def lote(cmds):
@@ -26,7 +26,7 @@ def q(L):
     try: return json.loads(r['result']['content'][0]['text'])['entities']
     except Exception: return []
 
-CAPAS = {"M-LADRILLO": "8", "M-COMUN": "9", "M-HORMIGON": "5", "M-RELLENO": "8", "M-VANOS": "1", "M-MADERA": "32", "M-COTAS": "7", "MA-TEXTO": "7"}
+CAPAS = {"M-TERRENO": "8", "M-PISO": "1", "M-LADRILLO": "8", "M-COMUN": "9", "M-HORMIGON": "5", "M-RELLENO": "8", "M-VANOS": "1", "M-MADERA": "32", "M-COTAS": "7", "MA-TEXTO": "7"}
 _hay = [l["name"] for l in json.loads(llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "inspect_drawing", "arguments": {}}}])[1]["result"]["content"][0]["text"])["layers"]]
 lote([("layer.new", {"name": n, "color": c}) for n, c in CAPAS.items() if n not in _hay])
 viejos = [e['handle'] for n in CAPAS for e in q(n)]
@@ -221,13 +221,28 @@ def alzado(clave, dx, eje, c, u0, u1, nombre, visto, extremos, textos=True):
     us = {u0, u1}
     for a, b in cuerpo: us |= {a, b}
     for k, va, vb, _ in vanos: us |= {va, vb}
-    d.cota_u(sorted(us), -0.35); d.cota_u([u0, u1], -0.72)
+    d.cota_u(sorted(us), -1.00); d.cota_u([u0, u1], -1.35)      # abajo de los pilotines
     zenc = max(zt for *_, zt in enc) if enc else Z_DIN
     d.cota_z(sorted({0, Z_VF[1], Z_COM, Z_DIN, zenc, round(tope(u0), 3)}), u0-0.45)
     d.cota_z(sorted({zenc, round(tope(u1), 3)}), u1+0.35, lado=1)
     d.capa("MA-TEXTO")
-    if textos: d.T(u0-0.95, Z_COM+0.02, f"+{cm(Z_COM)} capa aisladora", 0.07, "R"); d.T(u0-0.95, Z_DIN-0.04, f"+{cm(Z_DIN)} fondo del encadenado", 0.07, "R")
-    if textos: d.T(u0-0.95, zenc-0.04, f"+{cm(zenc)} arriba del encadenado", 0.07, "R")
+    if textos: d.T(u0-0.95, Z_DIN-0.04, f"+{cm(Z_DIN)} fondo del encadenado", 0.085, "R")
+    if textos: d.T(u0-0.95, zenc-0.02, f"+{cm(zenc)} arriba del encadenado", 0.085, "R")
+    # terreno, pilotines, viga y piso con su nombre, para que se entienda qué queda abajo de la tierra y dónde está el piso (pedido del usuario, 2026-12-31)
+    pils = sorted(u for u in ((x if eje == "y" else y) for x, y in PIL if abs((y if eje == "y" else x)-c) < 1e-6) if u0-1e-6 <= u <= u1+1e-6)
+    ext = 1.0 if textos else 0.3
+    d.capa("M-TERRENO"); d.L((u0-ext, 0), (u1+0.3, 0)); d.L((u0-ext, -0.012), (u1+0.3, -0.012))
+    for a, b in restar([(u0-ext, u1+0.3)], [(u-0.125, u+0.125) for u in pils]): RAY.append(d.R(a, -0.20, b, 0))
+    for u in pils:
+        d.capa("M-HORMIGON"); d.L((u-0.125, 0), (u-0.125, -0.75)); d.L((u+0.125, 0), (u+0.125, -0.75))
+        d.L((u-0.125, -0.75), (u-0.04, -0.70), (u+0.04, -0.80), (u+0.125, -0.75))      # corte: el pilotín sigue para abajo
+    d.capa("M-PISO"); x_ = u0-(0.9 if textos else 0.2)
+    while x_ < u1+0.2: d.L((x_, NPT), (min(x_+0.15, u1+0.2), NPT)); x_ += 0.24
+    if textos:
+        d.capa("MA-TEXTO")
+        for z, zr, t in ((0.86, NPT, f"+{cm(NPT)} piso terminado (adentro)"), (0.66, Z_COM, f"+{cm(Z_COM)} capa aisladora"), (0.46, (Z_VF[1]+Z_COM)/2, "2 hiladas de comun"),
+                         (0.22, Z_VF[1]/2, "viga de fundacion (0,00 a +0,30)"), (-0.13, 0, "0,00 terreno natural"), (-0.55, -0.50, "pilotin: sigue hasta -3,50")):
+            d.T(u0-0.95, z, t, 0.085, "R"); d.L((u0-0.92, z+0.04), (u0-0.62, zr), (u0-0.50 if zr >= 0 else u0+0.0, zr))
     # altura del ladrillo arriba del encadenado en cada columna y en las puntas: lo que el albañil marca para tirar el hilo
     if enc:
         marcas = sorted({u0+E, u1-E, *cols}) if eje == "x" else [u0+E, u1-E]
@@ -237,7 +252,7 @@ def alzado(clave, dx, eje, c, u0, u1, nombre, visto, extremos, textos=True):
                 d.T(u+0.03, za+0.05, f"{round((tope(u)-za)*100)} cm", 0.07, "L" if u < (u0+u1)/2 else "R", 90 if eje == "x" else 0)
     d.capa("MA-TEXTO"); d.L((u0-0.3, 0), (u1+0.3, 0))
     d.T((u0+u1)/2, max(tope(u0), tope(u1))+0.45, nombre, 0.18 if textos else 0.11, "C"); d.T((u0+u1)/2, max(tope(u0), tope(u1))+0.25, visto, 0.08, "C")
-    d.T(u0, -1.0, extremos[0], 0.09, "L"); d.T(u1, -1.0, extremos[1], 0.09, "R")
+    d.T(u0, -1.62, extremos[0], 0.09, "L"); d.T(u1, -1.62, extremos[1], 0.09, "R")
 
 F, N, O, ES = -E, 5.7+E, -E, 12.6+E
 alzado("m_sur", 0, "y", 0, O, ES, "MURO SUR (FRENTE)", "visto desde afuera (desde el sur)", ("oeste", "este"))

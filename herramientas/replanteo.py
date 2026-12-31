@@ -104,7 +104,7 @@ D.cota_x(xs_norte, 6.45); D.cota_x([O, ES], 6.9)
 D.cota_y([F, *VA['P5'], N], -0.75); D.cota_y([F, N], -1.25)
 D.cota_y([F, 0.15, 0.6, 0.9, 1.35, N], 13.35, lado=1); D.cota_y([F, N], 13.8, lado=1)
 D.cota_y([2.925, *VA['P2'], 5.625], 6.7, 0.08, -1)                  # muro estar-patio, del lado del estar: desde la cara del hall hasta la cara interior del fondo
-D.cota_y(sorted({2.925, 3.075, *VA['V3'], *VA['V4'], 5.625}), 10.45, 0.08, 1)       # muro dormitorio-patio, del lado del dormitorio
+D.cota_y([2.925, 3.075, 5.625], 10.45, 0.08, 1)       # muro dormitorio-patio, del lado del dormitorio (ciego desde el 2026-12-31)
 # tabiques y muros interiores, medidos desde las caras interiores (lo que se mide adentro con la cinta)
 D.cota_x([7.275, *VA['F1'], 9.525], 3.80, 0.08)                                                   # F1 entre mochetas, desde las caras de las columnas
 D.cota_x([6.225, 6.375, 7.125], 2.15, 0.08); D.cota_y([0.075, 0.825, 1.725, 1.875], 5.95, 0.08)            # cubículo de la heladera
@@ -156,7 +156,7 @@ K.capa("R-VANOS"); K.R(0.02, zp+0.935, 0.13, zd)
 K.capa("R-COTAS"); K.L((-0.6, 0), (2.6, 0))
 niv = [(0, "0,00  terreno natural"), (zv, "+0,30  arriba de la viga de fundacion"), (zc, "+0,44  arriba de las 2 hiladas de comun: capa aisladora"),
        (zp, "+0,50  PISO TERMINADO (nivel de referencia de la planilla)"), (zp+0.935, "piso + 0,935  antepecho V5 (dormitorio)"), (zp+0.90, "piso + 0,90  antepecho F2 (comedor)"),
-       (zp+1.00, "piso + 1,00  antepecho V1 y V2 (cocina)"), (zp+1.285, "piso + 1,285  antepecho V3, V4 (dormitorio) y V6 (bano)"), (zd, "piso + 2,285 = +2,785  fondo del encadenado (cabeza de vanos)"),
+       (zp+1.00, "piso + 1,00  antepecho V1 y V2 (cocina)"), (zp+1.285, "piso + 1,285  antepecho V3 y V4 (bano)"), (zd, "piso + 2,285 = +2,785  fondo del encadenado (cabeza de vanos)"),
        (ze, "+2,985  arriba del encadenado (asiento del IPN)")]
 ult = -9
 for z, t in sorted(niv):                                   # textos escalonados para que no se pisen, con una línea hasta su altura
