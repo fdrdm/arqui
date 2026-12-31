@@ -68,7 +68,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Frente",
-   "fecha": "2026-12-31T02:04:11-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_02.jpg?v=caf74016",
@@ -76,7 +76,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Cara noroeste y expansión",
-   "fecha": "2026-12-31T02:04:14-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_03.jpg?v=1b0f28fd",
@@ -84,7 +84,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Contrafrente",
-   "fecha": "2026-12-31T02:04:18-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_04.jpg?v=63e827e4",
@@ -92,7 +92,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Cara este",
-   "fecha": "2026-12-31T02:04:21-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_05.jpg?v=156fb410",
@@ -100,7 +100,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Patio interior",
-   "fecha": "2026-12-31T02:04:27-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_06.jpg?v=ffb8c58b",
@@ -108,7 +108,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Cocina y barra",
-   "fecha": "2026-12-31T02:16:09-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_07.jpg?v=de04c9fb",
@@ -116,7 +116,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Estar desde el comedor",
-   "fecha": "2026-12-31T02:16:15-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_08.jpg?v=571bcb55",
@@ -124,7 +124,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Living",
-   "fecha": "2026-12-31T02:04:45-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_09.jpg?v=0b2242b6",
@@ -132,7 +132,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Comedor",
-   "fecha": "2026-12-31T02:16:20-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_10.jpg?v=a4baa0c5",
@@ -140,7 +140,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Pasillo vidriado",
-   "fecha": "2026-12-31T02:04:58-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_11.jpg?v=b7f58b8b",
@@ -148,7 +148,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Dormitorio",
-   "fecha": "2026-12-31T02:10:32-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_12.jpg?v=901337e6",
@@ -156,7 +156,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Dormitorio hacia el patio",
-   "fecha": "2026-12-31T02:10:38-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_13.jpg?v=c7c1f31d",
@@ -164,7 +164,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Versión 13",
-   "fecha": "2026-12-31T02:05:19-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_14.jpg?v=5d8a13da",
@@ -172,7 +172,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Versión 14",
-   "fecha": "2026-12-31T02:05:26-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/render_15.jpg?v=c8e17c9f",
@@ -180,7 +180,7 @@ window.DATOS = {
    "w": 1600,
    "h": 1000,
    "titulo": "Versión 15",
-   "fecha": "2026-12-31T02:05:34-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   }
  ],
  "ia": [
@@ -190,7 +190,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Frente",
-   "fecha": "2026-12-31T01:53:01-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_02.jpg?v=8041f965",
@@ -198,7 +198,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Cara noroeste y expansión",
-   "fecha": "2026-12-31T01:53:42-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_03.jpg?v=ada738e2",
@@ -206,7 +206,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Contrafrente",
-   "fecha": "2026-12-31T01:53:56-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_04.jpg?v=e66972e3",
@@ -214,7 +214,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Cara este",
-   "fecha": "2026-12-31T01:54:11-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_05.jpg?v=47e70786",
@@ -222,7 +222,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Patio interior",
-   "fecha": "2026-12-31T01:54:40-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_06.jpg?v=ee98dfae",
@@ -230,7 +230,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Cocina y barra",
-   "fecha": "2026-12-31T01:54:55-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_07.jpg?v=64287b08",
@@ -238,7 +238,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Estar desde el comedor",
-   "fecha": "2026-12-31T01:55:11-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_08.jpg?v=197643fa",
@@ -246,7 +246,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Living",
-   "fecha": "2026-12-31T01:55:26-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_09.jpg?v=d6463d3c",
@@ -254,7 +254,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Comedor",
-   "fecha": "2026-12-31T01:55:42-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_10.jpg?v=ab0bb30f",
@@ -262,7 +262,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Pasillo vidriado",
-   "fecha": "2026-12-31T01:56:04-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_11.jpg?v=da0abc9d",
@@ -270,7 +270,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Dormitorio",
-   "fecha": "2026-12-31T01:56:17-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_12.jpg?v=90a349f7",
@@ -278,7 +278,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Dormitorio hacia el patio",
-   "fecha": "2026-12-31T01:56:33-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_13.jpg?v=5a288d28",
@@ -286,7 +286,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Versión 13",
-   "fecha": "2026-12-31T01:56:48-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_14.jpg?v=16ec8ec2",
@@ -294,7 +294,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Versión 14",
-   "fecha": "2026-12-31T01:57:02-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   },
   {
    "img": "img/ia_15.jpg?v=65e1b771",
@@ -302,7 +302,7 @@ window.DATOS = {
    "w": 2000,
    "h": 1250,
    "titulo": "Versión 15",
-   "fecha": "2026-12-31T01:57:16-03:00"
+   "fecha": "2026-12-31T02:28:58-03:00"
   }
  ],
  "dibujos": [
@@ -338,8 +338,8 @@ window.DATOS = {
    "v": 1798694111,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:11-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "A2",
@@ -351,8 +351,8 @@ window.DATOS = {
    "v": 1798694111,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:11-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "A3",
@@ -364,8 +364,8 @@ window.DATOS = {
    "v": 1798694111,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:11-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "A4",
@@ -377,8 +377,8 @@ window.DATOS = {
    "v": 1798694112,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:12-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "A5",
@@ -390,8 +390,8 @@ window.DATOS = {
    "v": 1798694112,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:12-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "A6",
@@ -403,8 +403,8 @@ window.DATOS = {
    "v": 1798694113,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:13-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "A7",
@@ -416,8 +416,8 @@ window.DATOS = {
    "v": 1798694113,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:13-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "A8",
@@ -429,8 +429,8 @@ window.DATOS = {
    "v": 1798694114,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:14-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "A9",
@@ -442,8 +442,8 @@ window.DATOS = {
    "v": 1798694114,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:14-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "A10",
@@ -455,8 +455,8 @@ window.DATOS = {
    "v": 1798694114,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:14-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "E1",
@@ -468,8 +468,8 @@ window.DATOS = {
    "v": 1798694112,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:12-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "E2",
@@ -481,8 +481,8 @@ window.DATOS = {
    "v": 1798694112,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:12-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "E3",
@@ -494,8 +494,8 @@ window.DATOS = {
    "v": 1798694112,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:12-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "E4",
@@ -507,8 +507,8 @@ window.DATOS = {
    "v": 1798694112,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:12-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "E5",
@@ -520,8 +520,8 @@ window.DATOS = {
    "v": 1798694113,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:13-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "E6",
@@ -533,8 +533,8 @@ window.DATOS = {
    "v": 1798694113,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:13-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "E7",
@@ -546,8 +546,8 @@ window.DATOS = {
    "v": 1798694113,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:13-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   },
   {
    "n": "E8",
@@ -559,8 +559,8 @@ window.DATOS = {
    "v": 1798694113,
    "w": 1191,
    "h": 842,
-   "fecha": "2026-12-31T02:15:13-03:00",
-   "sin_subir": true
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "sin_subir": false
   }
  ],
  "juegos": [
@@ -577,7 +577,7 @@ window.DATOS = {
   "glb": "modelo/casa.glb?v=69787547",
   "kb": 2336,
   "origen": "estudio_alero.blend",
-  "fecha": "2026-12-31T02:16:20-03:00"
+  "fecha": "2026-12-31T02:28:58-03:00"
  },
  "gastos": [
   {
@@ -670,6 +670,44 @@ window.DATOS = {
   }
  ],
  "commits": [
+  {
+   "id": "46ca95f",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "asunto": "Cambios del 30 y 31/12: mampara con escalón, 14 columnas, dormitorio y cocina nuevos, gastos",
+   "detalle": "- P2: mampara de 3 hojas a recuperar, alineada arriba con las demás; abajo 1 hilada de hueco (escalón de 18,5 cm) y peldaño de deck a +0,51 del lado del patio\n- P6 y P7 eliminadas: el dormitorio no sale al patio; rajas V3 y V4 de vuelta en el baño; interiores renombradas PI1 y PI2\n- 2 hiladas de común sobre la viga de fundación; sin las columnas C6 a C9 (quedan 14, el cálculo verifica)\n- Maqueta: IPN 220 con su forma real, cocina hacia la ventana y corrida (con la bacha) hacia la heladera, mueble de tele con bajo flotante en el dormitorio, puertas placa PI1 y PI2, inodoro inteligente, baño en tres vistas, sin personas; Cycles con la GPU\n- Renders 2026-12-30 y 2026-12-31, y renders con IA del 31/12\n- Hoja de aberturas para el remate (aberturas_remate.pdf) y láminas A4 en blanco y negro\n- Página: sección Gastos (compras/gastos.csv, de la planilla), ficha y estado al día\n- Las facturas con datos personales quedan fuera del repositorio",
+   "archivos": 330,
+   "areas": [
+    [
+     "sitio",
+     226
+    ],
+    [
+     "documentos",
+     49
+    ],
+    [
+     "renders",
+     44
+    ],
+    [
+     "otros",
+     7
+    ],
+    [
+     "compras",
+     2
+    ],
+    [
+     "dibujos",
+     1
+    ],
+    [
+     "modelo 3D",
+     1
+    ]
+   ]
+  },
   {
    "id": "d9c1665",
    "autor": "Federico Domenici",
@@ -1032,6 +1070,45 @@ window.DATOS = {
   }
  ],
  "linea": [
+  {
+   "tipo": "cambio",
+   "fecha": "2026-12-31T02:28:58-03:00",
+   "titulo": "Cambios del 30 y 31/12: mampara con escalón, 14 columnas, dormitorio y cocina nuevos, gastos",
+   "texto": "- P2: mampara de 3 hojas a recuperar, alineada arriba con las demás; abajo 1 hilada de hueco (escalón de 18,5 cm) y peldaño de deck a +0,51 del lado del patio\n- P6 y P7 eliminadas: el dormitorio no sale al patio; rajas V3 y V4 de vuelta en el baño; interiores renombradas PI1 y PI2\n- 2 hiladas de común sobre la viga de fundación; sin las columnas C6 a C9 (quedan 14, el cálculo verifica)\n- Maqueta: IPN 220 con su forma real, cocina hacia la ventana y corrida (con la bacha) hacia la heladera, mueble de tele con bajo flotante en el dormitorio, puertas placa PI1 y PI2, inodoro inteligente, baño en tres vistas, sin personas; Cycles con la GPU\n- Renders 2026-12-30 y 2026-12-31, y renders con IA del 31/12\n- Hoja de aberturas para el remate (aberturas_remate.pdf) y láminas A4 en blanco y negro\n- Página: sección Gastos (compras/gastos.csv, de la planilla), ficha y estado al día\n- Las facturas con datos personales quedan fuera del repositorio",
+   "autor": "Federico Domenici",
+   "id": "46ca95f",
+   "areas": [
+    [
+     "sitio",
+     226
+    ],
+    [
+     "documentos",
+     49
+    ],
+    [
+     "renders",
+     44
+    ],
+    [
+     "otros",
+     7
+    ],
+    [
+     "compras",
+     2
+    ],
+    [
+     "dibujos",
+     1
+    ],
+    [
+     "modelo 3D",
+     1
+    ]
+   ],
+   "archivos": 330
+  },
   {
    "tipo": "ia",
    "fecha": "2026-12-31T02:00:00-03:00",
@@ -2550,10 +2627,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   12
+   13
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-31T02:28:26-03:00"
+ "generado": "2026-12-31T02:29:48-03:00"
 };
