@@ -12,3 +12,6 @@ __pycache__/
 # Facturas y remitos con datos personales (nombre, domicilio, teléfono): no van al repositorio público
 compras/20261230_203955.jpg
 compras/20261230_203959.jpg
+# Gastos: solo en la compu (2026-12-31, el usuario no los quiere públicos)
+compras/gastos.xlsx
+compras/20261230_203803.jpg

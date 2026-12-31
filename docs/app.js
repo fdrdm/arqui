@@ -126,23 +126,6 @@
   for (const [a, n] of D.autores) $('autores').append(el('li', {}, a, ' ', el('span', { text: `· ${n} ${n === 1 ? 'cambio' : 'cambios'}` })));
   for (const t of D.temas_abiertos) $('temas').append(el('li', { text: t }));
   if (D.modelo) $('visor-nota').textContent = `Modelo exportado de ${D.modelo.origen} (${fecha(D.modelo.fecha)}). Se pueden apagar capas, por ejemplo el techo, o cortar la casa a cualquier altura para verla en planta.`;
-  // ----- gastos
-  if (D.gastos && D.gastos.length) {
-    const ars = n => '$ ' + Math.round(n).toLocaleString('es-AR'), usd = n => 'US$ ' + Math.round(n).toLocaleString('es-AR');
-    const suma = (k, t) => D.gastos.filter(g => !t || g.tipo === t).reduce((a, g) => a + g[k], 0);
-    const tipos = [...new Set(D.gastos.map(g => g.tipo))];
-    const tile = (et, v, sub) => el('div', { class: 'gasto-tile' }, [el('span', { class: 'gasto-et', text: et }), el('strong', { text: v }), el('span', { class: 'gasto-sub', text: sub })]);
-    $('gastos-totales').append(tile('Total gastado', usd(suma('dolares')), ars(suma('pesos'))));
-    for (const t of tipos) $('gastos-totales').append(tile(t[0].toUpperCase() + t.slice(1), usd(suma('dolares', t)), ars(suma('pesos', t)) + ' · ' + Math.round(100 * suma('dolares', t) / suma('dolares')) + ' %'));
-    const tb = $('gastos-tabla');
-    tb.append(el('thead', {}, [el('tr', {}, ['Fecha', 'Concepto', 'Tipo', 'Pesos', 'Dólares'].map((h, i) => el('th', { text: h, class: i > 2 ? 'num' : '' })))]));
-    const cuerpo = el('tbody');
-    for (const g of [...D.gastos].reverse()) cuerpo.append(el('tr', { title: g.nota || '' }, [
-      el('td', { text: new Date(g.fecha + 'T12:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'short' }) }),
-      el('td', { text: g.concepto + (g.nota ? ' *' : '') }), el('td', { text: g.tipo }),
-      el('td', { class: 'num', text: ars(g.pesos) }), el('td', { class: 'num', text: usd(g.dolares) })]));
-    tb.append(cuerpo, el('tfoot', {}, [el('tr', {}, [el('td', { text: 'Total' }), el('td'), el('td'), el('td', { class: 'num', text: ars(suma('pesos')) }), el('td', { class: 'num', text: usd(suma('dolares')) })])]));
-  } else $('gastos').hidden = true;
   $('pie').textContent = `Página generada el ${fecha(D.generado)} a partir del repositorio.`;
   if (D.repo) $('pie').append(' ', el('a', { href: D.repo, target: '_blank', rel: 'noopener', text: 'Ver en GitHub' }));
 })();

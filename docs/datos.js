@@ -51,7 +51,7 @@ window.DATOS = {
   ],
   [
    "Materiales",
-   "Lo gastado está en la sección Gastos; lo que falta, en compras/por_comprar.md",
+   "Lo que falta comprar está en compras/por_comprar.md",
    "en curso"
   ]
  ],
@@ -579,97 +579,25 @@ window.DATOS = {
   "origen": "estudio_alero.blend",
   "fecha": "2026-12-31T02:28:58-03:00"
  },
- "gastos": [
-  {
-   "fecha": "2026-12-02",
-   "concepto": "Diez y 90 (corralón)",
-   "tipo": "materiales",
-   "pesos": 807000.0,
-   "dolares": 500.0,
-   "nota": ""
-  },
-  {
-   "fecha": "2026-12-04",
-   "concepto": "Adelanto albañil",
-   "tipo": "mano de obra",
-   "pesos": 1200000.0,
-   "dolares": 720.0,
-   "nota": ""
-  },
-  {
-   "fecha": "2026-12-05",
-   "concepto": "Varios ferretería y manguera",
-   "tipo": "materiales",
-   "pesos": 120000.0,
-   "dolares": 70.0,
-   "nota": ""
-  },
-  {
-   "fecha": "2026-12-06",
-   "concepto": "Posse (materiales)",
-   "tipo": "materiales",
-   "pesos": 2110000.0,
-   "dolares": 1400.0,
-   "nota": "fecha y monto leídos de la planilla a mano, revisar"
-  },
-  {
-   "fecha": "2026-12-10",
-   "concepto": "Planos (Fede)",
-   "tipo": "proyecto",
-   "pesos": 500000.0,
-   "dolares": 300.0,
-   "nota": ""
-  },
-  {
-   "fecha": "2026-12-11",
-   "concepto": "Adelanto albañil",
-   "tipo": "mano de obra",
-   "pesos": 800000.0,
-   "dolares": 500.0,
-   "nota": ""
-  },
-  {
-   "fecha": "2026-12-15",
-   "concepto": "Pilotines y limpieza",
-   "tipo": "mano de obra",
-   "pesos": 450000.0,
-   "dolares": 275.0,
-   "nota": ""
-  },
-  {
-   "fecha": "2026-12-18",
-   "concepto": "Albañil",
-   "tipo": "mano de obra",
-   "pesos": 900000.0,
-   "dolares": 600.0,
-   "nota": ""
-  },
-  {
-   "fecha": "2026-12-23",
-   "concepto": "Adelanto albañil",
-   "tipo": "mano de obra",
-   "pesos": 800000.0,
-   "dolares": 500.0,
-   "nota": ""
-  },
-  {
-   "fecha": "2026-12-29",
-   "concepto": "Diez y 90: arena, piedra, cemento, flete e hidrófugo",
-   "tipo": "materiales",
-   "pesos": 570000.0,
-   "dolares": 300.0,
-   "nota": "facturas: 521.677,93 + 50.147,39"
-  },
-  {
-   "fecha": "2026-12-30",
-   "concepto": "Albañil",
-   "tipo": "mano de obra",
-   "pesos": 900000.0,
-   "dolares": 600.0,
-   "nota": ""
-  }
- ],
  "commits": [
+  {
+   "id": "94103d9",
+   "autor": "Federico Domenici",
+   "fecha": "2026-12-31T02:33:41-03:00",
+   "asunto": "La portada sale sola de la última tanda de renders con IA",
+   "detalle": "",
+   "archivos": 3,
+   "areas": [
+    [
+     "sitio",
+     2
+    ],
+    [
+     "otros",
+     1
+    ]
+   ]
+  },
   {
    "id": "3a80b5b",
    "autor": "Federico Domenici",
@@ -1084,6 +1012,25 @@ window.DATOS = {
   }
  ],
  "linea": [
+  {
+   "tipo": "cambio",
+   "fecha": "2026-12-31T02:33:41-03:00",
+   "titulo": "La portada sale sola de la última tanda de renders con IA",
+   "texto": "",
+   "autor": "Federico Domenici",
+   "id": "94103d9",
+   "areas": [
+    [
+     "sitio",
+     2
+    ],
+    [
+     "otros",
+     1
+    ]
+   ],
+   "archivos": 3
+  },
   {
    "tipo": "cambio",
    "fecha": "2026-12-31T02:29:48-03:00",
@@ -2656,10 +2603,10 @@ window.DATOS = {
  "autores": [
   [
    "Federico Domenici",
-   14
+   15
   ]
  ],
  "repo": "https://github.com/fdrdm/arqui",
  "rama": "main",
- "generado": "2026-12-31T02:33:29-03:00"
+ "generado": "2026-12-31T02:35:16-03:00"
 };
