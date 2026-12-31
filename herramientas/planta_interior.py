@@ -66,20 +66,19 @@ VA = {k: (a, b) for k, _, _, a, b, *_ in ABERTURAS}
 for a, b in rajas: vx(0, a, b, ((a+b)/2,))
 vx(1.80, 7.275, 9.525, (7.8, 8.4, 9.0)); hoja(7.8, 1.80, 360, 270); hoja(9.0, 1.80, 180, 270)        # entrada
 vx(3.00, *VA['F1'], (7.95, 8.4, 8.85))                                                            # paño fijo al patio, entre mochetas
-a_, b_ = VA['P2']; r_ = (b_-a_)/2; vy(7.2, a_, b_, ((a_+b_)/2,)); hoja(7.2, a_, 90, 0, r_); hoja(7.2, b_, 270, 360, r_)   # centrada en el patio (eje 4,35), igual que las del dormitorio             # salida del estar al patio
+a_, b_ = VA['P2']; t_ = (b_-a_)/3; vy(7.2, a_, b_, (a_+t_, b_-t_)); hoja(7.2, a_, 90, 0, t_); hoja(7.2, b_, 270, 360, t_)   # mampara de 3 hojas a recuperar (2026-12-30)   # centrada en el patio (eje 4,35), igual que las del dormitorio             # salida del estar al patio
 for a, b in (VA['P3'], VA['P4']): vx(5.70, a, b, ((a+b)/2,)); hoja(a, 5.70, 0, 90); hoja(b, 5.70, 180, 90)          # salidas pequeñas al norte, dobles, una por sillón
 vx(5.70, 4.2, 6.6, (4.8, 5.4, 6.0))                                                              # paño fijo al norte
 vy(0, *VA['P5'], (sum(VA['P5'])/2,)); hoja(0, VA['P5'][0], 90, 180); hoja(0, VA['P5'][1], 270, 180)                           # salida al oeste
-vy(9.6, *VA['P6']); hoja(9.6, VA['P6'][0], 90, 180); vy(9.6, *VA['P7']); hoja(9.6, VA['P7'][1], 270, 180)          # salidas pequeñas del dormitorio
-vy(12.6, 0.15, 0.6); vy(12.6, 0.9, 1.35)                       # baño: dos ventanitas de 0,45 x 1,00 de 1 hoja (compradas), fuera de la ducha
+vy(12.6, *VA['V3']); vy(12.6, *VA['V4'])                       # baño: dos rajas de 0,45 x 1,00 de 1 hoja (compradas), fuera de la ducha
 vx(5.70, 10.175, 12.025, (10.7917, 11.4083))          # dormitorio: la ventana de 3 hojas comprada, 1,85 x 1,35, al norte (al este quedaba detrás de la cabecera)                                       # ventanas alargadas al este
 capa("M-COCINA")                                   # todo al módulo de 60: cada cosa ocupa un vano entre tirantes
 R(1.2, 0.825, 5.4, 1.725)                             # de oeste a este: barra (2 vanos) - cocina - mesada - bacha - mesada (2 vanos) | paso 0,90 | heladera
 for xm in (2.4, 3.0, 3.6, 4.2): L((xm, 0.825), (xm, 0.87)); L((xm, 1.68), (xm, 1.725))
-R(3.65, 1.05, 4.15, 1.50); R(3.70, 1.10, 4.10, 1.45); txt(3.9, 0.92, "bacha")
-R(2.41, 1.02, 2.99, 1.53); txt(2.7, 0.92, "cocina c/horno")
-for cx, cy, r in ((2.57, 1.15, 0.09), (2.83, 1.15, 0.07), (2.57, 1.40, 0.07), (2.83, 1.40, 0.09)): circ(cx, cy, r)
-for xt in (3.3, 4.8): txt(xt, 1.25, "mesada")
+R(4.85, 1.05, 5.35, 1.50); R(4.9, 1.10, 5.3, 1.45); txt(5.1, 0.92, "bacha")
+R(3.61, 1.02, 4.19, 1.53); txt(3.9, 0.92, "cocina c/horno")
+for cx, cy, r in ((3.77, 1.15, 0.09), (4.03, 1.15, 0.07), (3.77, 1.40, 0.07), (4.03, 1.40, 0.09)): circ(cx, cy, r)
+for xt in (3.0, 4.5): txt(xt, 1.25, "mesada")                       # 2026-12-31: cocina y bacha corridas hacia la heladera
 txt(1.8, 1.25, "barra (libre abajo)")
 for cx, cy in ((1.5, 1.95), (2.1, 1.95), (1.5, 0.60), (2.1, 0.60)): circ(cx, cy, 0.18)
 R(6.40, 1.025, 7.10, 1.725); L((6.40, 1.025), (7.10, 1.725)); txt(6.75, 1.40, "heladera")      # cubículo: la heladera (hasta 70 de ancho) contra el tabique norte, abre hacia el sur
@@ -100,13 +99,13 @@ R(11.475, 1.425, 12.525, 2.325); L((11.475, 1.425), (12.525, 2.325)); L((11.475,
 L((11.475, 1.40), (11.925, 1.40)); L((11.475, 1.425), (11.925, 1.425)); hoja(12.525, 1.425, 180, 270)      # mampara: paño fijo + puerta de 60
 circ(12.0, 1.875, 0.12)                                                                                  # lluvia
 for yj in (1.65, 1.875, 2.10): circ(11.475, yj, 0.03); circ(12.525, yj, 0.03)                            # chorros laterales enfrentados
-R(10.75, 1.625, 11.15, 2.325); R(10.75, 2.125, 11.15, 2.325); txt(10.95, 1.50, "inodoro")
+R(10.75, 1.625, 11.15, 2.325); R(10.78, 2.07, 11.12, 2.325); txt(10.95, 1.50, "inodoro intelig.")
 R(9.675, 0.075, 11.475, 0.525); circ(10.575, 0.30, 0.17); txt(10.0, 0.30, "mueble")
 R(11.70, 0.075, 12.30, 0.135); txt(12.0, 0.25, "toallero")
 capa("M-DORMITORIO")
 R(10.575, 2.475, 12.525, 3.075); L((10.60, 3.02), (11.60, 3.02)); L((11.50, 3.05), (12.50, 3.05)); txt(11.55, 2.75, "placard corredizo")
 R(10.625, 3.675, 12.525, 5.025); L((12.05, 3.675), (12.05, 5.025)); txt(11.3, 4.35, "cama")
-R(9.675, 3.80, 9.72, 4.90); txt(9.86, 4.35, "tele", 1.5708)                                                   # tele de 49" entre P6 y P7, frente a la cama                     # centrada en el eje 4,35, cabecera al este
+R(9.675, 3.85, 10.025, 5.55); R(10.025, 3.85, 10.075, 5.55); R(9.695, 3.875, 9.74, 4.875); txt(9.86, 4.70, "mueble y tele", 1.5708)   # 2026-12-31: muro ciego, mueble como el del living                                                   # tele de 49" entre las rajas V3 y V4, frente a la cama                     # centrada en el eje 4,35, cabecera al este
 R(12.20, 3.30, 12.50, 3.60); R(12.20, 5.10, 12.50, 5.40)                                                          # mesas de luz
 lote(C); lote([("layer.current", {"name": "M-TEXTO"})]+T+[("layer.current", {"name": "A-MUROS"})])
 llamar([{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "save", "arguments": {}}}])

@@ -94,3 +94,15 @@ footer{max-width:1240px;margin:0 auto;padding:1.6rem clamp(1rem,4vw,2.5rem) 3rem
 .linea-videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.5rem;margin:.5rem 0 .6rem}
 .linea-videos video{width:100%;max-height:420px;border-radius:6px;background:#000}
 .sol-hora{width:100%;accent-color:var(--acento)}.sol-texto{margin:.2rem 0 .3rem;color:var(--suave);font-size:.8rem;font-variant-numeric:tabular-nums}
+
+/* gastos */
+.gastos-totales{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin-bottom:1.2rem}
+.gasto-tile{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:.8rem 1rem;display:flex;flex-direction:column;gap:.15rem}
+.gasto-tile strong{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.gasto-et{color:var(--suave);font-size:.85rem}.gasto-sub{color:var(--suave);font-size:.85rem;font-variant-numeric:tabular-nums}
+.gastos-tabla{overflow-x:auto}
+#gastos-tabla{border-collapse:collapse;width:100%;max-width:900px;font-size:.95rem}
+#gastos-tabla th,#gastos-tabla td{padding:.45rem .6rem;border-bottom:1px solid var(--linea);text-align:left}
+#gastos-tabla th{color:var(--suave);font-weight:500}
+#gastos-tabla .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#gastos-tabla tfoot td{font-weight:600;border-bottom:none}

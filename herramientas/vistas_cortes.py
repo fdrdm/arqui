@@ -12,7 +12,7 @@ E, T = 0.075, 5.775                       # medio muro; cara de afuera del fondo
 NPT, DECK = 0.50, 0.33                    # piso interior y decks
 P = 0.056                                 # pendiente del techo (sube hacia el fondo, norte)
 zb = lambda y: NPT+2.60+P*(y+E)           # cara de abajo de los tirantes: 2,60 sobre el piso en la cara del frente
-from geometria import DINTEL as _DINTEL
+from geometria import DINTEL as _DINTEL, Z_COM
 DIN = NPT+_DINTEL                         # dintel de puertas y ventanas (fondo del encadenado: +2,785 desde el 2026-12-29)
 RAJ = (NPT+1.00, DIN)                # ventanas de la cocina: sobre la mesada (0,90 + 10) hasta el dintel; el 2026-12-13 se bajaron de 1,10 a 1,00
 COM = NPT+0.90                            # antepecho de la ventana del comedor al norte
@@ -161,9 +161,9 @@ ES = Dib(*ORIGEN['este']); ES.grilla(-3.6, 8.1, -0.9, 4.2); lado(ES, False); cap
 OE = Dib(*ORIGEN['oeste'], -1); OE.grilla(-3.6, 8.1, -0.9, 4.2); lado(OE, True); capa("V-TEXTO"); OE.titulo(2.85, "VISTA OESTE", "mirando desde el oeste: el frente (sur) queda a la derecha")
 
 # ══ piezas comunes de los cortes ══
-def fundacion(d, u):                                   # viga de fundación 15x30 + 3 hiladas de ladrillo común
+def fundacion(d, u):                                   # viga de fundación 15x30 + 2 hiladas de ladrillo común
     capa("C-CORTE"); d.rayar(d.R(u-E, 0, u+E, 0.30))
-    for k in range(3): d.R(u-E, 0.30+0.07*k, u+E, 0.37+0.07*k)
+    for k in range(2): d.R(u-E, 0.30+0.07*k, u+E, 0.37+0.07*k)
 def piso(d, u0, u1):                                   # relleno, contrapiso, carpeta y piso
     capa("C-CORTE"); d.L((u0, NPT), (u1, NPT))
     capa("C-VISTO")
@@ -186,7 +186,7 @@ def cotas_t(d, ui=-1.3):
 A = Dib(*ORIGEN['AA']); A.grilla(-3.6, 9.0, -0.9, 5.1)
 capa("C-TERRENO"); A.L((-2.6, 0), (9.4, 0))
 fundacion(A, 0); fundacion(A, 5.70); piso(A, E, 5.70-E)
-capa("C-CORTE"); A.rayar(A.R(-E, 0.51, E, RAJ[0])); muro_t(A, 0, RAJ[1]); A.rayar(A.R(5.70-E, 0.51, 5.70+E, COM)); muro_t(A, 5.70, DIN)
+capa("C-CORTE"); A.rayar(A.R(-E, Z_COM, E, RAJ[0])); muro_t(A, 0, RAJ[1]); A.rayar(A.R(5.70-E, Z_COM, 5.70+E, COM)); muro_t(A, 5.70, DIN)
 capa("C-CARPINTERIAS"); A.R(-0.03, RAJ[0], 0.03, RAJ[1]); A.R(5.67, COM, 5.73, DIN)
 capa("C-VISTO")                                        # al fondo: muro oeste con la salida al deck, los sillones y la salamandra
 A.R(3.0, NPT, 5.25, NPT+0.75); A.L((3.0, NPT+0.45), (5.25, NPT+0.45)); A.R(5.025, NPT, 5.525, NPT+0.75); A.L((5.215, NPT+0.75), (5.215, zb(5.215))); A.L((5.335, NPT+0.75), (5.335, zb(5.335)))
@@ -240,8 +240,8 @@ for k, (fp, fv) in enumerate(zip(FP, FV)):
 B = Dib(*ORIGEN['BB'], -1); B.grilla(-3.6, 8.1, -0.9, 4.2)      # corte por el baño y el dormitorio (antes pasaba por la entrada y el patio y no cortaba ninguna pared: pedido del 2026-12-07)
 capa("C-TERRENO"); B.L((-3.6, 0), (8.6, 0))
 for u in (0, 2.4, 5.7): fundacion(B, u)
-muro_t(B, 0, 0.51); muro_t(B, 2.4, 0.51)
-capa("C-CORTE"); B.rayar(B.R(5.7-E, 0.51, 5.7+E, ANT)); muro_t(B, 5.7, DIN); capa("C-CARPINTERIAS"); B.R(5.67, ANT, 5.73, DIN)   # ventana del dormitorio al norte
+muro_t(B, 0, Z_COM); muro_t(B, 2.4, Z_COM)
+capa("C-CORTE"); B.rayar(B.R(5.7-E, Z_COM, 5.7+E, ANT)); muro_t(B, 5.7, DIN); capa("C-CARPINTERIAS"); B.R(5.67, ANT, 5.73, DIN)   # ventana del dormitorio al norte
 piso(B, E, 2.4-E); piso(B, 2.4+E, 5.7-E)
 capa("C-DECKS"); B.R(-2.7, 0, -E, 0.17); B.L((-2.7, 0.145), (-E, 0.145))
 capa("C-VISTO"); B.R(1.425, NPT, 2.325, zb(1.425))             # al fondo: tabique de la ducha y muro este con sus ventanas
@@ -259,8 +259,8 @@ zc = zb(YC); top = zc+0.15
 capa("C-TERRENO"); K.L((-7.0, 0), (15.0, 0))
 for x in (0, 7.2, 9.6, 12.6): fundacion(K, x)
 piso(K, E, 7.125); piso(K, 9.675, 12.525)
-capa("C-CORTE"); K.rayar(K.R(-E, 0.51, E, top)); K.rayar(K.R(9.525, 0.51, 9.675, top))
-K.rayar(K.R(7.125, DIN, 7.275, top)); K.rayar(K.R(12.525, 0.51, 12.675, top))
+capa("C-CORTE"); K.rayar(K.R(-E, Z_COM, E, top)); K.rayar(K.R(9.525, Z_COM, 9.675, top))
+K.rayar(K.R(7.125, DIN, 7.275, top)); K.rayar(K.R(12.525, Z_COM, 12.675, top))
 capa("C-CARPINTERIAS"); K.R(7.17, NPT, 7.23, DIN)
 capa("C-TECHO")
 for k in range(-1, 23):

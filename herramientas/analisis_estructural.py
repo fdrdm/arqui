@@ -30,7 +30,7 @@ zt = lambda y: G.Z_TIR+PEND*(y+G.E)                  # cara de abajo de los tira
 Y0, Y1 = G.TIR_Y                                     # puntas de los tirantes (aleros del frente y del fondo)
 XT = G.TIR_X                                         # tirantes interiores, cada 60 cm, salvo sobre los muros
 ej = lambda v: ('x' if v[0] == 'y' else 'y', v[1], v[2], v[3])      # geometria.py nombra la viga por la coordenada fija; acá, por la dirección en que corre
-MURO_BAJO = PM_COMUN*0.21+PM_HUECO*(G.Z_ENC[0]-0.51)                          # kN/m: muro de la viga de fundación al encadenado
+MURO_BAJO = PM_COMUN*(G.Z_COM-G.Z_VF[1])+PM_HUECO*(G.Z_ENC[0]-G.Z_COM)                          # kN/m: muro de la viga de fundación al encadenado
 VANO_BAJO = 1.2                                                               # kN/m: carpintería, antepecho o umbral donde hay abertura
 PESO_ENC = 0.15*0.20*P_HA; PESO_VF = 0.15*0.30*P_HA
 ENC = [ej(v) for v in G.ENC]                         # encadenado: sobre todos los muros

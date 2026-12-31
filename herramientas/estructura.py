@@ -113,10 +113,10 @@ notas(V, XN, 7.52, ["PARA EL ARMADO", f"Seccion 15 x 30. Abajo {fe(vb['abajo'])}
 # E3 columnas
 K = base("e3"); poner(K, "EST-COLUMNAS", "S-COLUMNAS")
 for n, (x, y) in enumerate(CORD, 1): K.T(x+0.14, y+0.14, f"C{n}", 0.11)
-K.cota_x([0, 3.6, 7.2, 9.6, 12.6], -0.9); poner(K, "EST-COTAS", "S-COTAS"); K.cota_y([0, 1.8, 3.75, 5.7], -0.9); K.cota_y([0, 1.8, 3.75, 5.7], 8.4); K.cota_y([0, 1.8, 3.75, 5.7], 13.5)
+K.cota_x([0, 3.6, 7.2, 9.6, 12.6], -0.9); poner(K, "EST-COTAS", "S-COTAS"); K.cota_y([0, 1.8, 5.7], -0.9); K.cota_y([0, 1.8, 5.7], 8.4); K.cota_y([0, 1.8, 5.7], 13.5)
 K.cota_x([0, 3.6, 7.2], 6.08, 0.07)
 capa("S-TEXTO")
-for i_, t_ in enumerate(("una columna sobre cada pilotin de muro", "(hierros desde el pilotin, como en obra)", "el encadenado reparte el techo;", "entre columnas colabora el muro")): K.T(1.8, 1.25-0.18*i_, t_, 0.08, "C")
+for i_, t_ in enumerate(("columnas en esquinas, encuentros y apoyos", "del IPN; los pilotines de y = 3,75 sin columna", "el encadenado reparte el techo;", "entre columnas colabora el muro")): K.T(1.8, 1.25-0.18*i_, t_, 0.08, "C")
 K.titulo(6.3, -2.6, "E3 - COLUMNAS", f"{len(COL)} columnas de 15 x 15, de +0,30 (arriba de la viga de fundacion) a +2,785 (fondo del encadenado): 2,485 m. Las dos del IPN siguen hasta +2,985, arriba del encadenado, donde apoya el IPN.")
 notas(K, XN, 7.52, ["PARA LEVANTAR", "Primero el muro, dejando el hueco de la columna; despues se llena.", f"{fe(cb['barras'])} y estribos de {cb['estribo'][0]} cada {cb['estribo'][1]} cm.", "Cada 3 hiladas, 2 hierros de 4,2 de 1 m: cruzan la columna",
                      "y entran 50 cm en la junta del muro de cada lado.", "Arriba, los 4 hierros doblan 20 cm dentro del encadenado."])
@@ -199,7 +199,7 @@ seccion(21.8, 0.15, 0.30, hierros(e3["abajo"]), hierros(e3["arriba"]), "ENCADENA
 
 # ══ detalle: del pilotín al techo (se muestra 1:30) ══
 D = Dib(*ORIGEN["det"]); h = 0.06
-capa("S-REFERENCIA"); D.L((-1.6, 0), (1.9, 0)); D.R(-1.0, 0.30, -E, 0.51); D.R(E, 0.30, 1.0, 0.51)
+capa("S-REFERENCIA"); D.L((-1.6, 0), (1.9, 0)); D.R(-1.0, 0.30, -E, Z_COM); D.R(E, 0.30, 1.0, Z_COM)
 for z in (0.37, 0.44): D.L((-1.0, z), (-E, z)); D.L((E, z), (1.0, z))
 D.L((-1.0, NPT), (-E, NPT)); D.R(-1.0, Z_ENC[1], 1.0, Z_TIR); D.R(-1.0, Z_TIR, 1.0, Z_TIR+0.15)
 D.R(-1.0, -0.05, -0.125, 0); D.R(0.125, -0.05, 1.0, 0)                                                     # telgopor bajo la viga, a los lados del pilotín
@@ -225,7 +225,7 @@ capa("S-TEXTO")
 D.T(0.20, -0.75, "PILOTIN: 25 cm de diametro", h); D.T(0.20, -0.85, f"{pb['barras'][0]} hierros de {pb['barras'][1]} + estribos de {pb['estribo'][0]} cada {pb['estribo'][1]}", h); D.T(0.20, -0.95, "los hierros entran 25 cm en la viga y doblan 15", h)
 D.T(-1.2, -1.0, "arcilla que se hincha", h); D.T(-1.2, -1.1, f"(de 0,00 a -{coma(FIRME)})", h); D.T(-1.2, -1.3, "doble manga de", h); D.T(-1.2, -1.4, "polietileno contra", h); D.T(-1.2, -1.5, "la tierra", h); D.T(-1.2, -FIRME-0.5, "suelo firme (tosca)", h); D.T(0.20, -0.16, "telgopor de 5 cm bajo la viga", h)
 D.T(-1.0, -0.16, "VIGA DE FUNDACION", h); D.T(0.20, 1.45, "COLUMNA 15 x 15: mide 2,485 m", h); D.T(0.20, 1.35, f"{fe(cb['barras'])} + estribos de {cb['estribo'][0]} cada {cb['estribo'][1]}", h); D.T(0.20, 1.25, "arranca con pata de 25 cm dentro de la viga", h)
-D.T(0.20, 1.15, "y termina con gancho de 20 dentro del encadenado", h); D.T(-0.95, 1.45, "ladrillo hueco", h); D.T(-0.95, 1.35, "de 12 (cierra)", h); D.T(-0.95, 0.36, "3 hiladas de comun", h*0.8)
+D.T(0.20, 1.15, "y termina con gancho de 20 dentro del encadenado", h); D.T(-0.95, 1.45, "ladrillo hueco", h); D.T(-0.95, 1.35, "de 12 (cierra)", h); D.T(-0.95, 0.36, "2 hiladas de comun", h*0.8)
 D.T(-0.95, Z_ENC[1]+0.03, "2 hiladas de comun hasta el tirante", h*0.8); D.T(-0.95, Z_TIR+0.05, "tirante 2x6", h); D.T(-1.0, Z_ENC[0]-0.10, "ENCADENADO 15 x 20", h)
 D.T(0.2, -PROF-0.35, "DETALLE: DEL PILOTIN AL TECHO", 0.11, "C"); D.T(0.2, -PROF-0.52, "todas las alturas se miden desde el terreno natural (0,00)", h, "C")
 

@@ -58,11 +58,11 @@ muro_x('Fondo estar', 5.70, E, 7.125, [(*VA['P3'], 2.485), (*VA['P4'], 2.485), (
 muro_x('Entrada', 1.80, 7.275, 9.525, [(7.276, 9.524, 2.485)]); muro_x('Pasillo-patio', 3.00, 7.275, 9.525, [(*VA['F1'], 2.485)])   # F1 entre mochetas (2026-12-28)
 muro_x('Heladera', 1.80, 6.225, 7.125); muro_y('Cubiculo', 6.30, 0.825, 1.725)      # cubículo de heladera y calefón (2026-12-13)
 muro_x('Tabique bano', 2.40, 10.575, 12.525)
-muro_y('Oeste', 0, -E, T, [(*VA['P5'], 2.485)]); muro_y('Este', 12.60, -E, T, [(0.15, 0.6, 2.485), (0.9, 1.35, 2.485)])
-[caja('Antepecho bano', 12.6-E, a, 0.20, 12.6+E, b, 1.485, REV) for a, b in ((0.15, 0.6), (0.9, 1.35))]   # ventanitas del baño: antepecho a 1,285 del piso
+muro_y('Oeste', 0, -E, T, [(*VA['P5'], 2.485)]); muro_y('Este', 12.60, -E, T, [(*VA['V3'], 2.485), (*VA['V4'], 2.485)])
+[caja('Antepecho bano', 12.6-E, VA[k][0], 0.20, 12.6+E, VA[k][1], 1.485, REV) for k in ('V3', 'V4')]   # rajas del baño: antepecho a 1,285 del piso
 caja('Antepecho comedor', 4.2, 5.70-E, 0.20, 6.6, 5.70+E, 1.10, REV)
-muro_y('Estar-entrada frente', 7.20, -E, 1.875); muro_y('Estar-patio', 7.20, 2.925, T, [(*VA['P2'], 2.485)])
-muro_y('Dormitorio-entrada frente', 9.60, -E, 1.875); muro_y('Dormitorio-patio', 9.60, 2.925, T, [(*VA['P6'], 2.485), (*VA['P7'], 2.485)])
+muro_y('Estar-entrada frente', 7.20, -E, 1.875); muro_y('Estar-patio', 7.20, 2.925, T, [(*VA['P2'], 2.485)]); caja('Escalon mampara', 7.2-E, VA['P2'][0], 0.20, 7.2+E, VA['P2'][1], 0.385, REV)   # mampara alineada arriba: 18,5 cm de escalón abajo (2026-12-31)
+muro_y('Dormitorio-entrada frente', 9.60, -E, 1.875); muro_y('Dormitorio-patio', 9.60, 2.925, T)   # ciego: mueble con la tele del lado del dormitorio (2026-12-31)
 muro_y('Tabique hall', 10.50, 1.725, 3.075)
 for x in (7.20, 9.60): caja('Dintel pasillo', x-E, 1.875, 2.485, x+E, 2.925, 2.80, REV); cierre_y('Cierre pasillo', x, 1.875, 2.925)
 # carpinterías de vidrio repartido: vidrio opaco al medio del muro + marco y parteluces
@@ -103,9 +103,8 @@ carp('x', 1.80, 7.80, 9.00, D, H, hojas=2, cols=2, filas=3, zocalo=0.18)        
 carp('x', 3.00, *VA['F1'], D, H, 1, 4, 3)                                                              # F1: paño fijo entre mochetas, frente a la entrada
 for k in ('P3', 'P4'): carp('x', 5.70, *VA[k], D, H, hojas=2, cols=2, filas=3, zocalo=0.18)
 carp('x', 5.70, *VA['F2'], 1.10, H, 1, 4, 1)                                                           # comedor al norte: paño fijo sin reparto
-carp('y', 0, *VA['P5'], D, H, hojas=2, cols=2, filas=3, zocalo=0.18); carp('y', 7.20, *VA['P2'], D, H, hojas=2, cols=2, filas=3, zocalo=0.18)
-for k in ('P6', 'P7'): carp('y', 9.60, *VA[k], D, H, hojas=1, cols=1, filas=4, zocalo=0.18)            # dormitorio al patio: una hoja cada una
-for k in ('V3', 'V4'): carp('y', 12.60, *VA[k], 1.485, H, 1, 2, 3, arco=0.05)                           # baño: las compradas, 2 x 3 vidrios y arco arriba
+carp('y', 0, *VA['P5'], D, H, hojas=2, cols=2, filas=3, zocalo=0.18); carp('y', 7.20, *VA['P2'], 0.385, H, hojas=3, cols=2, filas=4, zocalo=0.18)   # mampara de vidrio repartido a recuperar
+for k in ('V3', 'V4'): carp('y', 12.60, *VA[k], 1.485, H, 1, 2, 3, arco=0.05)                           # baño: las rajas compradas, 2 x 3 vidrios y arco arriba
 carp('x', 5.70, *VA["V5"], 1.135, H, hojas=3, cols=2, filas=2)                                          # dormitorio: la de 3 hojas comprada, 2 x 2 vidrios por hoja
 # estructura del techo
 Y0, Y1 = -0.869, 6.925          # alero del fondo de 1,20 desde el muro (estudio de sol)
@@ -130,7 +129,9 @@ for i in range(11): inclinada('Clavadera', -0.70, 13.30, Y0+0.03+(Y1-Y0-0.105)/1
 inclinada('Chapa', -0.74, 13.34, Y0-0.12, Y1+0.10, 0.257, 0.02, CHA)
 inclinada('Cenefa frente', -0.74, 13.34, Y0-0.095, Y0-0.07, 0.15, 0.11, CHA); inclinada('Cenefa fondo', -0.74, 13.34, Y1+0.07, Y1+0.095, 0.15, 0.11, CHA)
 for x in (-0.725, 13.30): inclinada('Cenefa lateral', x, x+0.025, Y0-0.095, Y1+0.095, 0.15, 0.11, CHA)
-caja('IPN 220', -E, 1.80-0.049, zb(1.80)-0.22, 7.275, 1.80+0.049, zb(1.80), ACE)
+_zi = zb(1.80); _zi0 = _zi-0.22                                                   # IPN 220 de verdad: alas de 98 x 12,2 y alma de 8,1 mm (2026-12-31)
+caja('IPN 220 ala inferior', -E, 1.80-0.049, _zi0, 7.275, 1.80+0.049, _zi0+0.0122, ACE); caja('IPN 220 ala superior', -E, 1.80-0.049, _zi-0.0122, 7.275, 1.80+0.049, _zi, ACE)
+caja('IPN 220 alma', -E, 1.80-0.00405, _zi0+0.0122, 7.275, 1.80+0.00405, _zi-0.0122, ACE)
 
 # ══ como la maqueta anterior (casa_3d_render.blend, 2026-12-03): piso, muebles, decks y pérgola, con las medidas de la planta nueva (2026-12-28) ══
 # z de la maqueta = nivel real - 0,30 (piso terminado +0,50 -> 0,20). Muebles según planta_interior.py, decks según planta_decks.py.
@@ -156,15 +157,16 @@ for n, a, b, c, d in (('Piso estar', E, E, 7.125, 5.625), ('Piso dormitorio', 9.
     caja(n, a, b, Z0-0.012, c, d, Z0+0.002, PISO)
 # cocina: isla de 4,20 x 0,90 (barra al oeste, anafe, bacha), banquetas, heladera y calefón en el cubículo
 # barra (x 1,20 a 2,40): solo la tapa y un costado, vacía abajo para las piernas de los que se sientan en las banquetas (pedido del 2026-12-29)
+caja('Escalon patio', 7.275, VA['P2'][0]-0.10, -0.30+0.33, 7.575, VA['P2'][1]+0.10, -0.30+0.51, DEC)   # peldaño de deck a +0,51 frente a la mampara (umbral a +0,685, patio a +0,33)
 caja('Isla mueble', 2.40, 0.875, Z0+0.10, 5.35, 1.675, Z0+0.86, MUE); caja('Isla zocalo', 2.45, 0.92, Z0, 5.30, 1.63, Z0+0.10, NEG)
 caja('Isla tapa', 1.2, 0.825, Z0+0.86, 5.4, 1.725, Z0+0.90, TAPA); caja('Barra costado', 1.20, 0.875, Z0, 1.24, 1.675, Z0+0.86, TAPA)
 caja('Barra fondo', 2.36, 0.90, Z0+0.10, 2.40, 1.65, Z0+0.86, MUE)
-# cocina de 60 con horno (frente al norte, al lado del estar) y 4 hornallas
-caja('Cocina', 2.41, 0.875, Z0, 2.99, 1.70, Z0+0.86, INOX); caja('Cocina hornallas', 2.41, 1.02, Z0+0.90, 2.99, 1.53, Z0+0.905, NEG)
-caja('Cocina horno puerta', 2.45, 1.70, Z0+0.14, 2.95, 1.72, Z0+0.70, NEG); caja('Cocina horno manija', 2.48, 1.72, Z0+0.64, 2.92, 1.74, Z0+0.655, INOX)
-for hx, hy, hr in ((2.57, 1.15, 0.09), (2.83, 1.15, 0.07), (2.57, 1.40, 0.07), (2.83, 1.40, 0.09)): cil('Cocina quemador', hx, hy, Z0+0.905, Z0+0.92, hr, INOX)
-for k in range(4): cil('Cocina perilla', 2.50+0.13*k, 1.73, Z0+0.78, Z0+0.80, 0.018, NEG).rotation_euler.x = math.pi/2
-caja('Bacha cocina', 3.70, 1.10, Z0+0.70, 4.10, 1.45, Z0+0.902, INOX); cil('Griferia cocina', 3.9, 1.55, Z0+0.90, Z0+1.20, 0.015, INOX)
+# cocina de 60 con horno y 4 hornallas: se cocina del lado de la ventana (usuario, 2026-12-31), así que el horno y las perillas miran al sur
+caja('Cocina', 3.61, 0.875, Z0, 4.19, 1.70, Z0+0.86, INOX); caja('Cocina hornallas', 3.61, 1.02, Z0+0.90, 4.19, 1.53, Z0+0.905, NEG)
+caja('Cocina horno puerta', 3.65, 0.855, Z0+0.14, 4.15, 0.875, Z0+0.70, NEG); caja('Cocina horno manija', 3.68, 0.835, Z0+0.64, 4.12, 0.855, Z0+0.655, INOX)
+for hx, hy, hr in ((3.77, 1.15, 0.09), (4.03, 1.15, 0.07), (3.77, 1.40, 0.07), (4.03, 1.40, 0.09)): cil('Cocina quemador', hx, hy, Z0+0.905, Z0+0.92, hr, INOX)
+for k in range(4): cil('Cocina perilla', 3.7+0.13*k, 0.865, Z0+0.78, Z0+0.80, 0.018, NEG).rotation_euler.x = math.pi/2
+caja('Bacha cocina', 4.9, 1.10, Z0+0.70, 5.3, 1.45, Z0+0.902, INOX); cil('Griferia cocina', 5.1, 1.55, Z0+0.90, Z0+1.20, 0.015, INOX)
 for cx, cy in ((1.5, 1.95), (2.1, 1.95), (1.5, 0.60), (2.1, 0.60)):
     cil('Banqueta asiento', cx, cy, Z0+0.70, Z0+0.74, 0.18, MUE); cil('Banqueta pie', cx, cy, Z0, Z0+0.70, 0.025, NEG); cil('Banqueta base', cx, cy, Z0, Z0+0.02, 0.15, NEG)
 caja('Heladera', 6.40, 1.025, Z0, 7.10, 1.725, Z0+1.80, HEL); caja('Calefon', 6.55, 0.075, Z0+1.30, 6.95, 0.325, Z0+2.00, HEL)
@@ -211,9 +213,12 @@ for yj in (1.65, 1.875, 2.10): caja('Chorro', 11.475, yj-0.02, Z0+1.0, 11.50, yj
 muro_y('Tabique ducha', 11.40, 1.425, 2.325)                      # tabique del 8 donde van los caños de la ducha (TAB de geometria.py): la mampara cierra solo el frente
 def redondear(o, r, seg=4):
     m = o.modifiers.new('Bisel', 'BEVEL'); m.width = r; m.segments = seg; m.limit_method = 'NONE'; return o
-# inodoro: mochila con cantos redondeados, taza ovalada que se angosta hacia el piso, asiento y tapa
-redondear(caja('Inodoro mochila', 10.77, 2.135, Z0+0.40, 11.13, 2.315, Z0+0.80, LOZ), 0.03)
-redondear(caja('Inodoro boton', 10.92, 2.20, Z0+0.80, 10.98, 2.26, Z0+0.81, INOX), 0.005, 2)
+# inodoro inteligente (2026-12-31): de una pieza, sin mochila a la vista; cuerpo trasero bajo con el asiento-bidet, tapa, panel al costado y control en la pared
+redondear(caja('Inodoro cuerpo', 10.78, 2.07, Z0+0.24, 11.12, 2.32, Z0+0.50, LOZ), 0.06, 6)
+o = cil('Inodoro tapa', 10.95, 1.93, Z0+0.41, Z0+0.44, 0.17, LOZ, 40); o.scale = (1, 1.40, 1); redondear(o, 0.012, 3)
+redondear(caja('Inodoro panel', 11.12, 1.98, Z0+0.40, 11.15, 2.16, Z0+0.47, NEG), 0.008, 2)
+redondear(caja('Inodoro control', 11.25, 2.32, Z0+0.80, 11.37, 2.325, Z0+0.95, NEG), 0.005, 2)
+for k in range(3): cil('Inodoro luz', 11.155, 2.02+0.05*k, Z0+0.435, Z0+0.44, 0.006, TEL).rotation_euler.y = math.pi/2
 o = cil('Inodoro pie', 10.95, 2.00, Z0, Z0+0.30, 0.13, LOZ, 32); o.scale = (1, 1.45, 1)
 o = cil('Inodoro taza', 10.95, 1.93, Z0+0.24, Z0+0.39, 0.18, LOZ, 40); o.scale = (1, 1.45, 1); redondear(o, 0.03)
 o = cil('Inodoro asiento', 10.95, 1.93, Z0+0.39, Z0+0.41, 0.185, LOZ, 40); o.scale = (1, 1.45, 1); redondear(o, 0.008, 2)
@@ -225,7 +230,43 @@ for k in range(8): caja('Toallero barra', 11.72, 0.10, Z0+0.40+0.12*k, 12.28, 0.
 caja('Cama base', 10.625, 3.675, Z0, 12.525, 5.025, Z0+0.30, MUE); caja('Cama colchon', 10.65, 3.70, Z0+0.30, 12.45, 5.00, Z0+0.52, TEL)
 caja('Cama manta', 10.62, 3.67, Z0+0.50, 11.80, 5.03, Z0+0.545, MAN); caja('Cama respaldo', 12.45, 3.675, Z0, 12.525, 5.025, Z0+1.05, MUE)
 for ya in (3.80, 4.40): caja('Almohada', 12.00, ya, Z0+0.52, 12.42, ya+0.55, Z0+0.64, TEL)
-tele('Tele dormitorio', 'y', 9.675, 4.35, Z0+1.20, 1.10, 0.64)                             # 49" entre las dos puertas al patio, frente a la cama (2026-12-29)
+def esfera(r, loc):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=16, ring_count=10); return bpy.context.object
+# puertas interiores PI1 (pasillo-baño) y PI2 (pasillo-dormitorio), 2026-12-31: placa de 0,70 x 2,00 con marco y tapa arriba hasta el encadenado,
+# bisagra del lado del muro x = 9,60, abiertas 80° hacia el baño y hacia el dormitorio
+PLA = mat('Puerta placa', (0.80, 0.70, 0.56), 0.45)
+def puerta_placa(n, yw, x0, x1, sg, ang=80):
+    caja(n+' marco', x0, yw-E, Z0, x0+0.03, yw+E, Z0+2.03, PLA); caja(n+' marco', x1-0.03, yw-E, Z0, x1, yw+E, Z0+2.03, PLA)
+    caja(n+' marco', x0, yw-E, Z0+2.00, x1, yw+E, Z0+2.03, PLA); caja(n+' tapa', x0, yw-0.02, Z0+2.03, x1, yw+0.02, 2.485, PLA)
+    caja(n+' dintel', x0, yw-E, 2.485, x1, yw+E, 2.80, REV)
+    a = math.radians(ang); hx, hy = x0+0.035, yw+sg*(E-0.02); L = x1-x0-0.07
+    ux, uy = math.cos(a), sg*math.sin(a)
+    o = caja(n+' hoja', 0, 0, Z0+0.005, L, 0.04, Z0+1.995, PLA)
+    o.location = (hx+ux*L/2, hy+uy*L/2, Z0+1.0); o.rotation_euler.z = math.atan2(uy, ux)
+    mx, my = hx+ux*(L-0.07), hy+uy*(L-0.07)
+    for k in (-1, 1): caja(n+' picaporte', mx-k*uy*0.035-0.06*ux, my+k*ux*0.035-0.06*uy, Z0+0.99, mx-k*uy*0.035+0.06*ux, my+k*ux*0.035+0.06*uy, Z0+1.01, INOX)
+puerta_placa('PI1', 1.80, *VA['PI1'], -1); puerta_placa('PI2', 3.00, *VA['PI2'], 1)
+# dormitorio (2026-12-31, rehecho): tele colgada del muro, bajo flotante con 3 cajones y luz cálida abajo,
+# y un estante flotante a la derecha. Del borde de la puerta (y 3,85) al rincón del fondo; tele centrada en la cama (eje 4,35).
+DX0, DY0, DY1 = 9.675, 3.85, 5.55
+BX = DX0                                                               # 2026-12-31: sin los listones (pedido del usuario): todo va contra el muro
+caja('Mueble dormitorio bajo', BX, DY0+0.05, Z0+0.22, BX+0.40, DY1-0.05, Z0+0.62, MUE)
+for k in range(3):                                                     # 3 frentes de cajón con una ranura arriba como tirador
+    a = DY0+0.05+k*(DY1-DY0-0.10)/3
+    caja('Mueble dormitorio cajon', BX+0.40, a+0.004, Z0+0.225, BX+0.418, a+(DY1-DY0-0.10)/3-0.004, Z0+0.585, MUE)
+    caja('Mueble dormitorio tirador', BX+0.405, a+0.06, Z0+0.585, BX+0.419, a+(DY1-DY0-0.10)/3-0.06, Z0+0.598, NEG)
+LED = bpy.data.materials.new('Luz LED calida'); LED.use_nodes = True; _n = LED.node_tree.nodes['Principled BSDF']
+_n.inputs['Emission Color' if 'Emission Color' in _n.inputs else 'Emission'].default_value = (1.0, 0.72, 0.42, 1); _n.inputs['Emission Strength'].default_value = 6.0
+caja('Mueble dormitorio luz', BX+0.05, DY0+0.08, Z0+0.214, BX+0.35, DY1-0.08, Z0+0.22, LED)
+caja('Mueble dormitorio estante', BX, 4.98, Z0+1.55, BX+0.26, DY1-0.06, Z0+1.585, MUE)
+random.seed(11); y = 5.02
+while y < 5.30:
+    w = random.uniform(0.025, 0.045); caja('Libro', BX+0.03, y, Z0+1.585, BX+random.uniform(0.17, 0.22), y+w, Z0+1.585+random.uniform(0.18, 0.26), random.choice(LIB)); y += w+0.003
+cil('Maceta', BX+0.13, 5.40, Z0+1.585, Z0+1.72, 0.06, TEL)
+for k in range(7):
+    o = esfera(0.05, (BX+0.13+0.05*math.cos(k), 5.40+0.05*math.sin(k), Z0+1.76+0.02*(k % 3))); o.name = 'Planta'; o.data.materials.append(PAS)
+cil('Velador bajo', BX+0.20, 5.25, Z0+0.62, Z0+0.80, 0.05, NEG); cil('Velador pantalla', BX+0.20, 5.25, Z0+0.80, Z0+0.95, 0.09, TEL)
+tele('Tele dormitorio', 'y', BX, 4.35, Z0+1.20, 1.10, 0.64)                                   # 49" colgada del muro, frente a la cama
 for ym in (3.30, 5.10): caja('Mesa de luz', 12.20, ym, Z0, 12.50, ym+0.30, Z0+0.50, MUE); cil('Velador', 12.35, ym+0.15, Z0+0.50, Z0+0.80, 0.08, TEL)
 caja('Placard', 10.575, 2.475, Z0, 12.525, 3.02, Z0+2.05, MUE)                                              # cuerpo
 caja('Placard puerta corrediza', 10.575, 3.02, Z0+0.02, 11.60, 3.045, Z0+2.03, MUE); caja('Placard puerta corrediza', 11.50, 3.048, Z0+0.02, 12.525, 3.073, Z0+2.03, MUE)
@@ -258,8 +299,6 @@ sky.sun_elevation = math.radians(38); sky.sun_rotation = math.radians(-150)
 nt.links.new(sky.outputs[0], nt.nodes['Background'].inputs[0]); nt.nodes['Background'].inputs[1].default_value = 0.08
 # personas de 1,85 m para ver la escala (pedido del 2026-12-29): una en la puerta de entrada y otra junto a la ventana del dormitorio
 PIEL = mat('Piel', (0.62, 0.44, 0.33), 0.6); REM = mat('Ropa remera', (0.16, 0.30, 0.50), 0.9); PAN = mat('Ropa pantalon', (0.10, 0.11, 0.14), 0.9); ZAP = mat('Ropa zapatillas', (0.85, 0.85, 0.83), 0.7)
-def esfera(r, loc):
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=loc, segments=16, ring_count=10); return bpy.context.object
 def persona(n, x, y, z, mira=0.0, H=1.85):
     """Figura de H de alto parada en (x, y, z), mirando hacia el ángulo mira (0 = hacia +y). Proporciones de un adulto: piernas 0,52 H, cabeza 0,13 H."""
     k = H/1.85; partes = []
@@ -280,6 +319,8 @@ def persona(n, x, y, z, mira=0.0, H=1.85):
     o = bpy.context.object; bpy.context.scene.cursor.location = (0, 0, 0); bpy.ops.object.origin_set(type='ORIGIN_CURSOR'); o.name = n; o.rotation_euler.z = mira; o.location = (x, y, z); return o
 persona('Persona 1,85 entrada', 8.25, 1.35, Z0, math.pi)                 # parada frente a la puerta de entrada, mirando al frente
 persona('Persona 1,85 dormitorio', 11.95, 5.3, Z0, 0.0)                  # junto a la ventana de 3 hojas, mirando afuera
+for o in bpy.data.objects:                                                # quedan en el visor 3D (capa 'Personas'), no en los renders (usuario, 2026-12-31)
+    if o.name.startswith('Persona'): o.hide_render = True
 
 def cam(n, pos, mira, lente):
     c = bpy.data.cameras.new(n); c.lens = lente; o = bpy.data.objects.new(n, c); bpy.context.collection.objects.link(o); o.location = pos
@@ -294,17 +335,26 @@ CAMS = {'01_frente': cam('Cam frente', (6.3, -11.5, 1.55), (6.3, 0, 2.05), 26), 
 VISTAS = {'01_frente': ((6.3, -13.0, 1.6), (6.3, 1.0, 1.4), 30), '02_noroeste': ((-9.0, 13.0, 2.0), (3.5, 3.0, 1.2), 28), '03_contrafrente': ((5.0, 16.0, 1.6), (5.6, 3.0, 1.4), 28),
           '04_este': ((22.0, 2.0, 1.6), (6.0, 2.9, 1.4), 30), '05_patio': ((8.4, 6.6, 1.5), (8.4, 2.0, 1.2), 18), '06_cocina_barra': ((5.6, 3.6, 1.55), (2.6, 1.0, 0.95), 20),
           '07_estar_desde_comedor': ((6.6, 4.9, 1.5), (1.0, 3.4, 1.1), 20), '08_living': ((3.6, 1.7, 1.45), (1.5, 4.8, 1.0), 20), '09_comedor': ((2.4, 1.9, 1.5), (5.6, 4.6, 0.9), 22),
-          '10_pasillo': ((7.5, 2.4, 1.5), (12.0, 2.4, 1.4), 20), '11_dormitorio': ((9.9, 5.3, 1.55), (12.3, 3.9, 0.8), 18), '12_dormitorio_al_patio': ((12.3, 3.4, 1.5), (9.6, 4.4, 1.2), 18),
-          '13_bano': ((9.8, 1.2, 1.55), (12.4, 1.9, 1.1), 16), '14_bano_toallero': ((10.15, 1.62, 1.55), (12.2, 0.2, 1.0), 16)}
+          '10_pasillo': ((7.5, 2.4, 1.5), (12.0, 2.4, 1.4), 20), '11_dormitorio': ((10.15, 5.50, 1.65), (12.4, 3.6, 0.7), 16), '12_dormitorio_al_patio': ((12.3, 3.4, 1.5), (9.6, 4.4, 1.2), 18),
+          '13_bano_ducha': ((11.95, 0.40, 1.60), (12.0, 2.20, 1.05), 18), '14_bano_inodoro': ((10.85, 0.62, 1.45), (10.95, 2.10, 0.45), 20),
+          '15_bano_bacha': ((11.9, 1.30, 1.55), (10.35, 0.25, 0.95), 18)}             # una vista a cada cosa (2026-12-31)
 ANTERIORES = {n: cam('Vista ' + n, *v) for n, v in VISTAS.items()}     # siempre en el .blend; se renderizan con VISTAS=anteriores
 if os.environ.get('VISTAS') == 'anteriores': CAMS = ANTERIORES
 lz = bpy.data.lights.new('Luz dormitorio', 'POINT'); lz.energy = 50; lz.shadow_soft_size = 0.6   # el dormitorio todavía no tiene ventanas en la maqueta
 lo = bpy.data.objects.new('Luz dormitorio', lz); lo.location = (10.6, 1.4, 0.9); bpy.context.collection.objects.link(lo)
 EXP = {'08_esquina_adentro': 0.0, '05_interior_esquina': 2.2, '06_interior_muro_oeste': 2.2, '07_entrada': 0.4}
-EXP.update({n: 0.5 for n in ('06_cocina_barra', '07_estar_desde_comedor', '08_living', '09_comedor', '10_pasillo', '11_dormitorio', '12_dormitorio_al_patio', '13_bano', '14_bano_toallero')} if os.environ.get('VISTAS') == 'anteriores' else {})
+EXP.update({n: 0.5 for n in ('06_cocina_barra', '07_estar_desde_comedor', '08_living', '09_comedor', '10_pasillo', '11_dormitorio', '12_dormitorio_al_patio', '13_bano_ducha', '14_bano_inodoro', '15_bano_bacha')} if os.environ.get('VISTAS') == 'anteriores' else {})
 if os.environ.get('VISTAS') == 'anteriores' and os.environ.get('MOTOR') != 'eevee':      # en Cycles los interiores salen más oscuros (2026-12-29)
     EXP.update({n: 1.5 for n in ('06_cocina_barra', '07_estar_desde_comedor', '08_living', '09_comedor', '10_pasillo', '11_dormitorio', '12_dormitorio_al_patio')}); EXP['05_patio'] = 0.8
 SOLO = sys.argv[sys.argv.index('--')+2].split(',') if '--' in sys.argv and len(sys.argv) > sys.argv.index('--')+2 else None
+_pc = bpy.context.preferences.addons['cycles'].preferences          # sin esto Cycles usaba el procesador aunque dijera GPU (2026-12-31)
+for _t in ('OPTIX', 'CUDA'):
+    try:
+        _pc.compute_device_type = _t; _pc.get_devices()
+        for _d in _pc.devices: _d.use = _d.type == _t
+        break
+    except Exception: pass
+print('CYCLES DISPOSITIVO', _pc.compute_device_type, [d.name for d in _pc.devices if d.use])
 s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.device = 'GPU'; s.cycles.samples = 64; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = 0.08
 s.cycles.use_denoising = True
 try: s.cycles.denoiser = 'OPTIX'

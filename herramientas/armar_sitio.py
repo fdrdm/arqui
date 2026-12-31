@@ -181,6 +181,15 @@ for dia, items in por_dia.items():
     linea.append({'tipo': 'obra', 'fecha': max(i['fecha'] for i in items), 'titulo': 'Avance de obra', 'texto': ' y '.join(partes) + '.', 'medios': items})
 if SOLO_DIBUJOS: linea = previo.get('linea', [])
 
+# ---------- gastos: compras/gastos.csv (fecha;concepto;tipo;pesos;dolares;nota), pasado de la planilla a mano
+gastos = []
+_g = RAIZ / 'compras' / 'gastos.csv'
+if _g.exists():
+    import csv
+    for f in csv.DictReader(_g.open(encoding='utf-8'), delimiter=';'):
+        gastos.append({'fecha': f['fecha'], 'concepto': f['concepto'], 'tipo': f['tipo'], 'pesos': float(f['pesos'] or 0), 'dolares': float(f['dolares'] or 0), 'nota': f.get('nota', '')})
+    gastos.sort(key=lambda g: g['fecha'])
+
 # ---------- historial: quién hizo qué
 remoto = git('remote', 'get-url', 'origin').strip()
 m = re.search(r'github\.com[:/](.+?)(?:\.git)?$', remoto)
@@ -210,7 +219,7 @@ linea.sort(key=lambda e: e['fecha'], reverse=True)
 
 datos = {'titulo': cfg['titulo'], 'bajada': cfg['bajada'], 'portada': portada, 'ficha': cfg.get('ficha', []), 'estado': cfg.get('estado', []),
          'temas_abiertos': cfg.get('temas_abiertos', []), 'renders': renders, 'ia': ia, 'dibujos': dibujos, 'laminas': laminas, 'juegos': juegos, 'modelo': modelo,
-         'commits': commits, 'linea': linea, 'autores': sorted(autores.items(), key=lambda x: -x[1]), 'repo': repo, 'rama': rama,
+         'gastos': gastos, 'commits': commits, 'linea': linea, 'autores': sorted(autores.items(), key=lambda x: -x[1]), 'repo': repo, 'rama': rama,
          'generado': datetime.datetime.now().astimezone().isoformat(timespec='seconds')}
 (DOCS / 'datos.js').write_text('window.DATOS = ' + json.dumps(datos, ensure_ascii=False, indent=1) + ';\n')
 (DOCS / '.nojekyll').write_text('')

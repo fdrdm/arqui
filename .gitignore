@@ -8,3 +8,7 @@ _subir_drive/
 *.blend1
 __pycache__/
 *.blend1
+
+# Facturas y remitos con datos personales (nombre, domicilio, teléfono): no van al repositorio público
+compras/20261230_203955.jpg
+compras/20261230_203959.jpg

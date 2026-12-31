@@ -94,7 +94,7 @@ Todo esto ya está dibujado (E1 a E8), computado y en el modelo 3D.
 |---|---|---|
 | Pilotines (E1) | **{npil}**, Ø25, en filas, nunca a menos de 1,50 m uno de otro. Hasta **−{P} m**: {dentro} m dentro del firme. **Doble manga de polietileno** de 0,00 a −{F}. {A_['pilotin']['barras'][0]} Ø{A_['pilotin']['barras'][1]} en todo el largo | A −1,50 quedaban dentro de la arcilla que se mueve. El de (11,10; 2,40) es nuevo: la viga entre baño y dormitorio recorría 3 m sin apoyo |
 | Vigas de fundación (E2) | 15 × 30 sobre 5 cm de telgopor, bajo todos los muros. Abajo 2 Ø10, arriba 3 Ø8, estribos Ø6 c/12. **Frente y fondo de corrido** (también por la entrada y el patio) y la viga entre baño y dormitorio cruza el pasillo. Los tabiques interiores, de ladrillo del 8, van sobre el contrapiso: **sin vigas cortas ni voladizos** | Si la arcilla se hincha aplasta el telgopor y no levanta la viga. Los cambios del 13 de diciembre son marcas del usuario (sección 4.2) |
-| Columnas (E3) | 16 de 15 × 15, 4 Ø8, estribos c/12 | Sin cambios de posición |
+| Columnas (E3) | {len(G.COL)} de 15 × 15, 4 Ø8, estribos c/12 | Sin columna sobre los pilotines de y = 3,75 (usuario, 30/12) |
 | Encadenado (E4) | Sigue los muros, no las vigas. 15 × 20, abajo 2 Ø10 (3 en frente y fondo), arriba 3 Ø8. **Fondo del estar de 15 × 30** con 3 Ø10 arriba y abajo. Estribos c/15 y c/8 junto a las columnas | Para que se sostenga aun sin contar los muros |
 | Techo (E7, nueva) | Tirantes 2×6" cada 60 cm, IPN 220 en el estar, **vigas de madera** (dos 2×6" juntos) en la entrada y el patio, apoyadas {round(G.APOYO_VM*100)} cm en cada muro. Una atadura de Ø6 por tirante y apoyo | Sin esas vigas los tirantes de la entrada y el patio volaban 2,67 y 3,93 m |
 | Notas de obra (E8, nueva) | Protocolo de pozos, hormigón, recubrimientos, armado y lo que queda por decidir | Para el que perfora y el albañil |
@@ -192,7 +192,7 @@ Los dos metros de arriba se mueven con la humedad. El pilotín los atraviesa y l
     for p, (a, b, m) in sorted(N['pil'].items(), key=lambda kv: -kv[1][2]):
         A(f"| {pos(p)}{' nuevo' if p == (11.1, 2.4) else ''} | {c(t(a))} t | {c(t(b))} t | **{c(t(m))} t** | {pct(t(m)/cref)} |")
     A(f"""
-"Con muros": el techo baja repartido por las paredes. "Sin contar muros": baja todo por las 18 columnas. La casa real va a estar entre las dos; se toma la mayor.
+"Con muros": el techo baja repartido por las paredes. "Sin contar muros": baja todo por las {len(G.COL)} columnas. La casa real va a estar entre las dos; se toma la mayor.
 
 **Asientos.** El modelo supone que todos los pilotines bajan lo mismo. La revisión independiente calculó que una diferencia de 3,5 a 7 mm entre dos pilotines vecinos agotaría la viga de fundación. Con pilotines apoyados en el firme y cargados a la mitad de lo que admiten, los asientos son de milímetros; pero eso es exactamente lo que garantizan los pozos de prueba y lo que no se puede garantizar desde acá.
 
@@ -369,7 +369,7 @@ Peso total que baja a los pilotines: {c(N['total'], 0)} kN ({c(T)} t), {c(N['D_t
 ## 13. Cómo se hizo
 
 - El techo y la fundación son dos **emparrillados** de barras (`herramientas/emparrillado.py`): cada tirante, tramo de encadenado, IPN y viga de fundación es una barra; donde se cruzan, una apoya en la otra. El programa se prueba contra cuatro casos de solución conocida antes de cada corrida.
-- Se calcula todo dos veces: con el encadenado apoyado en los muros (un muro solo empuja hacia arriba) y apoyado solo en las 18 columnas. Lo que baja de cada apoyo del techo se le carga a la fundación.
+- Se calcula todo dos veces: con el encadenado apoyado en los muros (un muro solo empuja hacia arriba) y apoyado solo en las {len(G.COL)} columnas. Lo que baja de cada apoyo del techo se le carga a la fundación.
 - Además de este cálculo, hoy se hicieron cuatro revisiones aparte: una del suelo, una de mampostería y madera, una de normativa (leyendo los PDF oficiales) y una revisión independiente de las cuentas.
 - Para rehacerlo todo después de cambiar algo en `herramientas/geometria.py`: `python3 herramientas/analisis_estructural.py` (este informe), `python3 herramientas/estructura.py` (planos en el DWG), `python3 herramientas/laminas.py` (PDF) y `blender -b --python herramientas/estructura_3d.py` (3D).
 """)

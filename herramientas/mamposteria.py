@@ -1,5 +1,5 @@
 """Alzados de mampostería para los albañiles (pedido del usuario del 2026-12-29): cada muro de frente, con
-la viga de fundación, las 3 hiladas de común, los vanos, las columnas, el encadenado (que es el dintel de todos los vanos)
+la viga de fundación, las 2 hiladas de común, los vanos, las columnas, el encadenado (que es el dintel de todos los vanos)
 y el ladrillo de arriba del encadenado hasta el techo, que es el que da la pendiente.
 Dibuja en casa_campito.dwg (ventana abierta de CADCraft), en los lugares que da hojas.py (claves m_*), capas M-*.
 Todo sale de geometria.py. Borra y vuelve a dibujar las capas M-*.
@@ -8,7 +8,7 @@ import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__)); from cad import llamar
 from hojas import ORIGEN
 from geometria import (ABERTURAS, MUROS_Y, MUROS_X, TAB, NPT, Z_VF, Z_ENC, Z_IPN, COL, COL_IPN, E, VF, ENC, ENC_ALTO, PEND,
-                       TIR_X, CANES_Y, VIGAS_MADERA, APOYO_VM, IPN, ARM, DINTEL)
+                       TIR_X, CANES_Y, VIGAS_MADERA, APOYO_VM, IPN, ARM, DINTEL, ALTO_VANO)
 
 def lote(cmds):
     out = []
@@ -35,10 +35,10 @@ coma = lambda v, d=2: f"{v:.{d}f}".replace(".", ",")
 cm = lambda v: coma(v, 2 if abs(round(v*100)-v*100) < 1e-6 else 3)
 fe = lambda t: f"{t[0]} de {t[1]}"
 
-Z_COM = Z_VF[1]+0.21                                   # arriba de las 3 hiladas de común (+0,51): capa aisladora
+from geometria import Z_COM                             # arriba de las 2 hiladas de común (+0,44): capa aisladora
 Z_DIN = NPT+DINTEL                                     # +2,785 = fondo del encadenado (subido el 2026-12-29)
 HUECO = (0.33, 0.01, 12)                               # ladrillo hueco 12 x 18 x 33: largo, junta, hiladas del comun al encadenado
-H_HUECO = (Z_DIN-Z_COM)/HUECO[2]                       # 18 + junta de ~1 cm = 0,19
+H_HUECO = (Z_DIN-Z_COM)/HUECO[2]                       # 18 + junta de ~1,5 cm = 0,195 (con 2 hiladas de común, 2026-12-30)
 COMUN = (0.24, 0.01, 0.07)                             # ladrillo comun: largo, junta, hilada (5,5-6 + junta)
 
 def aparejo(d, a, b, z0, tope, zorg, h, largo, junta, uorg, capa):
@@ -134,7 +134,7 @@ def alzado(clave, dx, eje, c, u0, u1, nombre, visto, extremos, textos=True):
     tope = (lambda u: zb(c)) if eje == "y" else (lambda u: zb(u)+H_TIR)
     cols = [(y if eje == "x" else x) for x, y in COL if abs((y if eje == "y" else x)-c) < 1e-6 and u0 <= (y if eje == "x" else x) <= u1]
     ccols = [(u-E, u+E) for u in cols]
-    # viga de fundación y 3 hiladas de común
+    # viga de fundación y 2 hiladas de común
     for a, b in vf:
         d.capa("M-HORMIGON"); RAY.append(d.R(a, Z_VF[0], b, Z_VF[1]))
     for a, b in recortar(unir([h for h in cuerpo if not tab(*h)]+[(va, vb) for _, va, vb, _ in vanos]), u0, u1):
@@ -156,13 +156,15 @@ def alzado(clave, dx, eje, c, u0, u1, nombre, visto, extremos, textos=True):
         if tab(a, b): d.capa("MA-TEXTO"); d.T((a+b)/2, NPT+0.10, "tabique del 8", 0.06, "C", 90 if b-a < 0.5 else 0)
     # vanos
     for k, va, vb, ant in vanos:
-        zv = max(Z_COM, NPT+ant); d.capa("M-VANOS"); d.R(va, zv, vb, Z_DIN); d.L((va, zv), (vb, Z_DIN)); d.L((va, Z_DIN), (vb, zv))
-        d.capa("MA-TEXTO"); m = (va+vb)/2; zt = (zv+Z_DIN)/2
+        zv = max(Z_COM, NPT+ant); zs = NPT+ALTO_VANO.get(k, DINTEL); alto = zs-NPT
+        d.capa("M-VANOS"); d.R(va, zv, vb, zs); d.L((va, zv), (vb, zs)); d.L((va, zs), (vb, zv))
+        if zs < Z_DIN-1e-6: aparejo(d, va, vb, zs, Z_DIN, Z_COM, H_HUECO, HUECO[0], HUECO[1], u0, "M-LADRILLO")   # vano más bajo (mampara): hueco arriba
+        d.capa("MA-TEXTO"); m = (va+vb)/2; zt = (zv+zs)/2
         if k != "--" and vb-va >= 0.9:
-            d.T(m, zt+0.10, k, 0.13, "C"); d.T(m, zt-0.08, f"{cm(vb-va)} x {cm(DINTEL-ant)}", 0.08, "C")
+            d.T(m, zt+0.10, k, 0.13, "C"); d.T(m, zt-0.08, f"{cm(vb-va)} x {cm(alto-ant)}", 0.08, "C")
             if ant: d.T(m, zt-0.22, f"antepecho {cm(ant)}", 0.07, "C")
         elif k != "--":
-            d.T(m, Z_DIN-0.20, k, 0.11, "C"); d.T(m+0.03, zt-0.15, f"{cm(vb-va)} x {cm(DINTEL-ant)}" + (f"  ant. {cm(ant)}" if ant else ""), 0.07, "C", 90)
+            d.T(m, Z_DIN-0.20, k, 0.11, "C"); d.T(m+0.03, zt-0.15, f"{cm(vb-va)} x {cm(alto-ant)}" + (f"  ant. {cm(ant)}" if ant else ""), 0.07, "C", 90)
         else: d.T(m, zt, "paso", 0.09, "C")
     # columnas (con los hierros que salen del pilotín)
     for u in cols:
@@ -224,7 +226,7 @@ def alzado(clave, dx, eje, c, u0, u1, nombre, visto, extremos, textos=True):
     d.cota_z(sorted({0, Z_VF[1], Z_COM, Z_DIN, zenc, round(tope(u0), 3)}), u0-0.45)
     d.cota_z(sorted({zenc, round(tope(u1), 3)}), u1+0.35, lado=1)
     d.capa("MA-TEXTO")
-    if textos: d.T(u0-0.95, Z_COM+0.02, "+0,51 capa aisladora", 0.07, "R"); d.T(u0-0.95, Z_DIN-0.04, f"+{cm(Z_DIN)} fondo del encadenado", 0.07, "R")
+    if textos: d.T(u0-0.95, Z_COM+0.02, f"+{cm(Z_COM)} capa aisladora", 0.07, "R"); d.T(u0-0.95, Z_DIN-0.04, f"+{cm(Z_DIN)} fondo del encadenado", 0.07, "R")
     if textos: d.T(u0-0.95, zenc-0.04, f"+{cm(zenc)} arriba del encadenado", 0.07, "R")
     # altura del ladrillo arriba del encadenado en cada columna y en las puntas: lo que el albañil marca para tirar el hilo
     if enc:
@@ -252,7 +254,7 @@ alzado("m_int", 13.65, "x", 10.5, 1.8-E, 3.0+E, "x = 10,50 (PASILLO)", "visto de
 # notas
 K = Dib("m_notas"); e = ARM["encadenado"]; e3 = ARM["encadenado_30"]
 notas = ["NOTAS PARA LA MAMPOSTERIA",
-         "1. Orden: viga de fundacion (hecha) - 3 hiladas de ladrillo comun hasta +0,51 - capa aisladora - ladrillo hueco 12 x 18 x 33:",
+         "1. Orden: viga de fundacion (hecha) - 2 hiladas de ladrillo comun hasta +0,44 - capa aisladora - ladrillo hueco 12 x 18 x 33:",
          "   12 hiladas (18 + junta de 1 cm) hasta +2,785 (fondo del encadenado), dejando los vanos. Las carpinterias compradas se presentan antes de levantar.",
          "2. Las columnas (azul lleno) salen de los hierros de los pilotines. Se levanta el muro dejando el hueco de la columna y despues se llena junto con el encadenado.",
          f"3. El encadenado (azul rayado arriba) HACE DE DINTEL de todas las puertas y ventanas: no llevan dintel aparte. Es de 15 x 20 (+2,785 a +2,985): {fe(e['abajo'])} abajo ({fe(e['abajo_frente_fondo'])} en el frente y el fondo), {fe(e['arriba'])} arriba,",

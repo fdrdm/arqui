@@ -26,7 +26,8 @@ COL = [(0, 0), (7.2, 0), (9.6, 0), (12.6, 0), (0, 5.7), (7.2, 5.7), (9.6, 5.7), 
        (3.6, 0), (3.6, 5.7),                                                                         # medio del frente y del fondo, sobre el cruce con la viga central y su pilotín
        # (2026-12-28: estaban corridas 7,5 cm a 3,525 y 3,675 para no tocar V2 y P4; el usuario: "los hierros salen desde los pilotines", así que se corrieron los vanos)
        (0, 1.8), (7.2, 1.8), (9.6, 1.8),                                                             # encuentros de muros y apoyos del IPN
-       (0, 3.75), (7.2, 3.75), (9.6, 3.75), (12.6, 1.8), (12.6, 3.75)]                               # como se hizo en obra (usuario, 2026-12-28, a verificar en obra):
+       (12.6, 1.8)]                                                                                  # como se hizo en obra (usuario, 2026-12-28, a verificar en obra):
+# 2026-12-30: el usuario sacó de nuevo C6-C9, la fila de y = 3,75 ((0; 3,75), (7,20; 3,75), (9,60; 3,75), (12,60; 3,75)): sus pilotines quedan, sin columna.
 # los hierros salen de los pilotines, así que hay columna en cada pilotín de muro. Antes C6 (7,20; 3,00), C7 (9,60; 3,00) y C8 (12,60; 2,40) estaban en los
 # encuentros de muros, lejos de todo pilotín; en obra se corrieron a P10, P11 y P18 y se agregaron columnas en P9 y P12 (18 en total).
 COL_IPN = [(0, 1.8), (7.2, 1.8)]                     # siguen hasta el asiento del IPN
@@ -39,20 +40,19 @@ ABERTURAS = [
     ("V2", "y", 0, 3.675, 5.475, 1.00, "cocina, frente", "ventana 2 hojas (a definir)"),
     ("P1", "y", 1.8, 7.275, 9.525, 0.0, "entrada", "puerta 2 hojas 1,20 x 2,20 COMPRADA + 2 panos fijos de 0,525 x 2,20"),
     ("F1", "y", 3.0, 7.5, 9.3, 0.0, "hall al patio", "pano fijo vidriado (a fabricar)"),     # 1,80 entre mochetas de 22,5: no va contra las columnas (pedido del 2026-12-28)
-    ("P2", "x", 7.2, 3.825, 4.875, 0.0, "estar al patio", "puerta 2 hojas (a definir)"),     # 1,05 centrada en el eje 4,35: la columna de P10 ocupa hasta 3,825
+    ("P2", "x", 7.2, 3.935, 5.515, 0.185, "estar al patio", "mampara vidrio repartido 3 hojas 1,58 x 2,10 A RECUPERAR, sobre 1 hilada de hueco (escalon)"),   # 2026-12-30: centrada entre las columnas de 3,75 y 5,70 (antes puerta de 1,05)
     ("P3", "y", 5.7, 0.6, 1.8, 0.0, "estar al deck norte", "puerta 2 hojas (a definir)"),
     ("P4", "y", 5.7, 2.325, 3.525, 0.0, "estar al deck norte", "puerta 2 hojas (a definir)"),
     ("F2", "y", 5.7, 4.2, 6.6, 0.90, "comedor, fondo", "pano fijo 4 vidrios (a definir)"),
     ("P5", "x", 0, 1.875, 3.075, 0.0, "estar al deck oeste", "puerta 2 hojas (a definir)"),   # corrida 7,5 cm: la columna de (0; 1,80) se metía en el vano (2026-12-28)
-    ("P6", "x", 9.6, 3.075, 3.675, 0.0, "dormitorio al patio", "puerta 1 hoja (a definir)"),  # corrida 7,5 cm: la columna de P11 arranca en 3,675
-    ("P7", "x", 9.6, 4.95, 5.55, 0.0, "dormitorio al patio", "puerta 1 hoja (a definir)"),
-    ("V3", "x", 12.6, 0.15, 0.6, 1.285, "bano, costado este", "ventana 1 hoja 0,45 x 1,00 COMPRADA"),
-    ("V4", "x", 12.6, 0.9, 1.35, 1.285, "bano, costado este", "ventana 1 hoja 0,45 x 1,00 COMPRADA"),
+    ("V3", "x", 12.6, 0.15, 0.6, 1.285, "bano, costado este", "raja 1 hoja 0,45 x 1,00 COMPRADA"),   # 2026-12-31: volvieron al baño; el muro del dormitorio al patio queda ciego (mueble con tele)
+    ("V4", "x", 12.6, 0.9, 1.35, 1.285, "bano, costado este", "raja 1 hoja 0,45 x 1,00 COMPRADA"),
     ("V5", "y", 5.7, 10.175, 12.025, 0.935, "dormitorio, fondo", "ventana 3 hojas 1,85 x 1,35 COMPRADA"),
-    ("P8", "y", 1.8, 9.675, 10.425, 0.0, "pasillo al bano", "puerta placa 1 hoja (a comprar)"),
-    ("P9", "y", 3.0, 9.675, 10.425, 0.0, "pasillo al dormitorio", "puerta placa 1 hoja (a comprar)"),
+    ("PI1", "y", 1.8, 9.675, 10.425, 0.0, "pasillo al bano", "puerta placa 1 hoja (a comprar)"),
+    ("PI2", "y", 3.0, 9.675, 10.425, 0.0, "pasillo al dormitorio", "puerta placa 1 hoja (a comprar)"),
     ("--", "x", 7.2, 1.875, 2.925, 0.0, "estar-comedor al hall", "paso sin carpinteria"),   # el usuario (2026-12-29): se entra directo al living-comedor, sin puerta
     ("--", "x", 9.6, 1.875, 2.925, 0.0, "paso hall - pasillo", "sin carpinteria")]
+ALTO_VANO = {}                               # vanos más bajos que el encadenado (alto sobre el piso). 2026-12-31: P2 subió a la línea de cabezas, con un escalón abajo
 VANOS = [(e, c, a, b) for _, e, c, a, b, *_ in ABERTURAS]
 # Muros por tramo, a eje (medio muro E a cada lado); los huecos salen de ABERTURAS. Antes estaban en planta_interior.py.
 MUROS_Y = {0: [(-E, 5.775)], 12.6: [(-E, 5.775)], 7.2: [(-E, 1.875), (2.925, 5.775)], 9.6: [(-E, 1.875), (2.925, 5.775)],
@@ -68,6 +68,7 @@ PROF = 3.50                                          # profundidad de los piloti
 # quedan justos si el firme es un Pampeano común (5,6 t contra 4,4 t) y que ese metro es poco para anclar el tirón de la arcilla; con 1,50 m son 7,2 t.
 FIRME = 2.00                                         # profundidad a la que el estudio vecino encuentra el suelo firme (a verificar en cada pozo)
 Z_VF = (0.00, 0.30)                                  # viga de fundación: apoyada a nivel de terreno
+Z_COM = 0.44                                         # 2 hiladas de común sobre la viga: capa aisladora (usuario, 2026-12-30; antes 3 hasta +0,51)
 NPT = 0.50                                           # piso interior
 Z_ENC = (2.785, 2.985)                               # encadenado: su fondo es la cabeza de puertas y ventanas (2,285 sobre el piso = 12 hiladas de hueco sobre el comun);
                                                      # arriba, a +2,985, apoya el IPN (2026-12-29: subido 23,5 cm, antes 2,55-2,75)

@@ -49,6 +49,8 @@ for i in range(50): L((PX1-0.025-0.10*i, F), (PX1-0.025-0.10*i, N))
 T(-2.55, 4.9, "PERGOLA +2,55", 0.12, "C")
 capa("T-NIVELES")
 nivel(3.6, 2.6, NPT, "piso interior"); nivel(10.9, 4.0, NPT); nivel(10.2, 1.1, NPT); nivel(8.2, 2.4, NPT)
+import geometria as _G; _a, _b = [v for k, *_r in _G.ABERTURAS if k == "P2" for v in _r[2:4]]
+R(7.275, _a-0.10, 7.575, _b+0.10); nivel(7.80, (_a+_b)/2, 0.51, "escalon")      # peldaño frente a la mampara P2 (umbral +0,685), 2026-12-31
 nivel(-3.4, 4.4, DECK, "deck"); nivel(2.0, 6.25, DECK); nivel(8.0, 4.3, DECK)
 nivel(7.7, 1.0, NPT, "descanso"); nivel(6.6, -0.8, DECK); nivel(6.6, -2.1, DECK/2)
 nivel(-6.3, 6.4, 0, "terreno"); nivel(8.0, -3.3, 0); nivel(4.0, 7.6, 0)

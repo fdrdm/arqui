@@ -1,7 +1,7 @@
 {
   "titulo": "Casa Campito",
   "bajada": "Casa de campo de una planta en Arana, La Plata: estar, comedor y cocina, un hall con patio y el dormitorio con baño, bajo un solo techo de chapa.",
-  "portada": "renders/ia/2026-12-28/02_noroeste.jpg",
+  "portada": "renders/ia/2026-12-31/02_noroeste.jpg",
   "ficha": [
     [
       "Ubicación",
@@ -21,27 +21,27 @@
     ],
     [
       "Fundación",
-      "26 pilotines Ø25 a −3,50 m, vigas de 15 × 30 y 18 columnas"
+      "26 pilotines Ø25 a −3,50 m, vigas de 15 × 30 y 14 columnas"
     ],
     [
       "Muros",
-      "Ladrillo hueco de 12 revocado, sobre 3 hiladas de común"
+      "Ladrillo hueco de 12 revocado, sobre 2 hiladas de común"
     ]
   ],
   "estado": [
     [
       "Planta",
-      "Definida, con la barra de cocina",
+      "Definida: mampara al patio con escalón, dormitorio sin salida al patio, cocina en isla hacia la ventana",
       "hecho"
     ],
     [
       "Modelo 3D y renders",
-      "Maqueta con las aberturas compradas y renders pasados por IA (29/12); falta corregir baño, barra, teles y biblioteca",
+      "Maqueta al 31/12 con puertas interiores, IPN real y baño en tres vistas; renders pasados por IA (31/12)",
       "en curso"
     ],
     [
       "Estructura",
-      "En obra: pilotines y vigas hechos; columnas como quedaron en obra (18, a confirmar). Láminas E1 a E8",
+      "En obra: pilotines y vigas hechos; 14 columnas (sin la fila y = 3,75, el cálculo verifica). Láminas E1 a E8",
       "en curso"
     ],
     [
@@ -51,7 +51,7 @@
     ],
     [
       "Materiales",
-      "Comprado parte de lo de pilotines; lo que falta está en compras/por_comprar.md",
+      "Lo gastado está en la sección Gastos; lo que falta, en compras/por_comprar.md",
       "en curso"
     ]
   ],
@@ -131,6 +131,24 @@
       "fecha": "2026-12-29T13:45:00-03:00",
       "titulo": "Encadenado subido, teles y biblioteca",
       "texto": "El encadenado sube 23,5 cm en toda la casa (+2,785 a +2,985) para que entre la puerta de entrada de 2,20; las ventanas compradas suben con el dintel. Biblioteca con tele en el living (sale el chester de la pared), tele en el dormitorio entre las puertas al patio, barra libre abajo con cocina con horno, tabique de la instalación en la ducha e inodoro nuevo. Dos personas de 1,85 m para la escala. Renderizado con Cycles: por los vidrios se ve lo de atrás, listos para pasar por la IA."
+    },
+    {
+      "carpeta": "renders/2026-12-30",
+      "fecha": "2026-12-30",
+      "titulo": "Mampara al patio, rajas en el dormitorio",
+      "texto": "La mampara de vidrio repartido de 3 hojas a recuperar va en la salida del living al patio (P2). Las dos rajas compradas pasan del baño al dormitorio, a los lados de la tele, en lugar de las puertas al patio; el baño lleva una ventana nueva de 2 hojas (V6). Dos hiladas de común sobre la viga y sin las columnas de la fila y = 3,75 (14 columnas; el cálculo verifica)."
+    },
+    {
+      "carpeta": "renders/2026-12-31",
+      "fecha": "2026-12-31",
+      "titulo": "Mueble en el dormitorio, IPN real y baño en tres vistas",
+      "texto": "El dormitorio ya no sale al patio: ese muro queda ciego, con la tele colgada, un bajo flotante con cajones y luz cálida y un estante. Las rajas vuelven al baño. Puertas interiores placa (PI1, PI2) con marco y tapa arriba. La cocina se usa del lado de la ventana (horno y perillas hacia el frente), el IPN 220 tiene su forma de doble T y el baño se ve en tres vistas: ducha, inodoro inteligente y mueble con bacha. Sin personas, para pasarlos por la IA."
+    },
+    {
+      "carpeta": "renders/ia/2026-12-31",
+      "fecha": "2026-12-31T02:00:00-03:00",
+      "titulo": "Renders con IA del 31/12",
+      "texto": "Las 15 vistas de la maqueta del 31/12 pasadas por Gemini, con los muros revocados, la mampara al patio, el inodoro inteligente y el baño en tres vistas. Son de la tanda anterior al mueble de listones del dormitorio y a la mampara subida con escalón."
     }
   ],
   "obra": {
@@ -142,6 +160,6 @@
       "WhatsApp Image 2026-12-15 at 13.55.38": "Terreno"
     }
   },
-  "renders_principal": "renders/2026-12-29",
-  "ia_principal": "renders/ia/2026-12-28"
+  "renders_principal": "renders/2026-12-31",
+  "ia_principal": "renders/ia/2026-12-31"
 }
